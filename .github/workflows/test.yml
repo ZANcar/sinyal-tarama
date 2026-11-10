@@ -1,1 +1,11 @@
-
+name: Binance erisim testi
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -o /dev/null -w "vision: %{http_code}\n" --max-time 15 https://data-api.binance.vision/api/v3/ping
+          curl -s -o /dev/null -w "spot: %{http_code}\n" --max-time 15 https://api.binance.com/api/v3/ping
+          curl -s -o /dev/null -w "fapi: %{http_code}\n" --max-time 15 https://fapi.binance.com/fapi/v1/ping
