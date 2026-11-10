@@ -438,7 +438,7 @@ def build_message(sig, nsym, skipped):
                 L.append(f"{TF_KISA[tf]} ({len(z)}): " + ', '.join(z))
     if not sig:
         L.append('\nYeni sinyal yok.')
-    ol = olcum_satirlari() if datetime.datetime.utcnow().hour < 4 else []
+    ol = olcum_satirlari() if (datetime.datetime.utcnow().hour < 4 or os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch') else []
     if ol:
         L.append('\n--- GECMIS OLCUM (kosullar saglaninca N gun sonra yon dogru muydu; taban = rastgele mum) ---')
         L += ol
@@ -566,7 +566,7 @@ def main():
         msg += '\nNot: vadelide olup spotta olmayan coinler (B2, TAKE gibi) taranmiyor, Binance vadeli adresi bu sunucudan acilmiyor.'
     print('\n' + msg)
     pd.DataFrame(sig).to_csv('sinyaller.csv', index=False)
-    if not sig and datetime.datetime.utcnow().hour >= 4:
+    if not sig and datetime.datetime.utcnow().hour >= 4 and os.environ.get('GITHUB_EVENT_NAME') != 'workflow_dispatch':
         print('Yeni sinyal yok, mesaj gonderilmedi (gunluk 00-03 UTC calismasinda yine de "calisiyorum" mesaji gider).')
         return
     send_telegram(msg)
