@@ -33,6 +33,10 @@ SLOPE_K, MULTI_LOOK, CO_BARS, QUIET = 5, 150, 10, 20
 # LRC kesisme sinifi (renk onemsiz): LONG / SHORT = kesisme aninda kosullar saglaniyor (asagida). TAKIP = kosullar yok;
 # kesisme bu kadar mum icindeyse izlenir, kosullar SONRADAN ILK KEZ saglandigi pencerede 'TAKIP->LONG/SHORT' olarak bildirilir (bir kez).
 TAKIP_BARS = {'4h': 30, '1d': 10, '1w': 4}
+STATE = 'son_calisma.txt'   # son basarili taramanin zamani (ms); sonraki calisma o andan beri kapanan TUM mumlara bakar
+MAX_WINDOW_H = 30          # cok uzun kesintide en fazla bu kadar saat geriye bakilir
+DAILY = False              # UTC gununun ilk calismasi: 'calisiyorum' mesaji + gecmis olcum
+NOW_CUT = None             # bu zamandan sonra kapanan mumlar bu calismada gorulmez (bir sonrakine kalir)
 DEBUG_OUT = []
 DEBUG_SYMS = []   # teshis: bu coinlerin son kesisme zaman cizelgesi yazdirilir (sinyalleri etkilemez)
 UYGUN_YON_K = 2   # LONG/SHORT icin: iki bant da son K mumda ayni yonde mi
@@ -251,7 +255,7 @@ def fapi_ok():
 def klines(host, sym, tf, bars, fut=False):
     path = '/fapi/v1/klines' if fut else '/api/v3/klines'
     chunks, end = [], None
-    now_ms = int(time.time() * 1000)
+    now_ms = NOW_CUT or int(time.time() * 1000)
     while bars > 0:
         p = {'symbol': sym, 'interval': tf, 'limit': min(1000, bars)}
         if end:
@@ -410,7 +414,7 @@ def olcum_satirlari():
 
 def build_message(sig, nsym, skipped):
     now = datetime.datetime.utcnow().strftime('%d.%m.%Y %H:%M UTC')
-    L = [f'SINYAL TARAMA {now}', f'{nsym} coin tarandi (son {WINDOW_HOURS} saatte kapanan mumlar)']
+    L = [f'SINYAL TARAMA {now}', f'{nsym} coin tarandi (son {WINDOW_HOURS:.1f} saatte kapanan mumlar)']
     if skipped:
         L.append(f'veri alinamayan: {skipped} coin')
     lrc_s = [r for r in sig if r['tip'] == 'LRC']
@@ -438,7 +442,7 @@ def build_message(sig, nsym, skipped):
                 L.append(f"{TF_KISA[tf]} ({len(z)}): " + ', '.join(z))
     if not sig:
         L.append('\nYeni sinyal yok.')
-    ol = olcum_satirlari() if (datetime.datetime.utcnow().hour < 4 or os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch') else []
+    ol = olcum_satirlari() if DAILY else []
     if ol:
         L.append('\n--- GECMIS OLCUM (kosullar saglaninca N gun sonra yon dogru muydu; taban = rastgele mum) ---')
         L += ol
@@ -482,6 +486,7 @@ def send_telegram(text):
 
 
 def main():
+    global WINDOW_HOURS, DAILY, NOW_CUT
     host = pick_host()
     if not host:
         print('HICBIR Binance adresine ulasilamadi.')
@@ -526,6 +531,17 @@ def main():
     print(f'Mod={MODE} | spot USDT: {len(spot)} | vadeli ({"kapali" if not USE_FUTURES else ("fapi ulasildi" if fut_ok else "fapi ULASILAMADI")}): {len(fut)} | taranacak: {len(syms)} (sadece vadelide olan: {len(fut_only)})')
     print(f'Eski listede olmayan YENI coin: {len(yeni)}' + (' -> ' + ', '.join(yeni[:40]) if yeni else ''))
     now_ms = int(time.time() * 1000)
+    NOW_CUT = now_ms
+    manuel = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+    son = None
+    try:
+        son = int(open(STATE).read().strip())
+    except Exception:
+        pass
+    if son and not manuel:
+        WINDOW_HOURS = min(MAX_WINDOW_H, max(0.05, (now_ms - son) / 3.6e6))
+        print(f'Son tarama {datetime.datetime.utcfromtimestamp(son / 1000):%d.%m %H:%M} UTC; bu calisma o andan beri kapanan mumlara bakar ({WINDOW_HOURS:.1f} saat)')
+    DAILY = manuel or son is None or datetime.datetime.utcfromtimestamp(son / 1000).date() != datetime.datetime.utcfromtimestamp(now_ms / 1000).date()
 
     def load(sym):
         d = {}
@@ -562,14 +578,21 @@ def main():
     msg += f'\nTaranan liste: {MODE}, {len(syms)} coin, eski listede olmayan yeni coin: {len(yeni)}'
     if USE_FUTURES and not fut_ok:
         msg += '\nUYARI: vadeli adrese ulasilamadi, sadece spot coinler tarandi. Vadelide olup spotta olmayan coinler (yaklasik 170) bu seferlik EKSIK.'
-    if not USE_FUTURES and datetime.datetime.utcnow().hour < 4:
+    if not USE_FUTURES and DAILY:
         msg += '\nNot: vadelide olup spotta olmayan coinler (B2, TAKE gibi) taranmiyor, Binance vadeli adresi bu sunucudan acilmiyor.'
     print('\n' + msg)
     pd.DataFrame(sig).to_csv('sinyaller.csv', index=False)
-    if not sig and datetime.datetime.utcnow().hour >= 4 and os.environ.get('GITHUB_EVENT_NAME') != 'workflow_dispatch':
-        print('Yeni sinyal yok, mesaj gonderilmedi (gunluk 00-03 UTC calismasinda yine de "calisiyorum" mesaji gider).')
+    def kaydet():
+        if not manuel:
+            open(STATE, 'w').write(str(now_ms))
+    if not sig and not DAILY:
+        print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
+        kaydet()
         return
-    send_telegram(msg)
+    if send_telegram(msg):
+        kaydet()
+    else:
+        print('Telegram gonderilemedi: tarama zamani kaydedilmedi, bir sonraki calisma bu mumlara tekrar bakar.')
 
 
 if __name__ == '__main__':
