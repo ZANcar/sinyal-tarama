@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "5 * * * *"
   workflow_dispatch:
+    inputs:
+      zamanli:
+        description: "Dis zamanlayici icin (true). Elle basarken bos birak."
+        type: string
+        default: "false"
 permissions:
   contents: write
 concurrency:
@@ -17,6 +22,8 @@ jobs:
       - name: Yeni mum kapandi mi?
         id: kapi
         run: python3 kapi.py
+        env:
+          ZAMANLI: ${{ inputs.zamanli }}
       - uses: actions/setup-python@v5
         if: steps.kapi.outputs.run == 'true'
         with:
@@ -29,8 +36,9 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
+          ZAMANLI: ${{ inputs.zamanli }}
       - name: Son tarama zamanini kaydet
-        if: steps.kapi.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: steps.kapi.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.zamanli == 'true')
         run: |
           git config user.name "tarama-bot"
           git config user.email "tarama-bot@users.noreply.github.com"

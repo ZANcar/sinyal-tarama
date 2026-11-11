@@ -532,7 +532,7 @@ def main():
     print(f'Eski listede olmayan YENI coin: {len(yeni)}' + (' -> ' + ', '.join(yeni[:40]) if yeni else ''))
     now_ms = int(time.time() * 1000)
     NOW_CUT = now_ms
-    manuel = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+    manuel = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and os.environ.get('ZAMANLI') != 'true'   # elle basilan = her zaman mesaj; dis zamanlayici (zamanli=true) = normal zamanlanmis calisma
     son = None
     try:
         son = int(open(STATE).read().strip())

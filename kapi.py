@@ -7,7 +7,7 @@ try:
     son = int(open('son_calisma.txt').read().strip())
 except Exception:
     son = None
-manuel = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+manuel = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and os.environ.get('ZAMANLI') != 'true'   # zamanli=true: dis zamanlayicidan gelen normal calisma
 run = manuel or son is None or b > son
 print('manuel' if manuel else f'son={son} son_mum_kapanisi={b} -> {"tara" if run else "yeni mum yok, atla"}')
 with open(os.environ.get('GITHUB_OUTPUT', os.devnull), 'a') as f:
