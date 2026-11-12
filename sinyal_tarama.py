@@ -371,6 +371,7 @@ def scan_coin(sym, dfs, co_times, now_ms):
                                 dict(yon=durum.replace('TAKIP->', ''), durum=durum,
                                      kosul_ago=(n - 1 - j) if j is not None else '',
                                      kosul_deg=((c[-1] / c[j] - 1) * 100) if j is not None else '',
+                                     kosul_fiyat=c[j] if j is not None else '',
                                      mavi_simdi='mavi ustte' if hi[n - 1] > lo[n - 1] else 'mavi altta')))
     return out
 
@@ -378,12 +379,22 @@ def scan_coin(sym, dfs, co_times, now_ms):
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
+def fp(x):
+    # fiyat: ~4 anlamli hane, bilimsel gosterim yok
+    x = float(x)
+    if x <= 0 or x != x:
+        return str(x)
+    import math
+    return f"{x:.{max(2, 3 - int(math.floor(math.log10(x))))}f}"
+
+
 def fmt_p(r):
     s = f"[{TF_KISA[r['tf']]}] {r['sym']} {r['yon']}"
     kes = 'bu mum' if r['bars_ago'] == 0 else f"{r['bars_ago']} mum once"
+    kes += f" @{fp(r['kapanis'])}"
     if r['durum'].startswith('TAKIP->'):
         kg = 'bu mum' if r['kosul_ago'] == 0 else f"{r['kosul_ago']} mum once"
-        s += f" (takipten) | kesisme {kes} | kosul {kg} saglandi, o gunden beri {r['kosul_deg']:+.1f}%"
+        s += f" (takipten) | kesisme {kes} | kosul {kg} @{fp(r['kosul_fiyat'])} saglandi, o gunden beri {r['kosul_deg']:+.1f}%"
     else:
         s += f" | kesisme {kes}"
     s += f" | kesismeden beri {r['degisim']:+.1f}%"
@@ -430,14 +441,14 @@ def build_message(sig, nsym, skipped):
     if tk:
         L.append(f"\n--- TAKIP: yeni kesisme, kosul henuz yok ({len(tk)}) ---")
         for tf in TFS:
-            z = sorted(f"{r['sym'][:-4]}({r['bars_ago']}m)" for r in tk if r['tf'] == tf)
+            z = sorted(f"{r['sym'][:-4]}({r['bars_ago']}m) {fp(r['kapanis'])}" for r in tk if r['tf'] == tf)
             if z:
                 L.append(f"{TF_KISA[tf]}: " + ', '.join(z))
     sar = [r for r in sig if r['tip'] == 'SAR BIRLESME']
     if sar:
         L.append(f"\n--- SAR BIRLESME ({len(sar)}) ---")
         for tf in TFS:
-            z = sorted(r['sym'][:-4] for r in sar if r['tf'] == tf)
+            z = sorted(f"{r['sym'][:-4]} {fp(r['kapanis'])}" for r in sar if r['tf'] == tf)
             if z:
                 L.append(f"{TF_KISA[tf]} ({len(z)}): " + ', '.join(z))
     if not sig:
