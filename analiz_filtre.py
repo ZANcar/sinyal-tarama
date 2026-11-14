@@ -4,14 +4,14 @@
 # sonra her filtrenin ve "hepsi uyumlu" durumunun %10 hareket olasiligini degistirip degistirmedigine bakilir.
 # Ayarlar ZNCR/AK SAR'daki ile AYNI: PSAR 0.02/0.02/0.2, Linear 0.02/0.01/0.1, Lucid 0.02/0.02/0.2,
 # Slow 0.01/0.01/0.2, Moderate 0.01/0.02/0.2, Fast 0.01/0.03/0.2, TSI 9/3 + LinReg 10, tek/yana 2 mum.
-import time
+import os, time
 import numpy as np
 import pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 import sinyal_tarama as st
 
 LN = 300
-ESIK = 0.10
+ESIK = float(os.environ.get('ESIK', '0.10'))
 BARS = {'4h': 4000, '1d': 1000, '1w': 400}
 UST = {'4h': '1d', '1d': '1w'}
 UFUK = {'4h': [24], '1d': [4, 10]}          # mum: 4S -> 4 gun, G -> 4 ve 10 gun
@@ -194,7 +194,7 @@ def grup(ad, x, col, tcol, orta):
 def ozet(df, tb):
     tb = pd.DataFrame(tb, columns=['tf', 'ufuk', 'up', 'dn'])
     sat = [f'FILTRE ANALIZI 2 (esik %{ESIK*100:.0f}, olcum SINYAL anindan; her zaman diliminde donem ortadan ikiye bolundu)',
-           'ters = %10 gelmeden (gelmezse sure sonuna kadar) aleyhe en buyuk hareket']
+           f'ters = %{ESIK*100:.0f} gelmeden (gelmezse sure sonuna kadar) aleyhe en buyuk hareket']
     tfad = {'4h': '4S', '1d': 'G'}
     for tf in ('4h', '1d'):
         orta = df[df.tf == tf]['zaman'].quantile(0.5)
@@ -207,7 +207,7 @@ def ozet(df, tb):
                     continue
                 t = tb[(tb.tf == tf) & (tb.ufuk == ad)]
                 sat.append('')
-                sat.append(f'===== {tfad[tf]} {yon}, {ad} icinde %10 | TABAN {yz(t["up" if yon == "LONG" else "dn"].mean())} =====')
+                sat.append(f'===== {tfad[tf]} {yon}, {ad} icinde %{ESIK*100:.0f} | TABAN {yz(t["up" if yon == "LONG" else "dn"].mean())} =====')
                 sat.append(grup('Tum kesismeler', x, col, tcol, orta))
                 hep = x[(x.tsi == True) & (x.tsi_ust == True) & (x.sar_ort == True)]
                 sat.append(grup('HEPSI UYUMLU', hep, col, tcol, orta))
