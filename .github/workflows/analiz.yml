@@ -17,13 +17,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_filtre.py
-        env:
-          ESIK: "0.20"
+      - run: python analiz_islem.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
           path: |
-            filtre_analiz.csv
-            filtre_ozet.txt
+            islem_analiz.csv
+            islem_ozet.txt
