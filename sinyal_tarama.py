@@ -279,6 +279,91 @@ def klines(host, sym, tf, bars, fut=False):
     return df.reset_index(drop=True)
 
 
+# ---------------------- UYUM (ZNCR filtreleri; sadece BILGI etiketi) ----------------------
+# LONG sinyallerinde: TSI (ayni zaman dilimi) yesil + TSI (bir ust zaman dilimi, son kapanmis mum) yesil
+# + kapanis SAR ortalamasinin (Linear, PSAR, Lucid) ustunde -> "HEPSI UYUMLU".
+# Gecmis analizde (Ara 2024 - Kas 2026) bu durum 4S ve G LONG'da %10 hareket olasiligini tabanin ustune cikardi;
+# kanit degil, ipucu. Sinyal secimini/siralamasini DEGISTIRMEZ.
+UST_TF = {'4h': '1d', '1d': '1w'}
+
+
+def lucid_sar(h, l, ini=0.02, inc=0.02, mx=0.2):
+    n = len(h)
+    sar = np.full(n, np.nan)
+    up_p = ep_p = sar_p = af_p = nt_p = None
+    for i in range(n):
+        up, nt, ep, s, af = True, False, h[i], l[i], ini
+        if up_p is not None:
+            ep = max(h[i], ep_p) if up_p else min(l[i], ep_p)
+            if nt_p:
+                af = ini
+            else:
+                af = min(mx, af_p + inc) if ep != ep_p else af_p
+            s = sar_p + af * (ep - sar_p)
+            if up_p:
+                s = min(s, l[i - 1])
+                if i >= 2:
+                    s = min(s, l[i - 2])
+                if s > l[i]:
+                    up, nt, s, ep = False, True, max(h[i], ep_p), min(l[i], l[i - 1])
+                else:
+                    up, nt = True, False
+            else:
+                s = max(s, h[i - 1])
+                if i >= 2:
+                    s = max(s, h[i - 2])
+                if s < h[i]:
+                    up, nt, s, ep = True, True, min(l[i], ep_p), max(h[i], h[i - 1])
+                else:
+                    up, nt = False, False
+        sar[i] = s
+        up_p, ep_p, sar_p, af_p, nt_p = up, ep, s, af, nt
+    return sar
+
+
+def _ema(x, n):
+    return pd.Series(x).ewm(span=n, adjust=False).mean().values
+
+
+def tsi_up(c):
+    """TSI 9/3 + LinReg 10; renk = regresyon bu mum > onceki mum (ZNCR / Uludag paneli ile ayni)"""
+    pc = np.diff(c, prepend=np.nan)
+    pc[0] = 0.0
+    num = _ema(_ema(pc, 9), 3)
+    den = _ema(_ema(np.abs(pc), 9), 3)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        tsi = np.where(den > 0, num / den, 0.0)
+    lr = linreg_end(tsi, 10)
+    up = np.zeros(len(c), bool)
+    up[1:] = lr[1:] > lr[:-1]
+    ok = np.zeros(len(c), bool)
+    ok[1:] = ~np.isnan(lr[1:]) & ~np.isnan(lr[:-1])
+    return up, ok
+
+
+def uyum_etiketi(dfs, tf, idx):
+    try:
+        df = dfs[tf]
+        h, l, c, ct = df['high'].values, df['low'].values, df['close'].values, df['close_time'].values
+        ort = (pine_sar(h, l, c, 0.02, 0.01, 0.1) + pine_sar(h, l, c, 0.02, 0.02, 0.2) + lucid_sar(h, l)) / 3
+        tu, tok = tsi_up(c)
+        a = bool(tok[idx] and tu[idx])
+        u = dfs.get(UST_TF.get(tf))
+        b = None
+        if u is not None and len(u) > 30:
+            uu, uok = tsi_up(u['close'].values)
+            p = np.searchsorted(u['close_time'].values, ct[idx], side='right') - 1
+            b = bool(p >= 0 and uok[p] and uu[p])
+        s = bool(c[idx] > ort[idx])
+        if b is None:
+            return ''
+        eksik = [ad for ok, ad in ((a, 'TSI'), (b, 'ust TSI'), (s, 'SAR ort')) if not ok]
+        return 'HEPSI UYUMLU' if not eksik else f'uyum {3 - len(eksik)}/3 (eksik: {", ".join(eksik)})'
+    except Exception as e:
+        print('uyum hata', tf, e)
+        return ''
+
+
 # ---------------------- SINYALLER ----------------------
 def sinif(hi, lo, c, i):
     """Rengi hesaba katmaz; sadece bantlarin yonu/sirasi ve fiyatin konumu.
@@ -373,6 +458,11 @@ def scan_coin(sym, dfs, co_times, now_ms):
                                      kosul_deg=((c[-1] / c[j] - 1) * 100) if j is not None else '',
                                      kosul_fiyat=c[j] if j is not None else '',
                                      mavi_simdi='mavi ustte' if hi[n - 1] > lo[n - 1] else 'mavi altta')))
+    for r in out:
+        if r['tip'] == 'LRC' and r['yon'] == 'LONG' and r['tf'] in UST_TF and r['durum'] in ('LONG', 'TAKIP->LONG'):
+            n_ = len(dfs[r['tf']])
+            idx = n_ - 1 - (r['kosul_ago'] if r['durum'] == 'TAKIP->LONG' else r['bars_ago'])
+            r['uyum'] = uyum_etiketi(dfs, r['tf'], idx)
     return out
 
 
@@ -400,6 +490,8 @@ def fmt_p(r):
     s += f" | kesismeden beri {r['degisim']:+.1f}%"
     if r['hacim_x'] == r['hacim_x']:
         s += f" | hacim {r['hacim_x']:.1f}x"
+    if r.get('uyum'):
+        s += f" | {r['uyum']}"
     return s
 
 
