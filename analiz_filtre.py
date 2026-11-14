@@ -95,21 +95,32 @@ def filtreler(df):
         r = np.full(len(a), np.nan); r[k:] = a[:-k]; return r
     tek = np.zeros(len(c), bool)
     yana = np.zeros(len(c), bool)
+    tek_dn = np.zeros(len(c), bool)
+    yana_dn = np.zeros(len(c), bool)
     with np.errstate(invalid='ignore'):
         for x in (luc, lin, out, slw, fst, mod):
             tek |= np.nan_to_num((kay(x) > kay(c)) & (h > kay(x)) & (x < c) & (kay(x, 2) < kay(c, 2))).astype(bool)
             yana |= np.nan_to_num((c > x) & np.isclose(x, kay(x), rtol=0, atol=tol)).astype(bool)
+            # TERS YON (sadece test icin, indikatorde YOK): tek SAR ve yana atma, fiyatin USTUNDE
+            tek_dn |= np.nan_to_num((kay(x) < kay(c)) & (l < kay(x)) & (x > c) & (kay(x, 2) > kay(c, 2))).astype(bool)
+            yana_dn |= np.nan_to_num((c < x) & np.isclose(x, kay(x), rtol=0, atol=tol)).astype(bool)
     tu, tok = tsi_up(c)
-    return dict(ort=ort, bir=son_k(bir), tek=son_k(tek), yana=son_k(yana), tsi=tu, tsi_ok=tok)
+    return dict(ort=ort, bir=son_k(bir), tek=son_k(tek), yana=son_k(yana), tek_dn=son_k(tek_dn), yana_dn=son_k(yana_dn), tsi=tu, tsi_ok=tok)
 
 
-def hit(h, l, ref, bas, yon, uf):
+def hit(h, l, ref, bas, yon, uf, ters=False):
+    """uf mum icinde %10; ters=True ise (hit, %10 gelmeden onceki en buyuk ters hareket %) dondurur"""
+    t = 0.0
     for j in range(bas + 1, bas + uf + 1):
-        if yon == 'LONG' and h[j] >= ref * (1 + ESIK):
-            return True
-        if yon == 'SHORT' and l[j] <= ref * (1 - ESIK):
-            return True
-    return False
+        if yon == 'LONG':
+            t = min(t, l[j] / ref - 1)
+            if h[j] >= ref * (1 + ESIK):
+                return (True, -t * 100) if ters else True
+        else:
+            t = max(t, h[j] / ref - 1)
+            if l[j] <= ref * (1 - ESIK):
+                return (True, t * 100) if ters else True
+    return (False, abs(t) * 100) if ters else False
 
 
 def analiz(sym, d):
@@ -150,10 +161,13 @@ def analiz(sym, d):
                     r['tsi_ust'] = bool(uf_[1][p] == L)
             r['sar_ort'] = bool((c[k] > f['ort'][k]) == L) if not np.isnan(f['ort'][k]) else None
             r['birlesme'] = bool(f['bir'][k])
-            r['tek'] = bool(f['tek'][k])
-            r['yana'] = bool(f['yana'][k])
+            r['tek'] = bool(f['tek'][k] if L else f['tek_dn'][k])
+            r['yana'] = bool(f['yana'][k] if L else f['yana_dn'][k])
             for uf, ad in zip(UFUK[tf], UFUK_AD[tf]):
-                r['hit_' + ad] = hit(h, l, c[k], k, yon, uf) if k + uf <= n - 1 else None
+                if k + uf <= n - 1:
+                    r['hit_' + ad], r['ters_' + ad] = hit(h, l, c[k], k, yon, uf, ters=True)
+                else:
+                    r['hit_' + ad], r['ters_' + ad] = None, None
             ev.append(r)
         for uf, ad in zip(UFUK[tf], UFUK_AD[tf]):
             for b in range(LN, n - uf - 1, 6 if tf == '4h' else 1):
@@ -165,47 +179,42 @@ def yz(x):
     return f'%{x * 100:.0f}' if x == x else '-'
 
 
-def satir(ad, x, col):
+def grup(ad, x, col, tcol, orta):
     y = x[x[col].notna()]
     if len(y) == 0:
-        return f'  {ad:<34} -'
-    return f'  {ad:<34} {yz(y[col].astype(bool).mean()):>4}  (n={len(y)})'
+        return f'{ad}: -'
+    hb = y[col].astype(bool)
+    a, b = y[y.zaman < orta], y[y.zaman >= orta]
+    ya = lambda z: yz(z[col].astype(bool).mean()) if len(z) else '-'
+    return (f'{ad}: {yz(hb.mean())} (n={len(y)}, {y.zaman.dt.date.nunique()} farkli gun) | '
+            f'1.yari {ya(a)} (n={len(a)}), 2.yari {ya(b)} (n={len(b)}) | '
+            f'ters medyan %{y[tcol].median():.1f}, ters>%10: {yz((y[tcol] > 10).mean())}')
 
 
 def ozet(df, tb):
     tb = pd.DataFrame(tb, columns=['tf', 'ufuk', 'up', 'dn'])
-    sat = [f'FILTRE ANALIZI (LRC300 + LONG/SHORT kosulu, esik %{ESIK*100:.0f}, olcum SINYAL anindan)']
+    sat = [f'FILTRE ANALIZI 2 (esik %{ESIK*100:.0f}, olcum SINYAL anindan; her zaman diliminde donem ortadan ikiye bolundu)',
+           'ters = %10 gelmeden (gelmezse sure sonuna kadar) aleyhe en buyuk hareket']
     tfad = {'4h': '4S', '1d': 'G'}
     for tf in ('4h', '1d'):
+        orta = df[df.tf == tf]['zaman'].quantile(0.5)
+        sat.append(f'{tfad[tf]}: bolme tarihi {orta:%d.%m.%Y}')
         for ad in UFUK_AD[tf]:
-            col = 'hit_' + ad
+            col, tcol = 'hit_' + ad, 'ters_' + ad
             for yon in ('LONG', 'SHORT'):
                 x = df[(df.tf == tf) & (df.yon == yon) & df[col].notna()]
                 if not len(x):
                     continue
                 t = tb[(tb.tf == tf) & (tb.ufuk == ad)]
-                tab = t['up' if yon == 'LONG' else 'dn'].mean()
                 sat.append('')
-                sat.append(f'===== {tfad[tf]} {yon}, {ad} icinde %10 =====')
-                sat.append(f'  {"TABAN (rastgele mum)":<34} {yz(tab):>4}')
-                sat.append(satir('Tum kesismeler', x, col))
-                ust = 'G' if tf == '4h' else 'H'
-                yonlu = [('tsi', f'TSI {tfad[tf]} uyumlu'), ('tsi_ust', f'TSI {ust} (ust) uyumlu'), ('sar_ort', 'Fiyat SAR ort. dogru tarafta')]
-                for fc, fad in yonlu:
-                    sat.append(satir(fad + ' EVET', x[x[fc] == True], col))
-                    sat.append(satir(fad + ' HAYIR', x[x[fc] == False], col))
-                for fc, fad in [('birlesme', 'SAR birlesme var'), ('tek', 'Tek SAR var'), ('yana', 'Yana atan SAR var')]:
-                    if fc in ('tek', 'yana') and yon == 'SHORT':
-                        continue
-                    sat.append(satir(fad, x[x[fc] == True], col))
+                sat.append(f'===== {tfad[tf]} {yon}, {ad} icinde %10 | TABAN {yz(t["up" if yon == "LONG" else "dn"].mean())} =====')
+                sat.append(grup('Tum kesismeler', x, col, tcol, orta))
                 hep = x[(x.tsi == True) & (x.tsi_ust == True) & (x.sar_ort == True)]
-                sat.append(satir('HEPSI UYUMLU (TSI+ust TSI+SAR ort)', hep, col))
-                if yon == 'LONG':
-                    hep2 = hep[hep.birlesme | hep.tek | hep.yana]
-                    sat.append(satir('  + birlesme/tek/yana en az biri', hep2, col))
-                else:
-                    hep2 = hep[hep.birlesme]
-                    sat.append(satir('  + SAR birlesme', hep2, col))
+                sat.append(grup('HEPSI UYUMLU', hep, col, tcol, orta))
+                sat.append(grup('HEPSI UYUMLU + birlesme/tek/yana', hep[hep.birlesme | hep.tek | hep.yana], col, tcol, orta))
+                sat.append(grup('Uyumsuz (en az biri HAYIR)', x[(x.tsi == False) | (x.tsi_ust == False) | (x.sar_ort == False)], col, tcol, orta))
+                if yon == 'SHORT':
+                    sat.append(grup('Ters yon tek/yana var (SADECE TEST)', x[x.tek | x.yana], col, tcol, orta))
     sat.append('')
     sat.append(f'Donem: {df["zaman"].min():%d.%m.%Y} - {df["zaman"].max():%d.%m.%Y}, olay: {len(df)}, coin: {df["sym"].nunique()}')
     return '\n'.join(sat)
