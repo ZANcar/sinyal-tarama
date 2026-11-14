@@ -17,11 +17,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_filtre.py
+      - run: python analiz_yana.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
           path: |
-            filtre_analiz.csv
-            filtre_ozet.txt
+            yana_analiz.csv
+            yana_ozet.txt
