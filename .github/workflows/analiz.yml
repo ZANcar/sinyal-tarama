@@ -18,6 +18,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python analiz_short.py
+        env:
+          SADECE_A: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -101,10 +101,16 @@ def analiz(sym, d):
             geri = float(np.max((tepe - segl) / tepe))            # yesil->turuncu arasi en buyuk geri cekilme
             yuk = c[t] / c[g] - 1
             stop3 = float(np.max(h[max(t - 2, 0):t + 1])) * 1.005
-            if egim_g < 0 and geri < 0.05 and yuk >= 0.10:
-                ekle('A) 2.tur tehlikeli (SHORT)', t, stop3, dict(mum_arasi=t - g, yuk=yuk * 100))
+            if egim_g < 0 and yuk >= 0.05:
+                for esik in (0.10, 0.15, 0.20):
+                    if geri < esik:
+                        ekle(f'A) 2.tur: LRC asagiyken yesil, geri cekilme <%{esik*100:.0f}, yukselis >=%5 (SHORT)', t, stop3, dict(mum_arasi=t - g, yuk=yuk * 100))
+            if egim_g < 0:
+                ekle('A0) yesil LRC asagiyken, sonraki turuncu (filtre yok) (SHORT)', t, stop3, dict(mum_arasi=t - g, yuk=yuk * 100, geri=geri * 100))
             if geri >= 0.10 and egim_t > 0:
                 ekle('1.tur ideal (LONG beklenir)', t, stop3, dict(mum_arasi=t - g, yuk=yuk * 100))
+        if os.environ.get('SADECE_A'):
+            continue
         # ---- B) coklu kesisme: son 30 mumda 3+ kesisme (her kumede ilk kez 3'e ulasilan kesisme)
         idx = np.array([x[0] for x in kes])
         onceki_say = 0
