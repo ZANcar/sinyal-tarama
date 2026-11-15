@@ -138,7 +138,8 @@ def analiz(sym, d):
         for b in range(LN + 10, n - uf - 1, 6 if tf == '4h' else 1):
             g = c[b]
             taban.append((tf, bool((l[b + 1:b + uf + 1] <= g * 0.9).any()), bool((l[b + 1:b + uf + 1] <= g * 0.8).any()),
-                          bool((h[b + 1:b + uf + 1] >= g * 1.1).any()), bool((h[b + 1:b + uf + 1] >= g * 1.2).any())))
+                          bool((h[b + 1:b + uf + 1] >= g * 1.1).any()), bool((h[b + 1:b + uf + 1] >= g * 1.2).any()),
+                          (1 - c[b + uf] / g) * 100 - KOM))
     return ev, taban
 
 
@@ -164,7 +165,7 @@ def satir(ad, x, orta):
 
 
 def ozet(df, tb):
-    tb = pd.DataFrame(tb, columns=['tf', 'dn10', 'dn20', 'up10', 'up20'])
+    tb = pd.DataFrame(tb, columns=['tf', 'dn10', 'dn20', 'up10', 'up20', 'rs'])
     S = ['SHORT ANALIZI (giris: olay mumunun kapanisi; SHORT islem sonucu FIYAT %, komisyon %0.1 dahil)',
          'Not: "1.tur ideal" satiri karsilastirma icindir; orada %10/%20 YUKSELIS oranina bakin.']
     tfad = {'4h': '4S', '1d': 'G'}
@@ -177,13 +178,16 @@ def ozet(df, tb):
         S.append('')
         S.append(f'===== {tfad[tf]}, {HAD[tf]} icinde | TABAN: %10 dusus {yz(t.dn10.mean())}, %20 dusus {yz(t.dn20.mean())}, '
                  f'%10 yukselis {yz(t.up10.mean())}, %20 yukselis {yz(t.up20.mean())} | bolme {orta:%d.%m.%Y} =====')
+        S.append(f'  RASTGELE SHORT (her mumda ac, sure sonunda kapat): ort %{t.rs.mean():+.2f}, kazanan {yz((t.rs > 0).mean())}  <- sinyallerin "sadece sure" sonucu bununla karsilastirilmali')
         for tur in sorted(x0.tur.unique()):
             x = x0[x0.tur == tur]
             S.append(satir(tur, x, orta))
             if 'SHORT' in tur:
                 S.append(satir('   + HEPSI UYUMLU SHORT (TSI kirmizi, ust TSI kirmizi, fiyat SAR ort altinda)', x[x.hepsi], orta))
     S.append('')
-    S.append(f'Donem: {df.zaman.min():%d.%m.%Y} - {df.zaman.max():%d.%m.%Y}, coin: {df.sym.nunique()}')
+    import analiz_kesisme as a1
+    S.append(f'Donem: {df.zaman.min():%d.%m.%Y} - {df.zaman.max():%d.%m.%Y}, coin: {df.sym.nunique()} '
+             f'(bunlardan kaldirilmis: {df[df.sym.isin(a1.KALDIRILAN)].sym.nunique()}, olay: {int(df.sym.isin(a1.KALDIRILAN).sum())})')
     return '\n'.join(S)
 
 
@@ -197,6 +201,8 @@ def main():
     ev, tb, t0 = [], [], time.time()
     with ThreadPoolExecutor(st.THREADS) as ex:
         for k, (s, d) in enumerate(ex.map(load, syms), 1):
+            if not a1.gecerli(s, d.get('4h')):
+                continue
             try:
                 e, t = analiz(s, d)
                 ev += e; tb += t

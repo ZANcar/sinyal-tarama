@@ -125,6 +125,8 @@ def main():
     ev, t0 = [], time.time()
     with ThreadPoolExecutor(st.THREADS) as ex:
         for k, (s, d) in enumerate(ex.map(load, syms), 1):
+            if not a1.gecerli(s, d.get('4h')):
+                continue
             try:
                 ev += analiz(s, d)
             except Exception as er:
@@ -133,7 +135,10 @@ def main():
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     df = pd.DataFrame(ev)
     df.to_csv('islem_analiz.csv', index=False)
-    txt = ozet(df)
+    txt = ozet(df) + f"\nKaldirilmis coinlerden gelen islem: {int(df.sym.isin(a1.KALDIRILAN).sum())} (coin: {df[df.sym.isin(a1.KALDIRILAN)].sym.nunique()})"
+    k = df[(df.tf == '4h') & (df.hepsi) & df.sym.isin(a1.KALDIRILAN)]
+    if len(k):
+        txt += '\n4S HEPSI UYUMLU, sadece kaldirilmis coinler, kural 4 sonuclari: ' + ', '.join(f"{r.sym} %{r['4) Stop giristeki SAR ort / hedef +20']:+.1f}" for _, r in k.iterrows())
     open('islem_ozet.txt', 'w').write(txt)
     print('\n=====OZET=====\n' + txt + '\n=====SON=====')
 

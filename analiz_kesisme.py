@@ -3,7 +3,7 @@
 # Soru: 4S LRC300 kesismesinden sonra, kosul (LONG/SHORT) saglanan kesismelerde
 #       en fazla 4 gun (24 mum) icinde kural yonunde %10 hareket geliyor mu?
 # Kesisme, kosul ve LRC hesabi sinyal_tarama.py'deki fonksiyonlarin AYNISI (import edilir).
-import time
+import os, time
 import numpy as np
 import pandas as pd
 from concurrent.futures import ThreadPoolExecutor
@@ -33,7 +33,30 @@ def coin_listesi(host):
         b = sym[:-4]
         return b not in st.KEEP and (b in st.EXTRA_EXCL or (b.endswith('B') and len(b) >= 3 and b not in old_bases))
     syms = [s for s in syms if not noncrypto(s) and s.isascii()]
+    if os.environ.get('DELIST'):
+        ek = []
+        for x in info['symbols']:
+            if x['status'] != 'BREAK' or x['quoteAsset'] != 'USDT':
+                continue
+            b = x['baseAsset']
+            if b in st.STABLE or b.endswith(('UP', 'DOWN', 'BULL', 'BEAR')) or not x['symbol'].isascii() or noncrypto(x['symbol']):
+                continue
+            ek.append(x['symbol'])
+        KALDIRILAN.update(ek)
+        syms = sorted(set(syms) | set(ek))
+        print('kaldirilmis coin adayi:', len(ek))
     return syms
+
+
+KALDIRILAN = set()
+SINIR = 1733011200000   # 01.12.2024: bundan once son mumu olan kaldirilmis coinler alinmaz
+
+
+def gecerli(sym, df):
+    """kaldirilmis coin, test doneminden once kapanmissa alma"""
+    if sym in KALDIRILAN and (df is None or len(df) == 0 or int(df['close_time'].iloc[-1]) < SINIR):
+        return False
+    return True
 
 
 def ilk_hit(h, l, ref, bas, yon):
