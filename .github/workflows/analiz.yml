@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_short_uyum.py
+      - run: python analiz_ters.py
         env:
           DELIST: "1"
       - uses: actions/upload-artifact@v4
@@ -25,5 +25,5 @@ jobs:
         with:
           name: kesisme-analiz
           path: |
-            short_uyum_ozet.txt
-            short_uyum_analiz.csv
+            ters_ozet.txt
+            ters_analiz.csv
