@@ -17,10 +17,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_short.py
-        env:
-          DELIST: "1"
-      - run: python analiz_islem.py
+      - run: python analiz_uyumsuz.py
         env:
           DELIST: "1"
       - uses: actions/upload-artifact@v4
@@ -28,7 +25,5 @@ jobs:
         with:
           name: kesisme-analiz
           path: |
-            short_ozet.txt
-            short_analiz.csv
-            islem_ozet.txt
-            islem_analiz.csv
+            uyumsuz_ozet.txt
+            uyumsuz_analiz.csv
