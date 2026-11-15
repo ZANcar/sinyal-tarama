@@ -17,10 +17,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_portfoy.py
+      - run: python analiz_short.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
           path: |
-            portfoy_ozet.txt
+            short_ozet.txt
+            short_analiz.csv
