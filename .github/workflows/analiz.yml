@@ -20,10 +20,18 @@ jobs:
       - run: python analiz_takip.py
         env:
           DELIST: "1"
+          DUSUS: "0.50"
+      - run: python analiz_takip.py
+        env:
+          DELIST: "1"
+          DUSUS: "0.60"
+      - run: echo bitti
+        env:
+          DELIST: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
           path: |
-            takip_ozet.txt
-            takip_analiz.csv
+            takip_ozet_*.txt
+            takip_analiz_*.csv

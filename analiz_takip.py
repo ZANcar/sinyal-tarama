@@ -9,7 +9,7 @@
 #   C1: kesisme fiyati g'ye ulasinca | C2: g*1.25'e ulasinca | C3: gunluk kapanis SAR ort altina inince
 #   C2s: C2 + stop girisin %30 alti
 # Karsilastirma: ayni kurallar RASTGELE haftalarda (ayni coinler, ayni donem).
-import time, zlib
+import os, time, zlib
 import numpy as np
 import pandas as pd
 from concurrent.futures import ThreadPoolExecutor
@@ -19,6 +19,8 @@ import analiz_filtre as af
 LENS = (100, 150)
 PEN = 365
 KOM = 0.1
+DUS = float(os.environ.get('DUSUS', '0.30'))   # giris icin kesisme fiyatina gore dusus esigi
+ES = 1 - DUS
 
 
 def cikis(o, h, l, c, ort, j, p, g, tip):
@@ -50,9 +52,9 @@ def olay(dd, ct_w, i_close_ms, g, sym, ln, zaman, rastgele):
     gir = {}
     d30 = None
     for j in range(s, e):
-        if d30 is None and l[j] <= g * 0.70:
+        if d30 is None and l[j] <= g * ES:
             d30 = j
-            gir['G1'] = (j, min(g * 0.70, o[j]))
+            gir['G1'] = (j, min(g * ES, o[j]))
         if 'G3' not in gir and uy[j]:
             gir['G3'] = (j, c[j])
         if d30 is not None and j > d30 and 'G2' not in gir and uy[j]:
@@ -110,8 +112,8 @@ def pf(g):
 
 
 def ozet(df):
-    S = ['TESPIT -> TAKIP -> GIRIS -> CIKIS (haftalik turuncu kesisme, kaldiracsiz, takip 1 yil, islem en fazla 1 yil)',
-         'G1 = kesisme fiyatinin %30 alti | G2 = %30 dususten SONRA gunluk HEPSI UYUMLU | G3 = ilk gunluk HEPSI UYUMLU',
+    S = [f'TESPIT -> TAKIP -> GIRIS -> CIKIS (haftalik turuncu kesisme, kaldiracsiz, takip 1 yil, islem en fazla 1 yil)',
+         f'DUSUS ESIGI %{DUS*100:.0f} | G1 = kesisme fiyatinin %{DUS*100:.0f} alti | G2 = %{DUS*100:.0f} dususten SONRA gunluk HEPSI UYUMLU | G3 = ilk gunluk HEPSI UYUMLU',
          'C1 = kesisme fiyati | C2 = kesisme +%25 | C3 = gunluk kapanis SAR ort alti | C2s = C2 + stop -%30',
          'girdi = takip suresinde giris kosulu olustu mu | kazanc = karli islem orani | dd = islem sirasindaki en derin dusus (medyan)',
          '"acik" = veri bitti, islem hala acik (bugunku fiyatla sayildi).']
@@ -163,9 +165,9 @@ def main():
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     df = pd.DataFrame(ev)
-    df.to_csv('takip_analiz.csv', index=False)
+    df.to_csv(f'takip_analiz_{int(DUS*100)}.csv', index=False)
     txt = ozet(df)
-    open('takip_ozet.txt', 'w').write(txt)
+    open(f'takip_ozet_{int(DUS*100)}.txt', 'w').write(txt)
     print('\n=====OZET=====\n' + txt + '\n=====SON=====')
 
 
