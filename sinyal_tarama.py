@@ -480,6 +480,8 @@ def fp(x):
 
 def fmt_p(r):
     s = f"[{TF_KISA[r['tf']]}] {r['sym']} {r['yon']}"
+    if r['tf'] == '1w':
+        s += f" ({r['ad']})"          # haftalikta LRC150 / LRC100 hangisi oldugu (grafikte 300 gorunur)
     kes = 'bu mum' if r['bars_ago'] == 0 else f"{r['bars_ago']} mum once"
     kes += f" @{fp(r['kapanis'])}"
     if r['durum'].startswith('TAKIP->'):
@@ -533,7 +535,7 @@ def build_message(sig, nsym, skipped):
     if tk:
         L.append(f"\n--- TAKIP: yeni kesisme, kosul henuz yok ({len(tk)}) ---")
         for tf in TFS:
-            z = sorted(f"{r['sym'][:-4]}({r['bars_ago']}m) {fp(r['kapanis'])}" for r in tk if r['tf'] == tf)
+            z = sorted(f"{r['sym'][:-4]}({r['bars_ago']}m{', ' + r['ad'] if tf == '1w' else ''}) {fp(r['kapanis'])}" for r in tk if r['tf'] == tf)
             if z:
                 L.append(f"{TF_KISA[tf]}: " + ', '.join(z))
     sar = [r for r in sig if r['tip'] == 'SAR BIRLESME']
