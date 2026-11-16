@@ -466,6 +466,107 @@ def scan_coin(sym, dfs, co_times, now_ms):
     return out
 
 
+# ---------------------- KAGIT TAKIP (gercek emir YOK) ----------------------
+# Kural (Ozan onayi 16.11.2026; analiz dalinda analiz_cikis2.py, E5):
+#   GIRIS: gunluk LRC300 LONG kosulu (kesismeden sonra en fazla TAKIP_BARS['1d'] gun) + o gun HEPSI UYUMLU
+#          (G TSI yesil + H TSI yesil + kapanis G SAR ort ustu) -> gunluk kapanistan, KALDIRACSIZ.
+#   +%30'a kadar STOP: giristeki G SAR ort (fiyat oraya inerse cik).
+#   +%30 goruldukten sonra 4S'e gec: 4S TSI kirmizi VE 4S kapanis 4S SAR ort altinda -> CIKIS.
+#   En fazla 120 gun.
+# Durum dosyasi yok: her calismada gecmisten yeniden hesaplanir; sadece bu pencerede olan olaylar bildirilir.
+KT_MAXG = 120
+KT_HEDEF = 1.30
+
+
+def _sar_ort(h, l, c):
+    return (pine_sar(h, l, c, 0.02, 0.01, 0.1) + pine_sar(h, l, c, 0.02, 0.02, 0.2) + lucid_sar(h, l)) / 3
+
+
+def kagit_takip(sym, dfs, now_ms):
+    """donus: (olaylar, acik_islemler)"""
+    D, W, F = dfs.get('1d'), dfs.get('1w'), dfs.get('4h')
+    if D is None or W is None or F is None or len(D) < 400 or len(W) < 30 or len(F) < 200:
+        return [], []
+    h, l, c, o, ct = (D[x].values for x in ('high', 'low', 'close', 'open', 'close_time'))
+    n = len(c)
+    ort = _sar_ort(h, l, c)
+    tu, tok = tsi_up(c)
+    wu, wok = tsi_up(W['close'].values)
+    wct = W['close_time'].values
+    fh, fl, fc, fct = (F[x].values for x in ('high', 'low', 'close', 'close_time'))
+    fort = _sar_ort(fh, fl, fc)
+    ftu, ftok = tsi_up(fc)
+    hi, lo, up, dn = lrc(h, l, 300)
+    allc = np.sort(np.concatenate([up, dn]))
+    yeni = lambda t: now_ms - t <= WINDOW_HOURS * 3600 * 1000
+    olay, acik = [], []
+    bas = n - 1 - (KT_MAXG + TAKIP_BARS['1d'] + 5)
+    for idx, i in enumerate(allc):
+        i = int(i)
+        if i < 300 + SLOPE_K or i < bas:
+            continue
+        nxt = int(allc[idx + 1]) if idx + 1 < len(allc) else n
+        k = next((kk for kk in range(i, min(nxt, i + TAKIP_BARS['1d'] + 1)) if sinif(hi, lo, c, kk) == 'LONG'), None)
+        if k is None or n - 1 - k > KT_MAXG:
+            continue
+        p = np.searchsorted(wct, ct[k], side='right') - 1
+        if not (tok[k] and tu[k] and p >= 0 and wok[p] and wu[p] and ort[k] == ort[k] and c[k] > ort[k]):
+            continue
+        g = c[k]
+        stop0 = ort[k]
+        base = dict(sym=sym, giris_t=ct[k], giris=g, stop=stop0)
+        if yeni(ct[k]):
+            olay.append(dict(base, tip='GIRIS'))
+        gordu = False
+        cikis = None
+        q0 = np.searchsorted(fct, ct[k], side='right')          # girisden sonraki ilk 4S mum
+        son_g = min(k + KT_MAXG, n - 1)
+        # gunluk mumlar + son gunluk kapanistan sonraki 4S mumlari, 4S cozunurlukte
+        for q in range(q0, len(fct)):
+            if fct[q] > ct[son_g] and son_g < n - 1:
+                cikis = ('SURE', c[son_g], ct[son_g])
+                break
+            if not gordu:
+                if fl[q] <= stop0:
+                    cikis = ('STOP', stop0, fct[q])
+                    break
+                if fh[q] >= g * KT_HEDEF:
+                    gordu = True
+                    if yeni(fct[q]):
+                        olay.append(dict(base, tip='+%30', t=fct[q], fiyat=g * KT_HEDEF))
+                    continue
+            else:
+                if ftok[q] and not ftu[q] and fort[q] == fort[q] and fc[q] < fort[q]:
+                    cikis = ('4S CIKIS', fc[q], fct[q])
+                    break
+        if cikis:
+            if yeni(cikis[2]):
+                olay.append(dict(base, tip='CIKIS', neden=cikis[0], fiyat=cikis[1], t=cikis[2], getiri=(cikis[1] / g - 1) * 100))
+        else:
+            acik.append(dict(base, simdi=fc[-1], getiri=(fc[-1] / g - 1) * 100, asama='4S takipte' if gordu else 'stop bekliyor',
+                             gun=(now_ms - ct[k]) / 86400000))
+    return olay, acik
+
+
+def kt_satirlari(olay, acik, gunluk):
+    L = []
+    gun = lambda t: datetime.datetime.utcfromtimestamp(t / 1000).strftime('%d.%m')
+    if olay:
+        L.append(f'\n##### KAGIT TAKIP: GUNLUK HEPSI UYUMLU ({len(olay)}) - gercek emir YOK, kaldiracsiz #####')
+        for r in sorted(olay, key=lambda r: (['GIRIS', '+%30', 'CIKIS'].index(r['tip']), r['sym'])):
+            if r['tip'] == 'GIRIS':
+                L.append(f"GIRIS {r['sym']} @{fp(r['giris'])} | stop (SAR ort) {fp(r['stop'])} ({(r['stop'] / r['giris'] - 1) * 100:+.1f}%) | +%30 hedefi {fp(r['giris'] * KT_HEDEF)}, sonra 4S takip")
+            elif r['tip'] == '+%30':
+                L.append(f"+%30 GORULDU {r['sym']} (giris {gun(r['giris_t'])} @{fp(r['giris'])}) | artik 4S takip: 4S TSI kirmizi + 4S kapanis SAR ort alti = CIKIS")
+            else:
+                L.append(f"CIKIS {r['sym']} ({r['neden']}) @{fp(r['fiyat'])} | giris {gun(r['giris_t'])} @{fp(r['giris'])} | sonuc {r['getiri']:+.1f}%")
+    if gunluk and acik:
+        L.append(f'\n--- KAGIT TAKIP: ACIK ISLEMLER ({len(acik)}) ---')
+        for r in sorted(acik, key=lambda r: r['giris_t']):
+            L.append(f"{r['sym'][:-4]} {gun(r['giris_t'])} @{fp(r['giris'])} -> {fp(r['simdi'])} ({r['getiri']:+.1f}%), {r['asama']}" + (f", stop {fp(r['stop'])}" if r['asama'] == 'stop bekliyor' else ''))
+    return L
+
+
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
@@ -546,7 +647,7 @@ def build_message(sig, nsym, skipped):
             if z:
                 L.append(f"{TF_KISA[tf]} ({len(z)}): " + ', '.join(z))
     if not sig:
-        L.append('\nYeni sinyal yok.')
+        L.append('\nYeni LRC/SAR sinyali yok.')
     ol = olcum_satirlari() if DAILY else []
     if ol:
         L.append('\n--- GECMIS OLCUM (kosullar saglaninca N gun sonra yon dogru muydu; taban = rastgele mum) ---')
@@ -669,15 +770,24 @@ def main():
                 t = df['time'].values[np.concatenate([up, dn]).astype(int)]
                 co_times[(tf, ln)] = np.sort(np.concatenate([co_times.get((tf, ln), np.array([], dtype=np.int64)), t]))
     sig, skipped, t0 = [], 0, time.time()
+    kt_olay, kt_acik = [], []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
                 skipped += 1
                 continue
             sig += scan_coin(sym, d, co_times, now_ms)
+            try:
+                a_, b_ = kagit_takip(sym, d, now_ms)
+                kt_olay += a_; kt_acik += b_
+            except Exception as e:
+                print('kagit takip hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY)
+    if kt:
+        msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
         msg += '\n\nTESHIS (kesisme zaman cizelgesi):\n' + '\n'.join(sorted(DEBUG_OUT))
     msg += f'\nTaranan liste: {MODE}, {len(syms)} coin, eski listede olmayan yeni coin: {len(yeni)}'
@@ -690,7 +800,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not DAILY:
+    if not sig and not kt_olay and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return
