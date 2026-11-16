@@ -20,11 +20,13 @@ jobs:
       - run: python analiz_takip.py
         env:
           DELIST: "1"
-          DUSUS: "0.50"
+          DUSUS: "0.15"
+          TESPIT: "1d"
       - run: python analiz_takip.py
         env:
           DELIST: "1"
-          DUSUS: "0.60"
+          DUSUS: "0.30"
+          TESPIT: "1d"
       - run: echo bitti
         env:
           DELIST: "1"
