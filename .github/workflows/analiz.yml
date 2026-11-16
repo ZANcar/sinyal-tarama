@@ -17,17 +17,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_takip.py
-        env:
-          DELIST: "1"
-          DUSUS: "0.15"
-          TESPIT: "1d"
-      - run: python analiz_takip.py
-        env:
-          DELIST: "1"
-          DUSUS: "0.30"
-          TESPIT: "1d"
-      - run: echo bitti
+      - run: python analiz_cikis.py
         env:
           DELIST: "1"
       - uses: actions/upload-artifact@v4
@@ -35,5 +25,5 @@ jobs:
         with:
           name: kesisme-analiz
           path: |
-            takip_ozet_*.txt
-            takip_analiz_*.csv
+            cikis_ozet.txt
+            cikis_analiz.csv
