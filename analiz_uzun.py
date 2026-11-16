@@ -23,6 +23,23 @@ def olc(h, l, c, k):
             r[f'min{w}'] = (l[k + 1:k + w + 1].min() / g - 1) * 100
         else:
             r[f'max{w}'] = r[f'min{w}'] = np.nan
+    if k + 52 <= n - 1:
+        seg_l, seg_h = l[k + 1:k + 53], h[k + 1:k + 53]
+        d = int(np.argmin(seg_l))
+        r['dip52'] = (seg_l[d] / g - 1) * 100
+        r['dipten52'] = (seg_h[d:].max() / seg_l[d] - 1) * 100            # dipten sonraki en yuksek (ayni 52 hafta)
+        r['dipsonra_ust52'] = float(seg_h[d:].max() > g)                    # dipten sonra kesisme fiyatini gecti mi
+        dus30 = np.where(seg_l <= g * 0.7)[0]
+        if len(dus30):
+            j = int(dus30[0])
+            r['d30'] = 1.0
+            r['d30_sonra_ust'] = float(seg_h[j:].max() > g)                   # %30 dustukten sonra giris fiyatini gecti mi
+            r['d30_sonra_25'] = float(seg_h[j:].max() >= g * 1.25)            # ... ve +%25'e cikti mi (1200 -> 600 -> 1500)
+        else:
+            r['d30'] = 0.0
+            r['d30_sonra_ust'] = r['d30_sonra_25'] = np.nan
+    else:
+        r['dip52'] = r['dipten52'] = r['dipsonra_ust52'] = r['d30'] = r['d30_sonra_ust'] = r['d30_sonra_25'] = np.nan
     r['maxhep'] = (h[k + 1:].max() / g - 1) * 100 if k < n - 1 else np.nan
     for e in ESIK:
         hit = np.where(h[k + 1:] >= g * (1 + e / 100))[0]
@@ -83,6 +100,15 @@ def blok(ad, x):
     S.append(f'     6 ayda en yuksek medyan %{a.max26.median():+.0f}, en dusuk medyan %{a.min26.median():+.0f} | '
              f'bugune kadar en yuksek medyan %{x.maxhep.median():+.0f} | bugunku getiri medyan %{x.simdi.median():+.0f}, '
              f'pozitif olan %{(x.simdi > 0).mean()*100:.0f}')
+    c = x.dropna(subset=['dip52'])
+    if len(c) >= 5:
+        d3 = c[c.d30 == 1]
+        S.append(f'     [1 yil, n={len(c)}] dip medyan %{c.dip52.median():+.0f} | dipten sonra en yuksek: medyan +%{c.dipten52.median():.0f}, '
+                 f'+%100 ustu %{(c.dipten52 >= 100).mean()*100:.0f}, +%150 ustu %{(c.dipten52 >= 150).mean()*100:.0f} | '
+                 f'dipten sonra kesisme fiyatini gecti %{c.dipsonra_ust52.mean()*100:.0f}')
+        if len(d3) >= 5:
+            S.append(f'     once %30+ dustu: %{c.d30.mean()*100:.0f} | bunlarin %{d3.d30_sonra_ust.mean()*100:.0f}\'i sonra giris fiyatini gecti, '
+                     f'%{d3.d30_sonra_25.mean()*100:.0f}\'i giristen +%25e cikti (1200->600->1500 tipi)')
     return S
 
 
