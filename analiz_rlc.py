@@ -1,15 +1,12 @@
-import numpy as np, pandas as pd, sinyal_tarama as st, analiz_filtre as af
+import requests, pandas as pd, sinyal_tarama as st
 host = st.pick_host()
-w = st.klines(host, 'RLCUSDT', '1w', 400); d = st.klines(host, 'RLCUSDT', '1d', 1000)
 print('=====OZET=====')
-hi, lo, up, dn = st.lrc(w.high.values, w.low.values, 100)
-T = lambda df, i: pd.to_datetime(df.time.values[i], unit='ms').date()
-print('H LRC100 son turuncu:', [(str(T(w, i)), w.close.values[i]) for i in up[-3:]], '| son yesil:', [(str(T(w, i)), w.close.values[i]) for i in dn[-3:]])
-print('H bantlar simdi:', round(hi[-1], 4), round(lo[-1], 4), '| son haftalar kapanis:', [(str(T(w, i)), w.close.values[i]) for i in range(-6, 0)])
-f = af.filtreler(d); wu, wok = af.tsi_up(w.close.values)
-c = d.close.values
-print('G son kapanis', c[-1], '| G TSI yesil', bool(f['tsi'][-1]), '| H TSI yesil (son kapanan hafta)', bool(wu[-1]), '| G SAR ort', round(f['ort'][-1], 4))
-i = int(up[-1]); g = w.close.values[i]
-s = int(np.searchsorted(d.close_time.values, w.close_time.values[i], side='right'))
-print(f'kesisme fiyati {g}, sonrasi en dusuk gunluk {d.low.values[s:].min():.4f} ({(d.low.values[s:].min()/g-1)*100:+.0f}%), simdi {(c[-1]/g-1)*100:+.0f}%')
+for sym, g in (('2ZUSDT', 0.01595), ('SAGAUSDT', 0.01351)):
+    r = requests.get(host + '/api/v3/klines', params=dict(symbol=sym, interval='4h', startTime=1763193600000, limit=40), timeout=20).json()
+    d = pd.DataFrame([x[:5] for x in r], columns=['t', 'o', 'h', 'l', 'c']).astype({'h': float, 'l': float, 'c': float})
+    d['t'] = pd.to_datetime(d.t, unit='ms') + pd.Timedelta(hours=3)
+    d = d[d.t < pd.Timestamp('2026-11-19 11:30')]
+    ih, il = d.h.idxmax(), d.l.idxmin()
+    print(f"{sym} giris {g}: en yuksek {d.h.max()} ({(d.h.max()/g-1)*100:+.1f}%, {d.t[ih]:%d.%m %H:%M}) | en dusuk {d.l.min()} ({(d.l.min()/g-1)*100:+.1f}%, {d.t[il]:%d.%m %H:%M}) | son {d.c.iloc[-1]} ({(d.c.iloc[-1]/g-1)*100:+.1f}%, {d.t.iloc[-1]:%d.%m %H:%M} mumu)")
+    print('  gunluk kapanislar:', [(f'{t:%d.%m %H}', c) for t, c in zip(d.t, d.c)][::6])
 print('=====SON=====')
