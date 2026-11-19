@@ -383,6 +383,7 @@ def fiyat_konum(hi, lo, c, i):
     return 'fiyat bantlarin ustunde' if c[i] > max(hi[i], lo[i]) else ('fiyat bantlarin altinda' if c[i] < min(hi[i], lo[i]) else 'fiyat bantlarin arasinda')
 
 
+BTC_UY = {}  # BTC 4S: kapanis zamani -> uyumlu mu (TSI yesil + kapanis SAR ort ustu); 4S LONG etiketinde bilgi
 BT = []      # olcum: (tf, yon, ufuk, getiri) -> gecmiste kosullar saglandiktan sonra N mum sonraki getiri
 BASE = {}    # taban: ayni coin/zaman diliminde herhangi bir mumdan sonraki getiri (karsilastirma icin)
 
@@ -463,6 +464,10 @@ def scan_coin(sym, dfs, co_times, now_ms):
             n_ = len(dfs[r['tf']])
             idx = n_ - 1 - (r['kosul_ago'] if r['durum'] == 'TAKIP->LONG' else r['bars_ago'])
             r['uyum'] = uyum_etiketi(dfs, r['tf'], idx)
+            if r['tf'] == '4h' and BTC_UY and sym != 'BTCUSDT':
+                b = BTC_UY.get(int(dfs['4h']['close_time'].values[idx]))
+                if b is not None:
+                    r['uyum'] = (r['uyum'] + ' | ' if r['uyum'] else '') + ('BTC uyumlu' if b else 'BTC uyumsuz')
     return out
 
 
@@ -759,6 +764,16 @@ def main():
     co_times = {}
     for ref in ('BTCUSDT', 'ETHUSDT'):
         _, d = load(ref)
+        if ref == 'BTCUSDT' and d.get('4h') is not None and len(d['4h']) > 400:
+            try:
+                b4 = d['4h']
+                bh, bl, bc = b4['high'].values, b4['low'].values, b4['close'].values
+                bo = _sar_ort(bh, bl, bc)
+                bu, bok = tsi_up(bc)
+                uy = bu & bok & (bo == bo) & (bc > np.nan_to_num(bo, nan=np.inf))
+                BTC_UY.update({int(t): bool(u) for t, u in zip(b4['close_time'].values, uy)})
+            except Exception as e:
+                print('BTC uyum hata', e)
         for tf in TFS:
             df = d.get(tf)
             if df is None:
