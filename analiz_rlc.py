@@ -1,13 +1,17 @@
-import numpy as np, pandas as pd, sinyal_tarama as st, analiz_filtre as af, analiz_piyasa as ap
+# KURU TEST: BTC etiketi. 19.11.2026 12:14 UTC taramasini yeniden uretir (Telegram'a GONDERMEZ).
+import datetime, numpy as np, sinyal_tarama_yeni as st
+now = int(datetime.datetime(2026, 11, 19, 12, 14, tzinfo=datetime.timezone.utc).timestamp() * 1000)
+st.NOW_CUT = now; st.WINDOW_HOURS = 4
 host = st.pick_host()
+d = {tf: st.klines(host, 'BTCUSDT', tf, st.BARS[tf]) for tf in st.TFS}
+b4 = d['4h']; bh, bl, bc = b4.high.values, b4.low.values, b4.close.values
+bo = st._sar_ort(bh, bl, bc); bu, bok = st.tsi_up(bc)
+uy = bu & bok & (bo == bo) & (bc > np.nan_to_num(bo, nan=np.inf))
+st.BTC_UY.update({int(t): bool(u) for t, u in zip(b4.close_time.values, uy)})
 print('=====OZET=====')
-for s in ('BTCUSDT', 'ARKUSDT'):
-    d = st.klines(host, s, '4h', 1500)
-    b = ap.btc_baglam(d, '4h').tail(3)
-    f = af.filtreler(d)
-    print(s, 'son 4S mumlar:', [(f'{t:%d.%m %H}', round(c, 5)) for t, c in zip(pd.to_datetime(d.time.values[-3:], unit='ms'), d.close.values[-3:])])
-    print('   uyum/donus/birles:', b[['btc_uyum', 'btc_donus', 'btc_birles']].values.tolist(), '| SAR ort', [round(x, 5) for x in f['ort'][-3:]])
-    if s == 'ARKUSDT':
-        hi, lo, up, dn = st.lrc(d.high.values, d.low.values, 300)
-        print('   bantlar', round(hi[-1], 4), round(lo[-1], 4), '| son kesismeler turuncu', [str(pd.to_datetime(d.time.values[i], unit='ms')) for i in up[-3:]], 'yesil', [str(pd.to_datetime(d.time.values[i], unit='ms')) for i in dn[-3:]])
+for s in ('ARKUSDT', 'MARSCOINUSDT'):
+    dd = {tf: st.klines(host, s, tf, st.BARS[tf]) for tf in st.TFS}
+    for r in st.scan_coin(s, dd, {}, now):
+        if r['tip'] == 'LRC':
+            print(st.fmt_p(r))
 print('=====SON=====')
