@@ -103,6 +103,71 @@ def s2(sym, d):
     return out
 
 
+def s3(sym, d):
+    """S3: gunluk LRC300 LONG + HEPSI UYUMLU (G TSI, H TSI, G SAR ort), BTC filtresi YOK.
+       a: stop giristeki G SAR ort, hedef +20, en fazla 10 gun | b: +%30'a kadar ayni stop, sonra 4S TSI kirmizi + 4S SAR ort alti -> cik, en fazla 120 gun"""
+    G, W, F = d['1d'], d['1w'], d['4h']
+    if G is None or W is None or len(G) < af.LN + 60 or len(W) < 30:
+        return []
+    o, h, l, c, ct = (G[x].values for x in ('open', 'high', 'low', 'close', 'close_time'))
+    n = len(c)
+    f = af.filtreler(G)
+    wu, wok = af.tsi_up(W.close.values)
+    wct = W.close_time.values
+    ff = af.filtreler(F) if F is not None and len(F) > 400 else None
+    hi, lo, up, dn = st.lrc(h, l, af.LN)
+    allc = np.sort(np.concatenate([up, dn]))
+    out = []
+    for idx, i in enumerate(allc):
+        i = int(i)
+        if i < af.LN + st.SLOPE_K:
+            continue
+        nxt = int(allc[idx + 1]) if idx + 1 < len(allc) else n
+        k = next((kk for kk in range(i, min(nxt, i + af.TAKIP['1d'] + 1)) if st.sinif(hi, lo, c, kk) == 'LONG'), None)
+        if k is None or k >= n - 2:
+            continue
+        p = np.searchsorted(wct, ct[k], side='right') - 1
+        if not (f['tsi_ok'][k] and f['tsi'][k] and p >= 0 and wok[p] and wu[p] and f['ort'][k] == f['ort'][k] and c[k] > f['ort'][k]):
+            continue
+        g, stop = c[k], f['ort'][k]
+        # a
+        yol, cik = [], None
+        for j in range(k + 1, min(k + 10, n - 1) + 1):
+            yol.append((ct[j], l[j], c[j]))
+            if l[j] <= stop:
+                cik = (ct[j], min(stop, o[j])); break
+            if h[j] >= g * 1.2:
+                cik = (ct[j], g * 1.2); break
+        if cik is None and yol:
+            cik = (yol[-1][0], yol[-1][2])
+        if cik:
+            out.append(dict(sis='S3a', sym=sym, giris_t=ct[k], giris=g, cikis_t=cik[0], cikis=cik[1], yol=yol))
+        # b (4S verisi bu tarihi kapsiyorsa)
+        if ff is None or F.close_time.values[0] > ct[k]:
+            continue
+        fct, fh, fl, fc = F.close_time.values, F.high.values, F.low.values, F.close.values
+        yol, cik, gordu = [], None, False
+        q0 = int(np.searchsorted(fct, ct[k], side='right'))
+        sonms = ct[min(k + 120, n - 1)]
+        for q in range(q0, len(fct)):
+            if fct[q] > sonms:
+                break
+            yol.append((fct[q], fl[q], fc[q]))
+            if not gordu:
+                if fl[q] <= stop:
+                    cik = (fct[q], stop); break
+                if fh[q] >= g * 1.3:
+                    gordu = True
+            elif ff['tsi_ok'][q] and not ff['tsi'][q] and ff['ort'][q] == ff['ort'][q] and fc[q] < ff['ort'][q]:
+                cik = (fct[q], fc[q]); break
+        if cik is None and yol:
+            cik = (yol[-1][0], yol[-1][2])
+        if cik:
+            out.append(dict(sis='S3b', sym=sym, giris_t=ct[k], giris=g, cikis_t=cik[0], cikis=cik[1], yol=yol,
+                            stop_mes=(stop / g - 1) * 100))
+    return out
+
+
 def simule(islemler, N, bas=None):
     T = sorted([x for x in islemler if bas is None or x['giris_t'] >= bas], key=lambda x: x['giris_t'])
     if not T:
@@ -170,7 +235,7 @@ def main():
     _, bd = load('BTCUSDT')
     b = ap.btc_baglam(bd['4h'], '4h')
     btc4 = dict(zip((bd['4h'].close_time.values).astype(np.int64), b.btc_uyum.values))
-    T1, T2 = [], []
+    T1, T2, T3 = [], [], []
     with ThreadPoolExecutor(st.THREADS) as ex:
         for s, d in ex.map(load, syms):
             if s == 'BTCUSDT' or not a1.gecerli(s, d.get('1d')):
@@ -178,14 +243,21 @@ def main():
             try:
                 T1 += s1(s, d, btc4)
                 T2 += s2(s, d)
+                T3 += s3(s, d)
             except Exception as er:
                 print('hata', s, er)
     S = ['PORTFOY SIMULASYONU | 100$ kasa, CROSS, 5x, islem basi 10$ teminat (50$ pozisyon), komisyon %0.1 | kaldirilmis coinler dahil',
          'S1 = 4S HEPSI UYUMLU + BTC uyumlu (stop SAR ort, hedef +20, 4 gun) | S2 = haftalik LRC100 takip (%30 dusus + G HEPSI UYUMLU, cikis kesisme fiyati, stop yok)',
          'tasfiye kontrolu en kotu durum: her gun tum acik pozisyonlar gunun en dusuk fiyatinda. "en dusuk kasa" bu en kotu durumdaki kasa.', '']
-    for ad, T in (('S1 (4S)', T1), ('S2 (haftalik)', T2), ('S1 + S2 birlikte', T1 + T2)):
+    T3a = [x for x in T3 if x['sis'] == 'S3a']; T3b = [x for x in T3 if x['sis'] == 'S3b']
+    sm = np.array([x['stop_mes'] for x in T3b]) if T3b else np.array([np.nan])
+    S.append(f'S3 = gunluk LONG + HEPSI UYUMLU (BTC filtresi yok) | S3a cikis: hedef +20, stop SAR ort, 10 gun | S3b cikis: +%30 sonra 4S TSI+SAR (stop SAR ort)')
+    S.append(f'S3 stop mesafesi (giristeki G SAR ort): medyan %{np.nanmedian(sm):.1f}, en uzak %{np.nanmin(sm):.1f}, %15ten uzak olan %{(sm < -15).mean()*100:.0f}')
+    S.append('')
+    for ad, T in (('S1 (4S)', T1), ('S3a (gunluk, hedef +20)', T3a), ('S3b (gunluk, 4S cikis)', T3b),
+                  ('S1 + S3a', T1 + T3a), ('S1 + S3b', T1 + T3b)):
         S.append(f'===== {ad}: toplam sinyal {len(T)} =====')
-        for bas_ad, bas in (('tum donem', None), ('2024 sonrasi', int(pd.Timestamp('2024-01-01').timestamp() * 1000))):
+        for bas_ad, bas in (('tum donem', None), ('2024 sonrasi', int(pd.Timestamp('2024-01-01').timestamp() * 1000)), ('2025 sonrasi', int(pd.Timestamp('2025-01-01').timestamp() * 1000))):
             for N in (4, 6, 8):
                 r = simule(T, N, bas)
                 if r is None:
