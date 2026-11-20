@@ -59,7 +59,7 @@ def s1(sym, d, btc4):
         if cik is None:
             cik = (yol[-1][0], yol[-1][2]) if yol else None
         if cik:
-            out.append(dict(sis='S1', sym=sym, giris_t=ct[k], giris=g, cikis_t=cik[0], cikis=cik[1], yol=yol))
+            out.append(dict(sis='S1', sym=sym, giris_t=ct[k], giris=g, cikis_t=cik[0], cikis=cik[1], yol=yol, stop_mes=(stop / g - 1) * 100))
     return out
 
 
@@ -168,7 +168,7 @@ def s3(sym, d):
     return out
 
 
-def simule(islemler, N, bas=None):
+def simule(islemler, N, bas=None, mod='sabit', risk=3.0, maxtem=30.0):
     T = sorted([x for x in islemler if bas is None or x['giris_t'] >= bas], key=lambda x: x['giris_t'])
     if not T:
         return None
@@ -187,19 +187,24 @@ def simule(islemler, N, bas=None):
             if tip == 'C':
                 if p in acik:
                     r = p['cikis'] / p['giris'] - 1
-                    nakit += TEM * KAL * r - TEM * KAL * KOM / 100
+                    nakit += p['tem'] * KAL * r - p['tem'] * KAL * KOM / 100
                     acik.remove(p)
                     kayit.append(r * 100)
             else:
-                kul = TEM * len(acik)
-                gerceklesmemis = sum(TEM * KAL * (q['son'] / q['giris'] - 1) for q in acik)
-                if len(acik) < N and nakit + gerceklesmemis - kul >= TEM:
-                    q = dict(p); q['son'] = q['giris']; acik.append(q); alinan += 1
+                gerceklesmemis = sum(q['tem'] * KAL * (q['son'] / q['giris'] - 1) for q in acik)
+                tem = TEM
+                if mod == 'risk':
+                    eqn = nakit + gerceklesmemis
+                    sm = abs(p.get('stop_mes', -10.0)) or 10.0
+                    tem = min(eqn * risk / 100 / (KAL * sm / 100), maxtem)      # kaybi kasanin %risk'i olacak teminat
+                kul = sum(q['tem'] for q in acik)
+                if len(acik) < N and tem >= 1 and nakit + gerceklesmemis - kul >= tem:
+                    q = dict(p); q['son'] = q['giris']; q['tem'] = tem; acik.append(q); alinan += 1
                 else:
                     atlanan += 1
         for q in [q for q in acik if q['cikis_t'] < gson]:          # ayni gun acilip kapanan
             r = q['cikis'] / q['giris'] - 1
-            nakit += TEM * KAL * r - TEM * KAL * KOM / 100
+            nakit += q['tem'] * KAL * r - q['tem'] * KAL * KOM / 100
             acik.remove(q)
             kayit.append(r * 100)
         # gun sonu: acik pozisyonlarin bu gunku en dusuk ve kapanis fiyati
@@ -211,12 +216,12 @@ def simule(islemler, N, bas=None):
                 lmin = min(y[1] for y in gy)
             else:
                 lmin = q['son']
-            dus += TEM * KAL * (lmin / q['giris'] - 1)
-            kap += TEM * KAL * (q['son'] / q['giris'] - 1)
+            dus += q['tem'] * KAL * (lmin / q['giris'] - 1)
+            kap += q['tem'] * KAL * (q['son'] / q['giris'] - 1)
         eq_dus, eq = nakit + dus, nakit + kap
         maxacik = max(maxacik, len(acik))
         mineq = min(mineq, eq_dus)
-        if eq_dus <= BAKIM * TEM * KAL * len(acik) and acik and liq is None:
+        if eq_dus <= BAKIM * KAL * sum(q['tem'] for q in acik) and acik and liq is None:
             liq = (gn, len(acik), eq_dus)
         tepe = max(tepe, eq)
         maxdd = max(maxdd, (tepe - eq_dus) / tepe * 100)
@@ -254,18 +259,20 @@ def main():
     S.append(f'S3 = gunluk LONG + HEPSI UYUMLU (BTC filtresi yok) | S3a cikis: hedef +20, stop SAR ort, 10 gun | S3b cikis: +%30 sonra 4S TSI+SAR (stop SAR ort)')
     S.append(f'S3 stop mesafesi (giristeki G SAR ort): medyan %{np.nanmedian(sm):.1f}, en uzak %{np.nanmin(sm):.1f}, %15ten uzak olan %{(sm < -15).mean()*100:.0f}')
     S.append('')
-    for ad, T in (('S1 (4S)', T1), ('S3a (gunluk, hedef +20)', T3a), ('S3b (gunluk, 4S cikis)', T3b),
-                  ('S1 + S3a', T1 + T3a), ('S1 + S3b', T1 + T3b)):
-        S.append(f'===== {ad}: toplam sinyal {len(T)} =====')
-        for bas_ad, bas in (('tum donem', None), ('2024 sonrasi', int(pd.Timestamp('2024-01-01').timestamp() * 1000)), ('2025 sonrasi', int(pd.Timestamp('2025-01-01').timestamp() * 1000))):
-            for N in (4, 6, 8):
-                r = simule(T, N, bas)
+    S1b = [x for x in T1 + T3b]
+    filt = [x for x in S1b if x.get('stop_mes', -100) >= -10]
+    S.append(f"S1+S3b sinyal {len(S1b)}, stop %10'dan yakin olan {len(filt)}")
+    for bas_ad, bas in (('2024 sonrasi', int(pd.Timestamp('2024-01-01').timestamp() * 1000)), ('2025 sonrasi', int(pd.Timestamp('2025-01-01').timestamp() * 1000))):
+        S.append(f'===== {bas_ad} =====')
+        for N in (6, 8):
+            for ad, T, kw in (('A mevcut (10$ sabit)', S1b, {}), ('B stop <%10 olanlar, 10$', filt, {}),
+                              ('C riske gore %3 (en fazla 30$)', S1b, dict(mod='risk', risk=3.0)),
+                              ('C2 riske gore %5 (en fazla 30$)', S1b, dict(mod='risk', risk=5.0))):
+                r = simule(T, N, bas, **kw)
                 if r is None:
                     continue
-                lq = f"TASFIYE {r['liq'][0]:%d.%m.%Y} ({r['liq'][1]} pozisyon)" if r['liq'] else 'tasfiye yok'
-                S.append(f"  {bas_ad:<12} N={N}: {r['bas']:%m.%Y}-{r['bit']:%m.%Y} | kasa 100$ -> {r['son']:.1f}$ | islem {r['n']} (atlanan {r['atlanan']}), kazanan %{r['kaz']:.0f} | "
-                         f"en buyuk dusus %{r['maxdd']:.0f} | en dusuk kasa {r['mineq']:.1f}$ | ayni anda en fazla {r['maxacik']} pozisyon | {lq}")
-        S.append('')
+                lq = f"TASFIYE {r['liq'][0]:%d.%m.%Y}" if r['liq'] else 'tasfiye yok'
+                S.append(f"  N={N} {ad:<32}: kasa 100$ -> {r['son']:6.1f}$ | islem {r['n']:>3}, kazanan %{r['kaz']:.0f} | en buyuk dusus %{r['maxdd']:.0f} | en dusuk kasa {r['mineq']:.1f}$ | {lq}")
     txt = '\n'.join(S)
     open('portfoy2_ozet.txt', 'w').write(txt)
     print('\n=====OZET=====\n' + txt + '\n=====SON=====')
