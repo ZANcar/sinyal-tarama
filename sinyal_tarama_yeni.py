@@ -572,6 +572,75 @@ def kt_satirlari(olay, acik, gunluk):
     return L
 
 
+# ---------------------- KAGIT TAKIP: DIP (4S, gercek emir YOK) ----------------------
+# Ozan onayi 20.11.2026 (analiz dalinda analiz_dip.py / analiz_dip2.py):
+#   DIP DONUS  : 4S TSI (LinReg) kirmizidan yesile dondu, TSI degeri < -0.5 ve son 4 mumdaki en dusuk TSI < -0.8,
+#                kapanis 4S SAR ort ustunde, son 3 mumda turuncu kesisme yok   (testte n=58, PF 2.18)
+#   DIP KESISME: LRC300 turuncu kesisme mumu + son 4 mumdaki en dusuk TSI < -0.8 (testte n=7, cok az)
+#   Kagit islem: giris mum kapanisi, stop -%10, hedef +%20, en fazla 24 mum (4 gun). Durum dosyasi yok.
+DIP_STOP, DIP_HEDEF, DIP_MUM = 0.90, 1.20, 24
+
+
+def dip_takip(sym, dfs, now_ms):
+    F = dfs.get('4h')
+    if F is None or len(F) < 360:
+        return []
+    o, h, l, c, ct = (F[x].values for x in ('open', 'high', 'low', 'close', 'close_time'))
+    n = len(c)
+    pc = np.diff(c, prepend=np.nan); pc[0] = 0.0
+    num, den = _ema(_ema(pc, 9), 3), _ema(_ema(np.abs(pc), 9), 3)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        tv = np.where(den > 0, num / den, 0.0)
+    up_, ok_ = tsi_up(c)
+    yes = up_ & ok_
+    ort = _sar_ort(h, l, c)
+    hi, lo, up, dn = lrc(h, l, 300)
+    kes = np.zeros(n, bool)
+    kes[up.astype(int)] = True
+    yeni = lambda t: now_ms - t <= WINDOW_HOURS * 3600 * 1000
+    out = []
+    for i in range(max(310, n - DIP_MUM - 8), n):
+        tmin = tv[max(i - 3, 0):i + 1].min()
+        if tmin >= -0.8:
+            continue
+        if kes[i]:
+            tip = 'DIP KESISME'
+        elif yes[i] and not yes[i - 1] and tv[i] < -0.5 and ort[i] == ort[i] and c[i] > ort[i] and not kes[max(i - 3, 0):i].any():
+            tip = 'DIP DONUS'
+        else:
+            continue
+        g = c[i]
+        base = dict(sym=sym, tip=tip, giris_t=ct[i], giris=g, tsi=tmin)
+        if yeni(ct[i]):
+            out.append(dict(base, olay='GIRIS'))
+        for j in range(i + 1, min(i + DIP_MUM, n - 1) + 1):
+            if l[j] <= g * DIP_STOP:
+                sonuc = ('STOP', g * DIP_STOP)
+            elif h[j] >= g * DIP_HEDEF:
+                sonuc = ('HEDEF', g * DIP_HEDEF)
+            elif j == i + DIP_MUM:
+                sonuc = ('SURE', c[j])
+            else:
+                continue
+            if yeni(ct[j]):
+                out.append(dict(base, olay='CIKIS', neden=sonuc[0], fiyat=sonuc[1], getiri=(sonuc[1] / g - 1) * 100))
+            break
+    return out
+
+
+def dip_satirlari(ev):
+    if not ev:
+        return []
+    gun = lambda t: datetime.datetime.utcfromtimestamp(t / 1000).strftime('%d.%m %H:%M')
+    L = [f'\n##### KAGIT TAKIP: DIP (4S) ({len(ev)}) - gercek emir YOK, stop -%10 / hedef +%20 / 4 gun #####']
+    for r in sorted(ev, key=lambda r: (r['olay'] != 'GIRIS', r['tip'], r['sym'])):
+        if r['olay'] == 'GIRIS':
+            L.append(f"{r['tip']} GIRIS {r['sym']} @{fp(r['giris'])} | TSI dip {r['tsi']:.2f} | stop {fp(r['giris'] * DIP_STOP)}, hedef {fp(r['giris'] * DIP_HEDEF)}")
+        else:
+            L.append(f"{r['tip']} CIKIS {r['sym']} ({r['neden']}) @{fp(r['fiyat'])} | giris {gun(r['giris_t'])} UTC @{fp(r['giris'])} | sonuc {r['getiri']:+.1f}%")
+    return L
+
+
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
@@ -786,6 +855,7 @@ def main():
                 co_times[(tf, ln)] = np.sort(np.concatenate([co_times.get((tf, ln), np.array([], dtype=np.int64)), t]))
     sig, skipped, t0 = [], 0, time.time()
     kt_olay, kt_acik = [], []
+    dip_ev = []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
@@ -795,12 +865,13 @@ def main():
             try:
                 a_, b_ = kagit_takip(sym, d, now_ms)
                 kt_olay += a_; kt_acik += b_
+                dip_ev += dip_takip(sym, d, now_ms)
             except Exception as e:
                 print('kagit takip hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
-    kt = kt_satirlari(kt_olay, kt_acik, DAILY)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev)
     if kt:
         msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
@@ -815,7 +886,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not kt_olay and not DAILY:
+    if not sig and not kt_olay and not dip_ev and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return
