@@ -1,11 +1,11 @@
-# TEK SEFERLIK: PEPE ayrintili inceleme (Binance verisi). Kapanis fiyatlariyla dip/tepe, her TF ve LRC uzunlugunda turuncu/yesil kesismeler.
+# TEK SEFERLIK: SHIB ayrintili inceleme (Binance verisi). Kapanis fiyatlariyla dip/tepe, her TF ve LRC uzunlugunda turuncu/yesil kesismeler.
 import numpy as np, pandas as pd, sinyal_tarama as st
 from analiz_dev import uc_ay
 host = st.pick_host()
-P = {tf: st.klines(host, 'PEPEUSDT', tf, n) for tf, n in (('1d', 1500), ('1w', 300), ('1M', 60))}
+P = {tf: st.klines(host, 'SHIBUSDT', tf, n) for tf, n in (('1d', 1500), ('1w', 300), ('1M', 60))}
 print('=====OZET=====')
 d = P['1d']; t = pd.to_datetime(d.time, unit='ms'); c = d.close.values
-print(f'Binance PEPE verisi: {t.iloc[0]:%d.%m.%Y} - {t.iloc[-1]:%d.%m.%Y}, ilk kapanis {c[0]:.10f}, son {c[-1]:.10f}')
+print(f'Binance SHIB verisi: {t.iloc[0]:%d.%m.%Y} - {t.iloc[-1]:%d.%m.%Y}, ilk kapanis {c[0]:.10f}, son {c[-1]:.10f}')
 # donemler: en dusuk kapanis, en yuksek kapanis
 i_min = int(np.argmin(c[:np.argmax(c)])) ; i_max = int(np.argmax(c))
 print(f'Tepe oncesi en dusuk kapanis: {t[i_min]:%d.%m.%Y} {c[i_min]:.10f} | en yuksek kapanis {t[i_max]:%d.%m.%Y} {c[i_max]:.10f} | {c[i_max]/c[i_min]:.1f}x')
