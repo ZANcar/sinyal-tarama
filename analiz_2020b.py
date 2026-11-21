@@ -5,7 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 import sinyal_tarama as st
 from analiz_2020 import birlesik, TF
 
-W0, W1, SON = pd.Timestamp('2019-09-01'), pd.Timestamp('2020-06-30'), pd.Timestamp('2022-06-30')
+import os
+W0, W1, SON = (pd.Timestamp(os.environ.get(k, v)) for k, v in (('W0', '2019-09-01'), ('W1', '2020-06-30'), ('SON', '2022-06-30')))
 
 
 def main():
@@ -38,8 +39,8 @@ def main():
                     kk = d[d.index > t].close.loc[:SON].max() / px
                 rows.append(dict(sym=s[:-4], tf=tf, ln=ln, kes=bool(ks), kat_giris=kat_giris, kat_dip=kat_dip, kat_kes=kk))
     R = pd.DataFrame(rows)
-    S = ['TERS YON: 09.2019-06.2020 penceresinde turuncu kesisme OLAN vs OLMAYAN coinler | Binance + Gate | kapanis fiyatlari',
-         'kat_giris = 30.06.2020 kapanisindan 2022 ortasina kadar en yuksek kapanis / giris | kat_dip = ayni tepe / pencere icindeki en dusuk kapanis',
+    S = [f'TERS YON: {W0:%m.%Y}-{W1:%m.%Y} penceresinde turuncu kesisme OLAN vs OLMAYAN coinler | Binance + Gate | kapanis fiyatlari',
+         f'kat_giris = {W1:%d.%m.%Y} kapanisindan {SON:%m.%Y} kadar en yuksek kapanis / giris | kat_dip = ayni tepe / pencere icindeki en dusuk kapanis',
          'kat_kes = kesisme mumu kapanisindan sonraki en yuksek (sadece kesisme olanlarda)', '']
     def f(x, k):
         return f'10x+ %{(x[k] >= 10).mean()*100:3.0f}, 20x+ %{(x[k] >= 20).mean()*100:3.0f}, 50x+ %{(x[k] >= 50).mean()*100:3.0f}, 100x+ %{(x[k] >= 100).mean()*100:3.0f}, medyan {x[k].median():.0f}x'

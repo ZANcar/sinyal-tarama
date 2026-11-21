@@ -20,6 +20,9 @@ jobs:
       - run: python analiz_2020b.py
         env:
           DELIST: "1"
+          W0: "2022-09-01"
+          W1: "2023-06-30"
+          SON: "2024-12-31"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
