@@ -644,15 +644,15 @@ def dip_satirlari(ev):
 # ---------------------- KAGIT TAKIP: OLAY KURALLARI (G / H, gercek emir YOK, kaldiracsiz) ----------------------
 # Ozan onayi 21.11.2026. Kaynak: olay veri tabani (analiz dali olay_db.py), Binance butun coinler 2017-2026,
 # iki donemde (2023 oncesi / sonrasi) ayri ayri tutarli, ayni filtre rastgele mumlarda belirgin zayif.
-#   GUNLUK OLAY : G LRC 50/100/300 turuncu kesisme mumu + hacim (son 5 mum ort / onceki 60 mum medyani) < 0.7
+#   GUNLUK OLAY : G LRC 20/50/100/300 turuncu kesisme mumu + hacim (son 5 mum ort / onceki 60 mum medyani) < 0.7
 #                 + BTC gunlukte UYUMSUZ (BTC G TSI kirmizi veya kapanis SAR ort alti) + kapanis G SAR ort'un en fazla %5 altinda
-#                 (testte: once +%30 %64, once -%30 %31). LRC20 ikinci donemde negatif oldugu icin dahil DEGIL.
+#                 (testte: once +%30 %64, once -%30 %31). LRC20 2023 sonrasi negatifti; Ozan istegiyle (21.11.2026) dahil.
 #   HAFTALIK OLAY: H LRC 10/20/50/100 turuncu kesisme mumu + H TSI son 3 mumda yesile donmus + coin en az 64 haftalik
 #                 + son 20 haftada en yuksek/en dusuk kapanis <= 2 (testte: once +%50 %76, once -%50 %19)
 #   Kagit islem: giris kesisme mumu kapanisi; G: stop -%30 / hedef +%30 / 90 gun, H: stop -%50 / hedef +%50 / 52 hafta.
 #   Ayni mumda stop ve hedef ikisi de gorulurse STOP sayilir. Durum dosyasi yok, her calismada yeniden hesaplanir.
 OK_KURAL = {
-    '1d': dict(lens=(50, 100, 300), stop=0.70, hedef=1.30, maxm=90, ad='GUNLUK OLAY', bir='gun'),
+    '1d': dict(lens=(20, 50, 100, 300), stop=0.70, hedef=1.30, maxm=90, ad='GUNLUK OLAY', bir='gun'),
     '1w': dict(lens=(10, 20, 50, 100), stop=0.50, hedef=1.50, maxm=52, ad='HAFTALIK OLAY', bir='hafta'),
 }
 BTC_TF_UY = {}   # tf -> (kapanis zamanlari, BTC o zaman diliminde uyumlu mu)
