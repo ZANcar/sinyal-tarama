@@ -17,13 +17,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_kaynak.py
+      - run: python analiz_2020.py
         env:
           DELIST: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
-          path: |
-            cikis2_ozet.txt
+          path: bogalar2020.txt
             cikis2_analiz.csv
