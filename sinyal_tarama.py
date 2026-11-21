@@ -641,6 +641,106 @@ def dip_satirlari(ev):
     return L
 
 
+# ---------------------- KAGIT TAKIP: OLAY KURALLARI (G / H, gercek emir YOK, kaldiracsiz) ----------------------
+# Ozan onayi 21.11.2026. Kaynak: olay veri tabani (analiz dali olay_db.py), Binance butun coinler 2017-2026,
+# iki donemde (2023 oncesi / sonrasi) ayri ayri tutarli, ayni filtre rastgele mumlarda belirgin zayif.
+#   GUNLUK OLAY : G LRC 50/100/300 turuncu kesisme mumu + hacim (son 5 mum ort / onceki 60 mum medyani) < 0.7
+#                 + BTC gunlukte UYUMSUZ (BTC G TSI kirmizi veya kapanis SAR ort alti) + kapanis G SAR ort'un en fazla %5 altinda
+#                 (testte: once +%30 %64, once -%30 %31). LRC20 ikinci donemde negatif oldugu icin dahil DEGIL.
+#   HAFTALIK OLAY: H LRC 10/20/50/100 turuncu kesisme mumu + H TSI son 3 mumda yesile donmus + coin en az 64 haftalik
+#                 + son 20 haftada en yuksek/en dusuk kapanis <= 2 (testte: once +%50 %76, once -%50 %19)
+#   Kagit islem: giris kesisme mumu kapanisi; G: stop -%30 / hedef +%30 / 90 gun, H: stop -%50 / hedef +%50 / 52 hafta.
+#   Ayni mumda stop ve hedef ikisi de gorulurse STOP sayilir. Durum dosyasi yok, her calismada yeniden hesaplanir.
+OK_KURAL = {
+    '1d': dict(lens=(50, 100, 300), stop=0.70, hedef=1.30, maxm=90, ad='GUNLUK OLAY', bir='gun'),
+    '1w': dict(lens=(10, 20, 50, 100), stop=0.50, hedef=1.50, maxm=52, ad='HAFTALIK OLAY', bir='hafta'),
+}
+BTC_TF_UY = {}   # tf -> (kapanis zamanlari, BTC o zaman diliminde uyumlu mu)
+
+
+def olay_takip(sym, dfs, now_ms):
+    """donus: (olaylar, acik_islemler)"""
+    olay, acik = [], []
+    yeni = lambda t: now_ms - t <= WINDOW_HOURS * 3600 * 1000
+    for tf, K in OK_KURAL.items():
+        D = dfs.get(tf)
+        if D is None or len(D) < 80:
+            continue
+        h, l, c, qv, ct = (D[x].values.astype(float) if x != 'close_time' else D[x].values for x in ('high', 'low', 'close', 'qv', 'close_time'))
+        n = len(c)
+        S = pd.Series
+        hacim = (S(qv).rolling(5).mean() / S(qv).shift(5).rolling(60, min_periods=20).median()).values
+        sik = (S(c).rolling(20).max() / S(c).rolling(20).min()).values
+        tu, tok = tsi_up(c)
+        yes = tu & tok
+        don = yes & ~np.r_[False, yes[:-1]]
+        don3 = S(don).rolling(3, min_periods=1).max().fillna(0).astype(bool).values
+        ort = _sar_ort(h, l, c)
+        bas = n - 1 - (K['maxm'] + 2)
+        aday = {}
+        for ln in K['lens']:
+            if n < ln + 10:
+                continue
+            _, _, up, _ = lrc(h, l, ln)
+            for i in up:
+                i = int(i)
+                if i >= ln + SLOPE_K and i >= bas:
+                    aday.setdefault(i, []).append(ln)
+        for i, lns in sorted(aday.items()):
+            if tf == '1d':
+                B = BTC_TF_UY.get('1d')
+                if B is None:
+                    continue
+                p = np.searchsorted(B[0], ct[i], side='right') - 1
+                b_uy = bool(B[1][p]) if p >= 0 else False
+                ok = hacim[i] == hacim[i] and hacim[i] < 0.7 and not b_uy and ort[i] == ort[i] and c[i] / ort[i] - 1 > -0.05
+            else:
+                ok = bool(don3[i]) and i >= 64 and sik[i] == sik[i] and sik[i] <= 2
+            if not ok:
+                continue
+            g = c[i]
+            base = dict(sym=sym, tf=tf, lns=lns, giris_t=ct[i], giris=g)
+            if yeni(ct[i]):
+                olay.append(dict(base, olay='GIRIS'))
+            sonuc = None
+            for j in range(i + 1, min(i + K['maxm'], n - 1) + 1):
+                if l[j] <= g * K['stop']:
+                    sonuc = ('STOP', g * K['stop'], ct[j])
+                elif h[j] >= g * K['hedef']:
+                    sonuc = ('HEDEF', g * K['hedef'], ct[j])
+                elif j == i + K['maxm']:
+                    sonuc = ('SURE', c[j], ct[j])
+                if sonuc:
+                    break
+            if sonuc:
+                if yeni(sonuc[2]):
+                    olay.append(dict(base, olay='CIKIS', neden=sonuc[0], fiyat=sonuc[1], getiri=(sonuc[1] / g - 1) * 100))
+            else:
+                acik.append(dict(base, simdi=c[-1], getiri=(c[-1] / g - 1) * 100, gecen=n - 1 - i))
+    return olay, acik
+
+
+def ok_satirlari(olay, acik, gunluk):
+    L = []
+    gun = lambda t: datetime.datetime.utcfromtimestamp(t / 1000).strftime('%d.%m.%y')
+    lrcs = lambda r: '/'.join(str(x) for x in r['lns'])
+    for tf, K in OK_KURAL.items():
+        ev = [r for r in olay if r['tf'] == tf]
+        if ev:
+            L.append(f"\n##### KAGIT TAKIP: {K['ad']} ({len(ev)}) - gercek emir YOK, kaldiracsiz, stop -%{round((1 - K['stop']) * 100)} / hedef +%{round((K['hedef'] - 1) * 100)} / {K['maxm']} {K['bir']} #####")
+            for r in sorted(ev, key=lambda r: (r['olay'] != 'GIRIS', r['sym'])):
+                if r['olay'] == 'GIRIS':
+                    L.append(f"GIRIS {r['sym']} (LRC{lrcs(r)}) @{fp(r['giris'])} | stop {fp(r['giris'] * K['stop'])}, hedef {fp(r['giris'] * K['hedef'])}")
+                else:
+                    L.append(f"CIKIS {r['sym']} ({r['neden']}) @{fp(r['fiyat'])} | giris {gun(r['giris_t'])} @{fp(r['giris'])} | sonuc {r['getiri']:+.1f}%")
+        ac = [r for r in acik if r['tf'] == tf]
+        if gunluk and ac:
+            L.append(f"\n--- {K['ad']}: ACIK ISLEMLER ({len(ac)}) ---")
+            for r in sorted(ac, key=lambda r: r['giris_t']):
+                L.append(f"{r['sym'][:-4]} {gun(r['giris_t'])} @{fp(r['giris'])} -> {fp(r['simdi'])} ({r['getiri']:+.1f}%), {r['gecen']}/{K['maxm']} {K['bir']}")
+    return L
+
+
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
@@ -843,6 +943,16 @@ def main():
                 BTC_UY.update({int(t): bool(u) for t, u in zip(b4['close_time'].values, uy)})
             except Exception as e:
                 print('BTC uyum hata', e)
+            for tf_ in ('1d', '1w'):
+                try:
+                    bd_ = d.get(tf_)
+                    if bd_ is not None and len(bd_) > 60:
+                        bh, bl, bc = bd_['high'].values, bd_['low'].values, bd_['close'].values
+                        bo = _sar_ort(bh, bl, bc)
+                        bu, bok = tsi_up(bc)
+                        BTC_TF_UY[tf_] = (bd_['close_time'].values, bu & bok & (bo == bo) & (bc > np.nan_to_num(bo, nan=np.inf)))
+                except Exception as e:
+                    print('BTC', tf_, 'uyum hata', e)
         for tf in TFS:
             df = d.get(tf)
             if df is None:
@@ -856,6 +966,7 @@ def main():
     sig, skipped, t0 = [], 0, time.time()
     kt_olay, kt_acik = [], []
     dip_ev = []
+    ok_olay, ok_acik = [], []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
@@ -866,12 +977,14 @@ def main():
                 a_, b_ = kagit_takip(sym, d, now_ms)
                 kt_olay += a_; kt_acik += b_
                 dip_ev += dip_takip(sym, d, now_ms)
+                a_, b_ = olay_takip(sym, d, now_ms)
+                ok_olay += a_; ok_acik += b_
             except Exception as e:
                 print('kagit takip hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
-    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY)
     if kt:
         msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
@@ -886,7 +999,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not kt_olay and not dip_ev and not DAILY:
+    if not sig and not kt_olay and not dip_ev and not ok_olay and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return
