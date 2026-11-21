@@ -79,6 +79,7 @@ def main():
                 print('YOK', sym, flush=True); continue
             d = d[~d.index.duplicated()].sort_index()
             print('KAY', sym, d.index[0].date(), d.kaynak.iloc[0], 'gate', bas['gate'], 'kucoin', bas['kucoin'], nt, flush=True)
+            d.index.name = 'tarih'
             parca.append(d.reset_index().assign(sym=sym))
     D = pd.concat(parca)
     D.to_csv('gunluk.csv.gz', index=False, compression='gzip', float_format='%.6g')
