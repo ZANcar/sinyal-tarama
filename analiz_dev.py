@@ -33,7 +33,7 @@ def main():
     with ThreadPoolExecutor(st.THREADS) as ex:
         data = dict(ex.map(lambda s: (s, st.klines(host, s, '1M', 120)), syms))
     T = lambda df, i: pd.to_datetime(df.time.values[i], unit='ms').strftime('%m.%Y')
-    S = ['DEV YUKSELIS ONCESI KESISME | Binance aylik verisi (2017+) | 1A ve 3A grafik, LRC10 / LRC20 turuncu kesisme', '']
+    S = ['DEV YUKSELIS ONCESI KESISME | KAPANIS fiyatlariyla (igneler haric) | Binance aylik verisi (2017+) | 1A ve 3A grafik, LRC10 / LRC20 turuncu kesisme', '']
     satirlar, katlar = [], []
     tum = []      # ters yon icin butun turuncu kesismeler
     for s, df in data.items():
@@ -43,7 +43,7 @@ def main():
             h, l, c = g.high.values, g.low.values, g.close.values
             if len(c) < 12:
                 continue
-            kat, bi, bj = dev(h, l)
+            kat, bi, bj = dev(c, c)            # igneler sahte kat uretir: dip ve tepe KAPANIS fiyatindan
             if tfad == '1A':
                 katlar.append((s, kat, T(g, bi), T(g, bj), len(c)))
             for ln in (10, 20):
@@ -54,14 +54,14 @@ def main():
                     i = int(i)
                     if i < ln:
                         continue
-                    ileri = h[i + 1:i + 1 + (24 if tfad == '1A' else 8)]
+                    ileri = c[i + 1:i + 1 + (24 if tfad == '1A' else 8)]
                     tum.append(dict(sym=s, tf=tfad, ln=ln, zaman=T(g, i), kat=(ileri.max() / c[i]) if len(ileri) else np.nan,
                                     tam=len(ileri) == (24 if tfad == '1A' else 8)))
                 if kat >= 20:
                     ks = [int(i) for i in up if int(i) >= ln and bi - (6 if tfad == '1A' else 2) <= int(i) <= bj]
                     for i in ks:
                         satirlar.append(dict(sym=s, tf=tfad, ln=ln, kat=kat, dip=T(g, bi), tepe=T(g, bj), kes=T(g, i),
-                                             dipten=(c[i] / l[bi] - 1) * 100, kalan=h[bj] / c[i],
+                                             dipten=(c[i] / c[bi] - 1) * 100, kalan=c[bj] / c[i],
                                              sira=('dipten once' if i < bi else ('dip mumu' if i == bi else f'dipten {i - bi} mum sonra'))))
                     if not ks:
                         satirlar.append(dict(sym=s, tf=tfad, ln=ln, kat=kat, dip=T(g, bi), tepe=T(g, bj), kes=None,
