@@ -51,6 +51,13 @@ def birlesik(host, sym):
         return g, 'gate'
     if g is None or g.index[0] >= b.index[0]:
         return b, 'binance'
+    # ayni sembol farkli token / token donusumu kontrolu: ilk ortak gunde iki borsanin kapanisi %30'dan fazla farkliysa Gate'i kullanma
+    ortak = g.index.intersection(b.index[:30])
+    if len(ortak) == 0:
+        return b, 'binance (gate uyumsuz: ortak gun yok)'
+    oran = g.close.loc[ortak[0]] / b.close.loc[ortak[0]]
+    if not (0.7 <= oran <= 1.3):
+        return b, f'binance (gate uyumsuz: fiyat orani {oran:.2g})'
     g = g[g.index < b.index[0]]
     # fiyat olcegi farkli olabilir (token donusumu): ilk ortak gunden kontrol yok, sadece once/sonra birlestir
     return pd.concat([g, b]).sort_index(), f'gate {g.index[0]:%m.%Y} + binance'
@@ -116,7 +123,7 @@ def main():
                 S.append(f'     {q.tf} LRC{q.ln}: dipte hesaplanamaz'); continue
             S.append(f"     {q.tf} LRC{q.ln}: {q.kes if q.kes else 'kesisme yok'}")
     open('bogalar2020.txt', 'w').write('\n'.join(S))
-    print('\n=====OZET=====\n' + '\n'.join(S[:30]) + '\n=====SON=====')
+    print('\n=====OZET=====\n' + '\n'.join(S) + '\n=====SON=====')
 
 
 if __name__ == '__main__':
