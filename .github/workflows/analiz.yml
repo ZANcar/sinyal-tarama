@@ -17,23 +17,22 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python olay_db.py
+      - run: python analiz_spot.py
         env:
           DELIST: "1"
-      - name: Veriyi 'veri' dalina kaydet
+      - name: Veriyi veri dalina ekle (olaylar.csv.gz korunur)
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          mkdir -p /tmp/v && cp olaylar.csv.gz /tmp/v/
-          git fetch origin veri || true
-          git checkout --orphan veri-yeni
-          git rm -rf . -q
-          cp /tmp/v/olaylar.csv.gz .
-          git add olaylar.csv.gz
-          git commit -m "olay veri tabani $(date -u +%F)"
-          git push -f origin veri-yeni:veri
+          mkdir -p /tmp/v && cp spot_islem.csv.gz /tmp/v/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/v/spot_islem.csv.gz .
+          git add spot_islem.csv.gz
+          git commit -m "spot cikis analizi $(date -u +%F)"
+          git push origin veri
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
-          path: olaylar.csv.gz
+          path: spot_islem.csv.gz
