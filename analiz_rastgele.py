@@ -22,6 +22,13 @@ SEED = int(os.environ.get('SEED', '30'))
 HAVUZ = 400          # ay basina tutulan rastgele aday sayisi (rezervuar)
 N_POZ = (6, 8)
 RNG = np.random.default_rng(12345)
+# uzun gecmis icin mum sayilari (varsayilan: portfoy2 ile ayni)
+af.BARS['4h'] = int(os.environ.get('BARS4H', af.BARS['4h']))
+BARS1D = int(os.environ.get('BARS1D', '1600'))
+BARS1W = int(os.environ.get('BARS1W', '400'))
+DON = [('2018-01', '2019-01', '18 ayi'), ('2019-01', '2020-10', '19-20 toplanma'), ('2020-10', '2021-12', '20-21 boga'),
+       ('2021-12', '2023-01', '22 ayi'), ('2023-01', '2024-04', '23-24 toparlanma'), ('2024-04', '2027-01', '24-26 alt ayi')]
+DMS = [(int(pd.Timestamp(a).timestamp() * 1000), int(pd.Timestamp(b).timestamp() * 1000), ad) for a, b, ad in DON]
 
 
 def ay(ms):
@@ -179,6 +186,16 @@ def sistem(ad, gercek, havuzlar, S):
         S.append('  sinyal yok'); return
     og = islem_ozet(gercek)
     S.append(f"  ISLEM BASI (kaldiracsiz %, portfoy kisiti yok): GERCEK n={og['n']} ort {og['ort']:+.2f}% kazanan %{og['kaz']:.0f} PF {og['pf']:.2f}")
+    for a0, b0, dad in DMS:
+        g2 = [x for x in gercek if a0 <= x['giris_t'] < b0]
+        if not g2:
+            continue
+        o2 = islem_ozet(g2)
+        z = f"    DONEM {dad:<17} GERCEK n={o2['n']:<3} ort {o2['ort']:+6.2f}% kazanan %{o2['kaz']:3.0f}"
+        for hk, hv in havuzlar:
+            oo = np.array([islem_ozet(ornekle(g2, hv))['ort'] for _ in range(SEED)])
+            z += f" | {hk} ort {np.nanmedian(oo):+6.2f}% (gercek %{yuzdelik(o2['ort'], oo):.0f}'inden iyi)"
+        S.append(z)
     orn = {}
     for hk, hv in havuzlar:
         orn[hk] = [ornekle(gercek, hv) for _ in range(SEED)]
@@ -209,7 +226,7 @@ def main():
     host = st.pick_host()
     syms = a1.coin_listesi(host)
     def load(s):
-        return s, {'4h': st.klines(host, s, '4h', af.BARS['4h']), '1d': st.klines(host, s, '1d', 1600), '1w': st.klines(host, s, '1w', 400)}
+        return s, {'4h': st.klines(host, s, '4h', af.BARS['4h']), '1d': st.klines(host, s, '1d', BARS1D), '1w': st.klines(host, s, '1w', BARS1W)}
     _, bd = load('BTCUSDT')
     b = ap.btc_baglam(bd['4h'], '4h')
     btc4 = dict(zip((bd['4h'].close_time.values).astype(np.int64), b.btc_uyum.values))

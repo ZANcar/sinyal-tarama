@@ -19,7 +19,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python analiz_rastgele.py
         env:
-          BAS: "2025-01-01"
+          BAS: "2018-01-01"
+          BARS4H: "22000"
+          BARS1D: "3400"
+          BARS1W: "600"
           SEED: "30"
           DELIST: "1"
       - uses: actions/upload-artifact@v4
