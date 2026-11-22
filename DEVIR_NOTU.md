@@ -80,7 +80,7 @@ Ozan'a göre kesişmenin zaman dilimi büyüdükçe yükselişin gelme süresi d
 **`olay_db.yml` (main dalı):** Olay veri tabanını haftalık günceller.
 - Zaman: Pazar 02:17 UTC (TR 05:17).
 - `analiz` dalındaki `olay_db.py` dosyasını çalıştırır (`DELIST=1`, kaldırılmış coinler dahil).
-- Çıktı `olaylar.csv.gz`, `veri` dalına orphan commit + force push ile yazılır. Bu işlem `veri` dalındaki **diğer dosyaları siler.** Önemli bir dosya varsa ondan önce yedekle.
+- Çıktı `olaylar.csv.gz`, `veri` dalına normal commit ile eklenir; dalın diğer dosyaları (`gunluk.csv.gz`, `spot_islem.csv.gz`) korunur. (22.11.2026'ya kadar orphan + force push yapıyordu ve ilk çalışmada bu iki dosyayı silmişti; düzeltildi, dosyalar geri yüklendi.)
 
 **`analiz.yml` (analiz dalı):**
 - `analiz` dalına her push'ta çalışır. Tek seferlik analizler için.
@@ -139,8 +139,14 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 - Aynı mumda hem stop hem hedef görülürse STOP sayılır.
 - Kod, veri tabanındaki olaylarla birebir eşleşecek şekilde doğrulandı: günlükte son 3 ayda 9/9.
 
-**3.5 Mesaj kuralları:**
-- Zamanlanmış çalışmada mesaj sadece yeni sinyal veya olay varsa gider: `if not sig and not kt_olay and not dip_ev and not ok_olay and not DAILY`.
+**3.5 BOĞA ÖNCESİ KESİŞME (haftalık, spot için bilgi, Ozan onayı 22.11.2026):** Kod `bo_takip` ve `bo_satirlari`, sabitler `BO_LENS`, `BO_HAFTA`.
+- **YENİ:** Haftalık LRC 50/75/100/150/200/250/300 turuncu kesişme mumu bu pencerede kapandı.
+- **TSI YEŞİL:** Son 26 haftada bu uzunluklardan turuncu kesişmesi olan (sonrasında aynı uzunlukta yeşil kesişme olmayan) coinde haftalık TSI bu pencerede kırmızıdan yeşile döndü.
+- Her satırda: aktif LRC uzunlukları, kesişmeden bu yana değişim, fiyatın son 2 yılın en düşüğüne oranı. Günlük özette aktif liste sayısı (22.11.2026 itibarıyla ~374 coin).
+- Sanal işlem yok, giriş/çıkış kuralı yok; sadece tespit ve takip. Dayanağı 5. bölümdeki boğa öncesi bulgular: kesişme dönemi gösteriyor, coini seçmiyor.
+
+**3.6 Mesaj kuralları:**
+- Zamanlanmış çalışmada mesaj sadece yeni sinyal veya olay varsa gider: `if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not DAILY`.
 - UTC gününün ilk çalışmasında (DAILY) "çalışıyorum" mesajı, ölçüm sonuçları ve açık sanal işlem listeleri gönderilir.
 
 **Teknik not (Pine `ta.sar` uyumu):** `pine_sar`, Pine'ın davranışını birebir kopyalıyor. Yön değiştirme kontrolü, SAR son 2 mumun tepesine ya da dibine itilmeden önceki ham değer üzerinden yapılıyor. Bu yüzden canlı (kapanmamış) mumda görülen bir "yana atma" mum kapanınca kaybolabiliyor. Tarama sadece kapanmış mumlara bakar.
@@ -220,9 +226,10 @@ python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
 
 ## 6. AÇIK İŞLER VE BEKLEYENLER
 
-1. **Önerildi, Ozan'ın onayı bekleniyor:** Taramaya haftalık **"Boğa öncesi kesişme"** bölümü eklenmesi. İçerik: yeni haftalık turuncu kesişmeler (LRC50–300) ve haftalık TSI'ı yeşile dönenler. Onaysız ekleme.
-2. **Önerildi, cevap yok:** Günlük olay işlemlerinde erken çıkış testi ("10. günde −%15'in altındaysa çık"). Veriye göre 10–30 günde −%15/−%25'e düşen işlemlerin %70–80'i stopla bitiyor.
-3. **ARK kağıt kontrolü:** Giriş 0,1434, stop 0,1351, hedef 0,1721, en fazla 4 gün. Ozan'a hangisinin önce geldiğini raporla (23.11.2026 civarı).
+1. **Yapıldı (22.11.2026):** "Boğa öncesi kesişme" bölümü taramaya eklendi (bkz. 3.5).
+2. **Ozan "bekletelim, tekrar konuşalım" dedi:** Günlük olay işlemlerinde erken çıkış testi ("10. günde −%15'in altındaysa çık"). Veriye göre 10–30 günde −%15/−%25'e düşen işlemlerin %70–80'i stopla bitiyor. Ozan açmadan başlama.
+3. **Kapandı:** ARK kağıt kontrolü STOP (20.11.2026, −%5,8). Kayda göre BTC 4S uyumsuzdu; tek örnek.
+6. **Çalışıyor (22.11.2026, analiz dalı `analiz_s1filtre.py`):** S1'de filtre gerekli mi (filtresiz LONG ile rastgele giriş testi) ve "sabit 10$" sonucunun 2018'den itibaren tekrarı (5/10/15/20$ ve risk modu). Sonuç gelince 5. bölüme işlenecek.
 4. Ertelenmiş fikirler:
    - Pompa kesişmelerini ayırma testi (RLC örneği)
    - Aylık kesişme sayımını göstergeye eklemek

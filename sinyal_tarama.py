@@ -741,6 +741,72 @@ def ok_satirlari(olay, acik, gunluk):
     return L
 
 
+# ---------------------- BOGA ONCESI KESISME (haftalik, SPOT icin bilgi, gercek emir YOK) ----------------------
+# Ozan onayi 22.11.2026. Kaynak: analiz (2019-2020 toplanma -> 2021 boga): haftalik orta/uzun LRC turuncu kesismeler
+# toplanma bolgesini isaretledi; kesismede almak ara dususu azaltti (H LRC100: -%40 gorme %21, rastgele %44), ama 100x coini SECMEDI.
+#   YENI KESISME: haftalik LRC 50/75/100/150/200/250/300 turuncu kesisme mumu bu pencerede kapandi.
+#   TSI DONUSU  : son 26 haftada bu uzunluklardan turuncu kesismesi olan (ve sonrasinda ayni uzunlukta yesil kesisme olmayan)
+#                 coinde haftalik TSI bu pencerede kirmizidan yesile dondu.
+BO_LENS = (50, 75, 100, 150, 200, 250, 300)
+BO_HAFTA = 26
+
+
+def bo_takip(sym, dfs, now_ms):
+    """donus: (olaylar, aktif_mi)"""
+    W = dfs.get('1w')
+    if W is None or len(W) < 60:
+        return [], False
+    h, l, c, ct = (W[x].values for x in ('high', 'low', 'close', 'close_time'))
+    n = len(c)
+    yeni = lambda t: now_ms - t <= WINDOW_HOURS * 3600 * 1000
+    tu, tok = tsi_up(c)
+    yes = tu & tok
+    don = np.zeros(n, bool)
+    don[1:] = yes[1:] & ~yes[:-1] & tok[:-1]
+    aktif = {}     # ln -> son gecerli turuncu kesisme indeksi
+    yeni_k = []
+    for ln in BO_LENS:
+        if n < ln + 10:
+            continue
+        _, _, up, dn = lrc(h, l, ln)
+        up = [int(i) for i in up if i >= ln + SLOPE_K]
+        if not up:
+            continue
+        i = up[-1]
+        if n - 1 - i > BO_HAFTA or any(int(j) > i for j in dn):
+            continue
+        aktif[ln] = i
+        if yeni(ct[i]):
+            yeni_k.append(ln)
+    if not aktif:
+        return [], False
+    dip2y = c[max(0, n - 104):].min()
+    ilk = min(aktif.values())
+    base = dict(sym=sym, lns=sorted(aktif), ilk_t=ct[ilk], ilk_f=c[ilk], simdi=c[-1], dip2y=c[-1] / dip2y)
+    ev = []
+    if yeni_k:
+        ev.append(dict(base, olay='YENI', yeni_lns=sorted(yeni_k)))
+    if don[n - 1] and yeni(ct[n - 1]):
+        ev.append(dict(base, olay='TSI'))
+    return ev, True
+
+
+def bo_satirlari(ev, n_aktif, gunluk):
+    L = []
+    gun = lambda t: datetime.datetime.utcfromtimestamp(t / 1000).strftime('%d.%m.%y')
+    if ev:
+        L.append(f'\n##### BOGA ONCESI KESISME (haftalik, spot icin BILGI, emir YOK) ({len(ev)}) #####')
+        for r in sorted(ev, key=lambda r: (r['olay'] != 'TSI', -len(r['lns']), r['sym'])):
+            ls = '/'.join(str(x) for x in r['lns'])
+            if r['olay'] == 'YENI':
+                L.append(f"YENI {r['sym'][:-4]} H LRC{'/'.join(str(x) for x in r['yeni_lns'])} @{fp(r['simdi'])} | aktif LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati")
+            else:
+                L.append(f"TSI YESIL {r['sym'][:-4]} @{fp(r['simdi'])} | kesisme {gun(r['ilk_t'])} @{fp(r['ilk_f'])} ({(r['simdi'] / r['ilk_f'] - 1) * 100:+.0f}%), LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati")
+    if gunluk:
+        L.append(f'\nBoga oncesi kesisme listesi: son {BO_HAFTA} haftada H LRC50-300 turuncu kesismesi suren {n_aktif} coin.')
+    return L
+
+
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
@@ -967,6 +1033,7 @@ def main():
     kt_olay, kt_acik = [], []
     dip_ev = []
     ok_olay, ok_acik = [], []
+    bo_ev, bo_n = [], 0
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
@@ -979,12 +1046,14 @@ def main():
                 dip_ev += dip_takip(sym, d, now_ms)
                 a_, b_ = olay_takip(sym, d, now_ms)
                 ok_olay += a_; ok_acik += b_
+                a_, b_ = bo_takip(sym, d, now_ms)
+                bo_ev += a_; bo_n += int(b_)
             except Exception as e:
                 print('kagit takip hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
-    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY)
     if kt:
         msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
@@ -999,7 +1068,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not kt_olay and not dip_ev and not ok_olay and not DAILY:
+    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return
