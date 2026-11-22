@@ -17,16 +17,20 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python analiz_s1filtre.py
-        env:
-          BAS: "2018-01-01"
-          BARS4H: "22000"
-          BARS1D: "3400"
-          BARS1W: "600"
-          SEED: "30"
-          DELIST: "1"
+      - run: python piyasa_degeri.py
+      - name: Veriyi veri dalina ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/v && cp piyasa_degeri.csv.gz /tmp/v/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/v/piyasa_degeri.csv.gz .
+          git add piyasa_degeri.csv.gz
+          git commit -m "piyasa degeri $(date -u +%F)"
+          git push origin veri
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
-          path: s1filtre_ozet.txt
+          path: piyasa_degeri.csv.gz
