@@ -1,6 +1,6 @@
 name: Olay veri tabani (haftalik guncelleme)
 # Ozan onayi 21.11.2026. Her pazar butun coinlerin butun gecmisini yeniden tarar, olaylar.csv.gz -> 'veri' dali.
-# Taramayi ETKILEMEZ, emir GONDERMEZ. Kod analiz dalindaki olay_db.py.
+# Taramayi ETKILEMEZ, emir GONDERMEZ. Kod analiz dalindaki olay_db.py. veri dalindaki diger dosyalar korunur (22.11.2026 duzeltme).
 on:
   schedule:
     - cron: '17 2 * * 0'
@@ -23,14 +23,14 @@ jobs:
       - run: python olay_db.py
         env:
           DELIST: "1"
-      - name: Veriyi veri dalina kaydet
+      - name: Veriyi veri dalina kaydet (diger dosyalar korunur)
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           mkdir -p /tmp/v && cp olaylar.csv.gz /tmp/v/
-          git checkout --orphan veri-yeni
-          git rm -rf . -q
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
           cp /tmp/v/olaylar.csv.gz .
           git add olaylar.csv.gz
-          git commit -m "olay veri tabani $(date -u +%F)"
-          git push -f origin veri-yeni:veri
+          git commit -m "olay veri tabani $(date -u +%F)" || echo degisiklik yok
+          git push origin veri
