@@ -196,7 +196,14 @@ python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
   - **S3b** (G LONG + HEPSİ UYUMLU = KAĞIT TAKİP kuralı): avantaj sadece 2024–26'da (kuralın seçildiği dönem). 2022 ayısında rastgeleden kötü (−%13,2'ye karşı −%6,9), 2023–24'te farksız.
   - **5x ile S3b ve S1+S3b: 8 pozisyonda 20.11.2022'de TASFİYE** (S1+S3b 100 → 1,2$). 6 pozisyonda tasfiye yok ama en büyük düşüş S3b %97, S1+S3b %80. S3b sadece kaldıraçsız kullanılır.
   - Eski "2025 sonrası 100 → 339$, tasfiye yok" sonucu kuralın seçildiği döneme bağlıydı, silindi.
-- **Pozisyon küçültmek kârı azaltıyor.** Sabit 10$ en iyisi çıktı (Ozan haklıydı). (2025 sonrası simülasyondan; 2018'den itibaren tekrar test edilmedi.)
+- **Pozisyon büyüklüğü, 2018–2026 (analiz_s1filtre.py, 22.11.2026):**
+  - S1 tek başına: sabit teminatla kâr ve düşüş doğrusal büyüyor, hiçbirinde tasfiye yok (5$: 179$/%8, 10$: 257$/%17, 15$: 336$/%25, 20$: 414$/%33). Risk modu %3: 249$/%10, yani 10$ ile aynı kâr, yarı düşüş. Pozisyon küçültmek kârı azaltıyor (Ozan haklıydı), ama "sabit 10$ en iyisi" genel olarak doğru değil; risk modu düşüşü belirgin azaltıyor.
+  - S3b veya S1+S3b 5x ile: sabit 10$ ve üstü 2022'de tasfiye ya da sıfıra yakın. Sadece risk modu ayakta kalıyor (S1+S3b, 8 poz, risk %3: 396$/%42; risk %2: 272$/%30). S3b yine de kaldıraçla önerilmez.
+- **S1'de filtre gerekli mi (2018–2026, aynı çıkış, aynı ay rastgele tabanı):**
+  - S1 tam (LONG + SAR ort üstü + 4S/G TSI yeşil + BTC uyumlu): n=59, işlem başı +%5,4, %59 kazanan.
+  - BTC şartı olmadan: n=117, +%1,7, %45 kazanan; çoğu dönemde rastgeleden farksız (sadece 2024–26'da üstün).
+  - Filtresiz (LONG + SAR ort üstü): n=255, +%1,4, %38 kazanan; 2020–21 boğa ve 2022 ayıda rastgeleyi geçiyor, 2023–24'te geçmiyor.
+  - Sonuç: işlem başı kaliteyi asıl **BTC uyumlu şartı** getiriyor; TSI şartı tek başına az katkı. Filtresiz sistem çok işlemle benzer toplam kasaya (266$) ulaşıyor ama işlem başı getiri komisyon dışı maliyetlere (kayma) çok duyarlı.
 - Haftalık takip sistemi 5x ile 2024 başından başlatılınca tasfiye oluyor. Bu sistem sadece kaldıraçsız kullanılmalı.
 - Kesişme çoğunlukla yön değil, hareket habercisi. Yeşil kesişmeler de turuncular kadar yükselişle sonuçlanıyor.
 
@@ -229,7 +236,7 @@ python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
 1. **Yapıldı (22.11.2026):** "Boğa öncesi kesişme" bölümü taramaya eklendi (bkz. 3.5).
 2. **Ozan "bekletelim, tekrar konuşalım" dedi:** Günlük olay işlemlerinde erken çıkış testi ("10. günde −%15'in altındaysa çık"). Veriye göre 10–30 günde −%15/−%25'e düşen işlemlerin %70–80'i stopla bitiyor. Ozan açmadan başlama.
 3. **Kapandı:** ARK kağıt kontrolü STOP (20.11.2026, −%5,8). Kayda göre BTC 4S uyumsuzdu; tek örnek.
-6. **Çalışıyor (22.11.2026, analiz dalı `analiz_s1filtre.py`):** S1'de filtre gerekli mi (filtresiz LONG ile rastgele giriş testi) ve "sabit 10$" sonucunun 2018'den itibaren tekrarı (5/10/15/20$ ve risk modu). Sonuç gelince 5. bölüme işlenecek.
+6. **Yapıldı (22.11.2026):** S1 filtre testi ve pozisyon büyüklüğü testi, sonuçlar 5. bölümde.
 4. Ertelenmiş fikirler:
    - Pompa kesişmelerini ayırma testi (RLC örneği)
    - Aylık kesişme sayımını göstergeye eklemek
