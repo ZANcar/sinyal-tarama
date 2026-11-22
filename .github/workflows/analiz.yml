@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python evaa_kontrol.py
+      - run: python sepet_detay.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
