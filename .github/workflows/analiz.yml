@@ -21,7 +21,6 @@ jobs:
         env:
           BAS: "2025-01-01"
           SEED: "30"
-        env:
           DELIST: "1"
       - uses: actions/upload-artifact@v4
         if: always()
