@@ -11,7 +11,7 @@ for url in ('https://stooq.com/q/d/l/?s=xauusd&i=d',):
 if d is None:
     for sym in ('GC%3DF','XAUUSD%3DX'):
         try:
-            r=requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=max',timeout=60,headers=H)
+            r=requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&period1=946684800&period2={int(time.time())}',timeout=60,headers=H)
             print(sym,r.status_code)
             j=r.json()['chart']['result'][0]; q=j['indicators']['quote'][0]
             d=pd.DataFrame(dict(Date=pd.to_datetime(j['timestamp'],unit='s').date,Open=q['open'],High=q['high'],Low=q['low'],Close=q['close'])).dropna()
