@@ -25,7 +25,7 @@ jobs:
           mkdir -p /tmp/v && cp altin.csv /tmp/v/
           git fetch origin veri
           git checkout -f -B veri origin/veri
-          cp /tmp/v/vix.csv .
+          cp /tmp/v/altin.csv .
           git add altin.csv
           git commit -m "altin $(date -u +%F)"
           git push origin veri
