@@ -17,20 +17,25 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python altin_cek.py
+      - name: Girdi dosyalari (veri dali)
+        run: |
+          git fetch origin veri
+          git show origin/veri:piyasa_degeri.csv.gz > piyasa_degeri.csv.gz
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz
+      - run: python veri_ek.py
       - name: Veriyi veri dalina ekle
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          mkdir -p /tmp/v && cp altin.csv /tmp/v/
+          mkdir -p /tmp/v && cp gunluk_ek.csv.gz /tmp/v/
           git fetch origin veri
           git checkout -f -B veri origin/veri
-          cp /tmp/v/altin.csv .
-          git add altin.csv
-          git commit -m "altin $(date -u +%F)"
+          cp /tmp/v/gunluk_ek.csv.gz .
+          git add gunluk_ek.csv.gz
+          git commit -m "gunluk_ek $(date -u +%F)"
           git push origin veri
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kesisme-analiz
-          path: altin.csv
+          path: gunluk_ek.csv.gz
