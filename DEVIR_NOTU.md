@@ -158,6 +158,8 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 
 **Turuncu yakın / LRC298 (Ozan onayı 23.11.2026, BİLGİ):** Uludağ: "298'de kesişme varsa büyük ihtimalle 300'de de olur." 4S ve G'de LRC298 turuncu kesişti ama LRC300 henüz kesişmediyse "TURUNCU YAKIN" satırı gelir (bantlar yukarı mı bilgisiyle). Test (analiz, lrc298.py, G): %88'inde 300 geldi, ortalama 2 gün sonra, arada fiyat ~1,00x. "%20 düzeltme sonrası iki bant yukarı dönünce" uyarısı ortalama 39 gün önce geliyor (%94 doğru) ama o andan kesişmeye fiyat ortalama 1,01x.
 
+**Boğa öncesi kesişme uzunlukları (Ozan onayı 23.11.2026):** 50/75/100/150 (200/250/300 çıkarıldı). Uludağ: haftalık/aylık kesişmede 200 altı, günlükte 300 ve yakını. Test (analiz, hafta_ay_lrc.py): haftalık LRC200 kesişmeleri 52 haftada 0,34x (taban 0,66x); 200-300'ün kısa uzunluklarla örtüşmeyen kesişmeleri (n=138) 0,36x / 104 haftada 0,24x. 2021 boğası öncesinde bu uzunluklarda kesişme yok (veri yetmiyor).
+
 **Teknik not (Pine `ta.sar` uyumu):** `pine_sar`, Pine'ın davranışını birebir kopyalıyor. Yön değiştirme kontrolü, SAR son 2 mumun tepesine ya da dibine itilmeden önceki ham değer üzerinden yapılıyor. Bu yüzden canlı (kapanmamış) mumda görülen bir "yana atma" mum kapanınca kaybolabiliyor. Tarama sadece kapanmış mumlara bakar.
 
 **Taramayı kendin çalıştırmak (yerelde ya da Actions'ta):**

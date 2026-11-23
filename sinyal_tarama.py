@@ -747,7 +747,7 @@ def ok_satirlari(olay, acik, gunluk):
 #   YENI KESISME: haftalik LRC 50/75/100/150/200/250/300 turuncu kesisme mumu bu pencerede kapandi.
 #   TSI DONUSU  : son 26 haftada bu uzunluklardan turuncu kesismesi olan (ve sonrasinda ayni uzunlukta yesil kesisme olmayan)
 #                 coinde haftalik TSI bu pencerede kirmizidan yesile dondu.
-BO_LENS = (50, 75, 100, 150, 200, 250, 300)
+BO_LENS = (50, 75, 100, 150)   # 23.11.2026: 200/250/300 cikarildi (Uludag: haftalik/aylikta 200 alti; test: 200-300'un tek basina kesismeleri 52 haftada 0,36x, taban 0,66x)
 BO_HAFTA = 26
 
 
@@ -803,7 +803,7 @@ def bo_satirlari(ev, n_aktif, gunluk):
             else:
                 L.append(f"TSI YESIL {r['sym'][:-4]} @{fp(r['simdi'])} | kesisme {gun(r['ilk_t'])} @{fp(r['ilk_f'])} ({(r['simdi'] / r['ilk_f'] - 1) * 100:+.0f}%), LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati" + kanal_ek(r['sym']))
     if gunluk:
-        L.append(f'\nBoga oncesi kesisme listesi: son {BO_HAFTA} haftada H LRC50-300 turuncu kesismesi suren {n_aktif} coin.')
+        L.append(f'\nBoga oncesi kesisme listesi: son {BO_HAFTA} haftada H LRC50-150 turuncu kesismesi suren {n_aktif} coin.')
     return L
 
 
