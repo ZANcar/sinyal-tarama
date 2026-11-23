@@ -560,7 +560,7 @@ def kt_satirlari(olay, acik, gunluk):
         L.append(f'\n##### KAGIT TAKIP: GUNLUK HEPSI UYUMLU ({len(olay)}) - gercek emir YOK, kaldiracsiz #####')
         for r in sorted(olay, key=lambda r: (['GIRIS', '+%30', 'CIKIS'].index(r['tip']), r['sym'])):
             if r['tip'] == 'GIRIS':
-                L.append(f"GIRIS {r['sym']} @{fp(r['giris'])} | stop (SAR ort) {fp(r['stop'])} ({(r['stop'] / r['giris'] - 1) * 100:+.1f}%) | +%30 hedefi {fp(r['giris'] * KT_HEDEF)}, sonra 4S takip")
+                L.append(f"GIRIS {r['sym']} @{fp(r['giris'])} | stop (SAR ort) {fp(r['stop'])} ({(r['stop'] / r['giris'] - 1) * 100:+.1f}%) | +%30 hedefi {fp(r['giris'] * KT_HEDEF)}, sonra 4S takip" + kanal_ek(r['sym']))
             elif r['tip'] == '+%30':
                 L.append(f"+%30 GORULDU {r['sym']} (giris {gun(r['giris_t'])} @{fp(r['giris'])}) | artik 4S takip: 4S TSI kirmizi + 4S kapanis SAR ort alti = CIKIS")
             else:
@@ -635,7 +635,7 @@ def dip_satirlari(ev):
     L = [f'\n##### KAGIT TAKIP: DIP (4S) ({len(ev)}) - gercek emir YOK, stop -%10 / hedef +%20 / 4 gun #####']
     for r in sorted(ev, key=lambda r: (r['olay'] != 'GIRIS', r['tip'], r['sym'])):
         if r['olay'] == 'GIRIS':
-            L.append(f"{r['tip']} GIRIS {r['sym']} @{fp(r['giris'])} | TSI dip {r['tsi']:.2f} | stop {fp(r['giris'] * DIP_STOP)}, hedef {fp(r['giris'] * DIP_HEDEF)}")
+            L.append(f"{r['tip']} GIRIS {r['sym']} @{fp(r['giris'])} | TSI dip {r['tsi']:.2f} | stop {fp(r['giris'] * DIP_STOP)}, hedef {fp(r['giris'] * DIP_HEDEF)}" + kanal_ek(r['sym']))
         else:
             L.append(f"{r['tip']} CIKIS {r['sym']} ({r['neden']}) @{fp(r['fiyat'])} | giris {gun(r['giris_t'])} UTC @{fp(r['giris'])} | sonuc {r['getiri']:+.1f}%")
     return L
@@ -730,7 +730,7 @@ def ok_satirlari(olay, acik, gunluk):
             L.append(f"\n##### KAGIT TAKIP: {K['ad']} ({len(ev)}) - gercek emir YOK, kaldiracsiz, stop -%{round((1 - K['stop']) * 100)} / hedef +%{round((K['hedef'] - 1) * 100)} / {K['maxm']} {K['bir']} #####")
             for r in sorted(ev, key=lambda r: (r['olay'] != 'GIRIS', r['sym'])):
                 if r['olay'] == 'GIRIS':
-                    L.append(f"GIRIS {r['sym']} (LRC{lrcs(r)}) @{fp(r['giris'])} | stop {fp(r['giris'] * K['stop'])}, hedef {fp(r['giris'] * K['hedef'])}")
+                    L.append(f"GIRIS {r['sym']} (LRC{lrcs(r)}) @{fp(r['giris'])} | stop {fp(r['giris'] * K['stop'])}, hedef {fp(r['giris'] * K['hedef'])}" + kanal_ek(r['sym']))
                 else:
                     L.append(f"CIKIS {r['sym']} ({r['neden']}) @{fp(r['fiyat'])} | giris {gun(r['giris_t'])} @{fp(r['giris'])} | sonuc {r['getiri']:+.1f}%")
         ac = [r for r in acik if r['tf'] == tf]
@@ -799,11 +799,165 @@ def bo_satirlari(ev, n_aktif, gunluk):
         for r in sorted(ev, key=lambda r: (r['olay'] != 'TSI', -len(r['lns']), r['sym'])):
             ls = '/'.join(str(x) for x in r['lns'])
             if r['olay'] == 'YENI':
-                L.append(f"YENI {r['sym'][:-4]} H LRC{'/'.join(str(x) for x in r['yeni_lns'])} @{fp(r['simdi'])} | aktif LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati")
+                L.append(f"YENI {r['sym'][:-4]} H LRC{'/'.join(str(x) for x in r['yeni_lns'])} @{fp(r['simdi'])} | aktif LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati" + kanal_ek(r['sym']))
             else:
-                L.append(f"TSI YESIL {r['sym'][:-4]} @{fp(r['simdi'])} | kesisme {gun(r['ilk_t'])} @{fp(r['ilk_f'])} ({(r['simdi'] / r['ilk_f'] - 1) * 100:+.0f}%), LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati")
+                L.append(f"TSI YESIL {r['sym'][:-4]} @{fp(r['simdi'])} | kesisme {gun(r['ilk_t'])} @{fp(r['ilk_f'])} ({(r['simdi'] / r['ilk_f'] - 1) * 100:+.0f}%), LRC{ls} | 2 yil dibinin {r['dip2y']:.2f} kati" + kanal_ek(r['sym']))
     if gunluk:
         L.append(f'\nBoga oncesi kesisme listesi: son {BO_HAFTA} haftada H LRC50-300 turuncu kesismesi suren {n_aktif} coin.')
+    return L
+
+
+# ---------------------- ULUDAG HAFTALIK LRC KANALI + ILK SAR (BILGI, gercek emir YOK) ----------------------
+# Ozan onayi 23.11.2026. Uludag'in LRC bandi: HAFTALIK kapanis, uzunluk 300, +-2 standart sapma dogrusal regresyon kanali
+# (gostergedeki ayarlar 2, 2 ... 300, 300; ons altinda orta 4200 / alt 3257 = Uludag 4200 / 3250). 300 haftadan kisa
+# gecmiste gosterge bant cizmiyor (SUI ornegi), burada da "veri yetersiz".
+# Uludag yorumu: ustune cikan cok duser, altina dusen cok cikar, icinde oyalama. Mesajlara SADECE onun yorumu yazilir.
+# Ilk SAR: her zaman diliminde 6 SAR'in (PSAR, Linear, Lucid, Triple Slow, Moderate, Fast; AK SAR ayarlari) o anki mumdaki
+# degerlerinden fiyatin hemen altindaki (destek) ve hemen ustundeki (direnc). (y) = yana atiyor (SAR onceki mumla ayni).
+# Birlesme: haftalik SAR cizgisi ile kanal cizgisinin (alt / medyan / ust) kesistigi mum (SAR yon degistirmeden).
+KANAL_N, KANAL_K = 300, 2.0
+KANAL = {}     # sym -> bilgi
+KONUM_YORUM = {'UST': 'USTTE (Uludag: cok duser)', 'ALT': 'ALTTA (Uludag: cok cikar)', 'ICI': 'ICINDE (Uludag: oyalama)'}
+SAR6 = (('PSAR', 0.02, 0.02, 0.2), ('Linear', 0.02, 0.01, 0.1), ('Lucid', None, None, None),
+        ('TSlow', 0.01, 0.01, 0.2), ('Moderate', 0.01, 0.02, 0.2), ('Fast', 0.01, 0.03, 0.2))
+SAR_TF = ('G', 'H', 'AY', '3A', '6A')
+
+
+def lrc_kanal(c, n=KANAL_N, k=KANAL_K):
+    c = np.asarray(c, float)
+    L = len(c)
+    mid, sd = np.full(L, np.nan), np.full(L, np.nan)
+    if L >= n:
+        sc = np.nanmean(c)
+        y, t = c / sc, np.arange(L, dtype=float)
+        cy, cty, cyy = (np.concatenate([[0.0], np.cumsum(v)]) for v in (y, t * y, y * y))
+        i = np.arange(n - 1, L)
+        s = i - n + 1
+        Sy, Sty, Syy = cy[i + 1] - cy[s], cty[i + 1] - cty[s], cyy[i + 1] - cyy[s]
+        Sxy, Sx, Sxx = Sty - s * Sy, n * (n - 1) / 2, (n - 1) * n * (2 * n - 1) / 6
+        b = (n * Sxy - Sx * Sy) / (n * Sxx - Sx * Sx)
+        a = (Sy - b * Sx) / n
+        mid[i] = (a + b * (n - 1)) * sc
+        sd[i] = np.sqrt(np.maximum(Syy - a * Sy - b * Sxy, 0) / n) * sc
+    return mid, mid - k * sd, mid + k * sd
+
+
+def _sar6(h, l, c):
+    out = []
+    for ad, a, b, m in SAR6:
+        out.append((ad, lucid_sar(h, l) if a is None else pine_sar(h, l, c, a, b, m)))
+    return out
+
+
+def _grupla(M, k):
+    t = pd.to_datetime(M['time'], unit='ms')
+    key = (t.dt.year * 12 + t.dt.month - 1) // k
+    return M.groupby(key.values).agg({'high': 'max', 'low': 'min', 'close': 'last'})
+
+
+def ilk_sar(dfs):
+    """her zaman dilimi icin (destek, destek_yana, direnc, direnc_yana); deger = su an olusan mumun SAR'i"""
+    out = {}
+    M = dfs.get('1M')
+    kaynak = {'G': dfs.get('1d'), 'H': dfs.get('1w'), 'AY': M,
+              '3A': _grupla(M, 3) if M is not None and len(M) >= 9 else None,
+              '6A': _grupla(M, 6) if M is not None and len(M) >= 18 else None}
+    for tf in SAR_TF:
+        D = kaynak[tf]
+        if D is None or len(D) < 3:
+            continue
+        h, l, c = (np.append(D[x].values.astype(float), D['close'].values[-1]) for x in ('high', 'low', 'close'))
+        f = c[-1]
+        alt, ust = None, None
+        for ad, s in _sar6(h, l, c):
+            v, y = s[-1], s[-1] == s[-2]
+            if v != v:
+                continue
+            if v < f and (alt is None or v > alt[0]):
+                alt = (v, y)
+            if v > f and (ust is None or v < ust[0]):
+                ust = (v, y)
+        out[tf] = (alt, ust)
+    return out
+
+
+def kanal_takip(sym, dfs, now_ms):
+    W = dfs.get('1w')
+    bilgi = {'yetersiz': True, 'dfs': dfs}     # ilk SAR sadece mesajda gecen coinler icin hesaplanir (kanal_ek)
+    KANAL[sym] = bilgi
+    if W is None or len(W) < KANAL_N + 1:
+        return []
+    h, l, c, ct = (W[x].values.astype(float) if x != 'close_time' else W[x].values for x in ('high', 'low', 'close', 'close_time'))
+    mid, lo, hi = lrc_kanal(c)
+    konum = lambda i: 'UST' if c[i] > hi[i] else ('ALT' if c[i] < lo[i] else 'ICI')
+    bilgi.update(yetersiz=False, konum=konum(-1), alt=lo[-1], orta=mid[-1], ust=hi[-1], egim=mid[-1] - mid[-2])
+    if now_ms - ct[-1] > WINDOW_HOURS * 3600 * 1000:
+        return []
+    base = dict(sym=sym, fiyat=c[-1], alt=lo[-1], orta=mid[-1], ust=hi[-1])
+    ev = []
+    k0, k1 = konum(-2), konum(-1)
+    if k1 == 'UST' and k0 != 'UST':
+        ev.append(dict(base, olay='UST'))
+    if k1 == 'ALT' and k0 != 'ALT':
+        ev.append(dict(base, olay='ALT'))
+    if (c[-2] - mid[-2]) * (c[-1] - mid[-1]) < 0:
+        ev.append(dict(base, olay='MEDYAN', yon='yukari' if c[-1] > mid[-1] else 'asagi'))
+    bir = []
+    for ad, s in _sar6(h, l, c):
+        if s[-1] != s[-1] or s[-2] != s[-2] or (s[-1] < c[-1]) != (s[-2] < c[-2]):
+            continue          # SAR yon degistirdiyse (sicrama) birlesme sayilmaz
+        for bn, b in (('alt bant', lo), ('medyan', mid), ('ust bant', hi)):
+            if (s[-2] - b[-2]) * (s[-1] - b[-1]) <= 0:
+                bir.append(f'{ad}-{bn}')
+    if bir:
+        ev.append(dict(base, olay='BIRLESME', ne=bir))
+    return ev
+
+
+def kanal_ek(sym):
+    """sinyal satirlarina eklenen bilgi"""
+    b = KANAL.get(sym)
+    if not b:
+        return ''
+    s = ' | H-LRC kanal: ' + ('veri yetersiz (<300 hafta)' if b['yetersiz'] else
+                              f"{KONUM_YORUM[b['konum']]} alt {fp(b['alt']) if b['alt'] > 0 else '0 alti'} / medyan {fp(b['orta'])} / ust {fp(b['ust'])}")
+    if 'sar' not in b:
+        try:
+            b['sar'] = ilk_sar(b['dfs'])
+        except Exception as e:
+            print('ilk SAR hata', sym, e)
+            b['sar'] = {}
+    z = []
+    for tf in SAR_TF:
+        if tf not in b.get('sar', {}):
+            continue
+        a, u = b['sar'][tf]
+        f = lambda x: '-' if x is None else fp(x[0]) + ('(y)' if x[1] else '')
+        z.append(f'{tf} {f(a)}/{f(u)}')
+    if z:
+        s += '\n   ilk SAR destek/direnc: ' + ', '.join(z)
+    return s
+
+
+def kanal_satirlari(ev, gunluk):
+    L = []
+    if ev:
+        L.append(f'\n##### ULUDAG HAFTALIK LRC KANALI (300, +-2) - BILGI, emir YOK ({len(ev)}) #####')
+        ad = {'UST': 'BANT USTUNE CIKTI (Uludag: cok duser)', 'ALT': 'BANT ALTINA DUSTU (Uludag: cok cikar)'}
+        for r in sorted(ev, key=lambda r: (['ALT', 'UST', 'BIRLESME', 'MEDYAN'].index(r['olay']), r['sym'])):
+            if r['olay'] in ad:
+                t = ad[r['olay']]
+            elif r['olay'] == 'MEDYAN':
+                t = f"MEDYANI {r['yon']} KESTI"
+            else:
+                t = 'SAR-KANAL BIRLESMESI: ' + ', '.join(r['ne'])
+            L.append(f"{r['sym'][:-4]} {t} @{fp(r['fiyat'])} | alt {fp(r['alt']) if r['alt'] > 0 else '0 alti'} / medyan {fp(r['orta'])} / ust {fp(r['ust'])}")
+    if gunluk:
+        k = [b for b in KANAL.values() if not b['yetersiz']]
+        if k:
+            say = {x: sum(b['konum'] == x for b in k) for x in ('UST', 'ICI', 'ALT')}
+            L.append(f"\nH-LRC kanal (300 haftasi olan {len(k)} coin): ustte {say['UST']}, icinde {say['ICI']}, altta {say['ALT']}"
+                     + (': ' + ', '.join(sorted(s[:-4] for s, b in KANAL.items() if not b['yetersiz'] and b['konum'] == 'ALT')) if 0 < say['ALT'] <= 40 else ''))
     return L
 
 
@@ -835,7 +989,7 @@ def fmt_p(r):
         s += f" | hacim {r['hacim_x']:.1f}x"
     if r.get('uyum'):
         s += f" | {r['uyum']}"
-    return s
+    return s + kanal_ek(r['sym'])
 
 
 def olcum_satirlari():
@@ -994,6 +1148,7 @@ def main():
         isf = sym in fut_only
         for tf in TFS:
             d[tf] = klines(FAPI if isf else host, sym, tf, BARS[tf], fut=isf)
+        d['1M'] = klines(FAPI if isf else host, sym, '1M', 150, fut=isf)   # ilk SAR: AY / 3A / 6A
         return sym, d
 
     co_times = {}
@@ -1034,6 +1189,7 @@ def main():
     dip_ev = []
     ok_olay, ok_acik = [], []
     bo_ev, bo_n = [], 0
+    kn_ev = []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
@@ -1050,10 +1206,14 @@ def main():
                 bo_ev += a_; bo_n += int(b_)
             except Exception as e:
                 print('kagit takip hata', sym, e)
+            try:
+                kn_ev += kanal_takip(sym, d, now_ms)
+            except Exception as e:
+                print('kanal hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
-    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY) + kanal_satirlari(kn_ev, DAILY)
     if kt:
         msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
@@ -1068,7 +1228,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not DAILY:
+    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not kn_ev and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return

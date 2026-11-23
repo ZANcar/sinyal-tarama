@@ -149,6 +149,13 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 - Zamanlanmış çalışmada mesaj sadece yeni sinyal veya olay varsa gider: `if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not DAILY`.
 - UTC gününün ilk çalışmasında (DAILY) "çalışıyorum" mesajı, ölçüm sonuçları ve açık sanal işlem listeleri gönderilir.
 
+**Uludağ haftalık LRC kanalı + ilk SAR (Ozan onayı 23.11.2026, sadece BİLGİ):**
+- Kanal: haftalık kapanış, uzunluk 300, ±2 standart sapma doğrusal regresyon kanalı (Uludağ göstergesindeki `2, 2 … 300, 300` girdileri). Kalibrasyon: ons altın orta 4200 / alt ≈3257 = Uludağ'ın 4200 / 3250'si. 300 haftadan kısa geçmişte Uludağ'ın göstergesi bant çizmiyor (SUI örneği), taramada "veri yetersiz".
+- Her sinyal satırına kanal konumu Uludağ'ın yorumuyla eklenir: ÜSTTE "çok düşer", ALTTA "çok çıkar", İÇİNDE "oyalama". Altına ilk SAR satırı gelir: G/H/AY/3A/6A için 6 SAR'ın (AK SAR ayarları) şu anki mum değerlerinden fiyatın hemen altındaki (destek) ve üstündeki (direnç); (y) = yana atıyor.
+- Yeni bölüm "ULUDAG HAFTALIK LRC KANALI": hafta kapanışında banda üstten çıkış, alta iniş, medyan kesişmesi ve SAR-kanal birleşmesi (haftalık SAR çizgisinin alt bant / medyan / üst bant çizgisini SAR yön değiştirmeden kesmesi).
+- Bizim test (analiz, kanal300.py, günlük 300): bant üstü sonraki aylarda daha zayıf; bant altı 6 ayda tepki verdi (2023-26 1,07x, bant içi 0,75x) ama 2022 ayısında çalışmadı (0,47x) ve 1 yılda avantaj yok. Mesajlara bu yorum yazılmaz, sadece Uludağ'ınki.
+- Doğrulanmadı: Uludağ tablosundaki AY ve 6A SAR değerleri (SUI) bizim hesapla tutmadı, 3A birebir tuttu. 6A mumları Ocak/Temmuz başlangıçlı.
+
 **Teknik not (Pine `ta.sar` uyumu):** `pine_sar`, Pine'ın davranışını birebir kopyalıyor. Yön değiştirme kontrolü, SAR son 2 mumun tepesine ya da dibine itilmeden önceki ham değer üzerinden yapılıyor. Bu yüzden canlı (kapanmamış) mumda görülen bir "yana atma" mum kapanınca kaybolabiliyor. Tarama sadece kapanmış mumlara bakar.
 
 **Taramayı kendin çalıştırmak (yerelde ya da Actions'ta):**
