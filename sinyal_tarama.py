@@ -993,6 +993,56 @@ def yakin_satirlari(ev):
     return L
 
 
+# ---------------------- AYLIK KESISME (BILGI, spot icin, gercek emir YOK) ----------------------
+# Ozan onayi 23.11.2026: "aylik, haftalik, gunluk, 4 saatlik hepsini tarayacagiz". Uludag: haftalik/aylik kesismede 200 alti.
+# Uzunluklar 10/20/50/75 (Binance'te en fazla ~110 aylik mum; 75 = gunluk 300 -> haftalik 150 -> aylik oran).
+# Test (analiz hafta_ay_lrc.py): AY LRC20 turuncu 12 ay ortanca her donemde tabandan iyi (2023-26 1,01x / taban 0,59x);
+# 2019-2020 boga oncesi: AY LRC10 kesismesi olan coinlerin %23'u 100x gordu (tum coinler %15), az ornek. LRC50 zayif, 75 test edilemedi.
+AY_LENS = (10, 20, 50, 75)
+AY_AKTIF = 6     # bu kadar ay icindeki turuncu kesisme (sonrasinda ayni uzunlukta yesil yoksa) "aktif" sayilir
+
+
+def ay_takip(sym, dfs, now_ms):
+    M = dfs.get('1M')
+    if M is None or len(M) < 15:
+        return [], None
+    h, l, c, ct = M['high'].values, M['low'].values, M['close'].values, M['close_time'].values
+    n = len(c)
+    aktif, yeni_k = {}, []
+    for ln in AY_LENS:
+        if n < ln + 3:
+            continue
+        _, _, up, dn = lrc(h, l, ln)
+        up = [int(i) for i in up if i >= ln + 1]
+        if not up:
+            continue
+        i = up[-1]
+        if n - 1 - i >= AY_AKTIF or any(int(j) > i for j in dn):
+            continue
+        aktif[ln] = i
+        if now_ms - ct[i] <= WINDOW_HOURS * 3600 * 1000:
+            yeni_k.append(ln)
+    if not aktif:
+        return [], None
+    ilk = min(aktif.values())
+    r = dict(sym=sym, lns=sorted(aktif), ilk_t=ct[ilk], ilk_f=c[ilk], simdi=c[-1])
+    return ([dict(r, yeni_lns=sorted(yeni_k))] if yeni_k else []), r
+
+
+def ay_satirlari(ev, aktif, gunluk):
+    L = []
+    gun = lambda t: datetime.datetime.utcfromtimestamp(t / 1000).strftime('%m.%y')
+    if ev:
+        L.append(f"\n##### AYLIK KESISME (LRC{'/'.join(str(x) for x in AY_LENS)}, spot icin BILGI, emir YOK) ({len(ev)}) #####")
+        for r in sorted(ev, key=lambda r: (-len(r['lns']), r['sym'])):
+            L.append(f"YENI {r['sym'][:-4]} AY LRC{'/'.join(str(x) for x in r['yeni_lns'])} @{fp(r['simdi'])} | aktif LRC{'/'.join(str(x) for x in r['lns'])}" + kanal_ek(r['sym']))
+    if gunluk and aktif:
+        z = sorted(aktif, key=lambda r: (-len(r['lns']), r['sym']))
+        L.append(f"\nAylik kesisme listesi (son {AY_AKTIF} ay, sonrasinda yesil yok): {len(z)} coin")
+        L.append(', '.join(f"{r['sym'][:-4]}({'/'.join(str(x) for x in r['lns'])}, {gun(r['ilk_t'])} {(r['simdi'] / r['ilk_f'] - 1) * 100:+.0f}%)" for r in z[:80]))
+    return L
+
+
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
@@ -1223,6 +1273,7 @@ def main():
     bo_ev, bo_n = [], 0
     kn_ev = []
     yk_ev = []
+    ay_ev, ay_ak = [], []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
@@ -1242,12 +1293,16 @@ def main():
             try:
                 kn_ev += kanal_takip(sym, d, now_ms)
                 yk_ev += yakin_takip(sym, d, now_ms)
+                a_, b_ = ay_takip(sym, d, now_ms)
+                ay_ev += a_
+                if b_:
+                    ay_ak.append(b_)
             except Exception as e:
                 print('kanal hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
-    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY) + yakin_satirlari(yk_ev) + kanal_satirlari(kn_ev, DAILY)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY) + yakin_satirlari(yk_ev) + ay_satirlari(ay_ev, ay_ak, DAILY) + kanal_satirlari(kn_ev, DAILY)
     if kt:
         msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
@@ -1262,7 +1317,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not kn_ev and not yk_ev and not DAILY:
+    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not kn_ev and not yk_ev and not ay_ev and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return
