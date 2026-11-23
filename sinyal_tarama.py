@@ -51,7 +51,7 @@ FAPI_HOSTS = ['https://fapi.binance.com', 'https://fapi1.binance.com', 'https://
 FAPI = FAPI_HOSTS[0]
 STABLE = {'USDC', 'FDUSD', 'TUSD', 'USDP', 'DAI', 'EUR', 'AEUR', 'USDE', 'BUSD', 'PAXG', 'XUSD', 'USD1', 'RLUSD', 'EURI', 'USDT'}
 EXCLUDE_NONCRYPTO = True    # hisse/ETF tokenlari ve endeksler taranmaz (cikarilanlar ciktida listelenir)
-EXTRA_EXCL = {'BTCDOM', 'BFUSD'}
+EXTRA_EXCL = {'BTCDOM', 'BFUSD', 'WBETH', 'BNSOL'}   # WBETH/BNSOL: stake edilmis ETH/SOL turevleri (Ozan onayi 23.11.2026)
 KEEP = {'SHIB', 'DGB', 'ALL', 'PREDICT', 'QNTB', 'PENGB', 'STXB', 'WENB'}          # B ile bitse de gercek kripto olanlar (zorla taranir)
 UNIVERSE = [
     '0GUSDT', '1000000MOGUSDT', '1000BONKUSDT', '1000CATUSDT', '1000CHEEMSUSDT', '1000FLOKIUSDT',
