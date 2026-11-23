@@ -156,6 +156,8 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 - Bizim test (analiz, kanal300.py, günlük 300): bant üstü sonraki aylarda daha zayıf; bant altı 6 ayda tepki verdi (2023-26 1,07x, bant içi 0,75x) ama 2022 ayısında çalışmadı (0,47x) ve 1 yılda avantaj yok. Mesajlara bu yorum yazılmaz, sadece Uludağ'ınki.
 - Doğrulanmadı: Uludağ tablosundaki AY ve 6A SAR değerleri (SUI) bizim hesapla tutmadı, 3A birebir tuttu. 6A mumları Ocak/Temmuz başlangıçlı.
 
+**Turuncu yakın / LRC298 (Ozan onayı 23.11.2026, BİLGİ):** Uludağ: "298'de kesişme varsa büyük ihtimalle 300'de de olur." 4S ve G'de LRC298 turuncu kesişti ama LRC300 henüz kesişmediyse "TURUNCU YAKIN" satırı gelir (bantlar yukarı mı bilgisiyle). Test (analiz, lrc298.py, G): %88'inde 300 geldi, ortalama 2 gün sonra, arada fiyat ~1,00x. "%20 düzeltme sonrası iki bant yukarı dönünce" uyarısı ortalama 39 gün önce geliyor (%94 doğru) ama o andan kesişmeye fiyat ortalama 1,01x.
+
 **Teknik not (Pine `ta.sar` uyumu):** `pine_sar`, Pine'ın davranışını birebir kopyalıyor. Yön değiştirme kontrolü, SAR son 2 mumun tepesine ya da dibine itilmeden önceki ham değer üzerinden yapılıyor. Bu yüzden canlı (kapanmamış) mumda görülen bir "yana atma" mum kapanınca kaybolabiliyor. Tarama sadece kapanmış mumlara bakar.
 
 **Taramayı kendin çalıştırmak (yerelde ya da Actions'ta):**

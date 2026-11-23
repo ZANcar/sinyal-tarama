@@ -961,6 +961,38 @@ def kanal_satirlari(ev, gunluk):
     return L
 
 
+# ---------------------- TURUNCU YAKIN: LRC298 (BILGI, Ozan onayi 23.11.2026) ----------------------
+# Uludag: "298'de kesisme varsa buyuk ihtimalle 300'de de olur." 4S ve G'de LRC298 turuncu kesismesi oldu, LRC300 henuz kesismedi.
+# Test (analiz lrc298.py, G, 2018-2026): 1066 olayin %88'inde 300 turuncu geldi, ortalama 2 mum sonra; arada fiyat ~1,00x.
+YAKIN_TF = ('4h', '1d')
+
+
+def yakin_takip(sym, dfs, now_ms):
+    ev = []
+    for tf in YAKIN_TF:
+        df = dfs.get(tf)
+        if df is None or len(df) < 320:
+            continue
+        h, l, ct, c = df['high'].values, df['low'].values, df['close_time'].values, df['close'].values
+        H3, L3, _, _ = lrc(h, l, 300)
+        _, _, u8, _ = lrc(h, l, 298)
+        for i in u8[-3:]:
+            i = int(i)
+            if now_ms - ct[i] <= WINDOW_HOURS * 3600 * 1000 and H3[-1] - L3[-1] <= 0:
+                ev.append(dict(sym=sym, tf=tf, fiyat=c[i], yukari=bool(H3[i] > H3[i - 1] and L3[i] > L3[i - 1])))
+    return ev
+
+
+def yakin_satirlari(ev):
+    if not ev:
+        return []
+    L = [f"\n--- TURUNCU YAKIN: LRC298 turuncu kesisti, LRC300 henuz kesismedi ({len(ev)}) ---",
+         "Uludag: 298'de kesisme varsa buyuk ihtimalle 300'de de olur. (Test G: %88, ortalama 2 mum sonra)"]
+    for r in sorted(ev, key=lambda r: (YAKIN_TF.index(r['tf']), r['sym'])):
+        L.append(f"[{TF_KISA[r['tf']]}] {r['sym']} @{fp(r['fiyat'])} | bantlar {'yukari' if r['yukari'] else 'yukari DEGIL'}" + kanal_ek(r['sym']))
+    return L
+
+
 TF_KISA = {'4h': '4S', '1d': '1G', '1w': '1H'}
 
 
@@ -1190,6 +1222,7 @@ def main():
     ok_olay, ok_acik = [], []
     bo_ev, bo_n = [], 0
     kn_ev = []
+    yk_ev = []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, (sym, d) in enumerate(ex.map(load, syms), 1):
             if all(v is None for v in d.values()):
@@ -1208,12 +1241,13 @@ def main():
                 print('kagit takip hata', sym, e)
             try:
                 kn_ev += kanal_takip(sym, d, now_ms)
+                yk_ev += yakin_takip(sym, d, now_ms)
             except Exception as e:
                 print('kanal hata', sym, e)
             if k % 100 == 0:
                 print(f'{k}/{len(syms)} coin, {time.time()-t0:.0f} sn')
     msg = build_message(sig, len(syms) - skipped, skipped)
-    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY) + kanal_satirlari(kn_ev, DAILY)
+    kt = kt_satirlari(kt_olay, kt_acik, DAILY) + dip_satirlari(dip_ev) + ok_satirlari(ok_olay, ok_acik, DAILY) + bo_satirlari(bo_ev, bo_n, DAILY) + yakin_satirlari(yk_ev) + kanal_satirlari(kn_ev, DAILY)
     if kt:
         msg = msg.replace('\nBilgi amacli; karar senin.', '\n'.join(kt) + '\n\nBilgi amacli; karar senin.')
     if DEBUG_OUT:
@@ -1228,7 +1262,7 @@ def main():
     def kaydet():
         if not manuel:
             open(STATE, 'w').write(str(now_ms))
-    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not kn_ev and not DAILY:
+    if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not kn_ev and not yk_ev and not DAILY:
         print('Yeni sinyal yok, mesaj gonderilmedi (UTC gununun ilk calismasinda yine de "calisiyorum" mesaji gider).')
         kaydet()
         return
