@@ -2,6 +2,7 @@ name: Kesisme analizi (tek seferlik)
 on:
   push:
     branches: [analiz]
+    paths-ignore: ['takip_tetik.txt', 'ay_takip.py', '.github/workflows/ay_takip.yml', '.github/workflows/analiz.yml']
   workflow_dispatch:
 permissions:
   contents: write
