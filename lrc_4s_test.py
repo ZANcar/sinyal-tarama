@@ -31,11 +31,10 @@ def olc(item):
     for ln in LENS:
         if n < ln + 10: continue
         _, _, up, dn = st.lrc(h, l, ln)
-        for i in up[up >= ln + 1]:
-            if t[i] > sinir: continue
+        for i in up[up >= ln]:
             w = h[i + 1:] >= c[i] * 1.5
             gun = (t[i + 1 + int(np.argmax(w))] - t[i]) / 86400000 if w.any() else np.inf
-            R.append((ln, gun))
+            R.append((ln, gun, (t[-1] - t[i]) / 86400000))
     return R
 def main():
     g = pd.read_csv('gunluk.csv.gz', usecols=['sym'])
@@ -45,11 +44,14 @@ def main():
     print(len(veri), 'coin 4s verisi')
     R = []
     for v in veri: R += olc(v)
-    R = pd.DataFrame(R, columns=['ln', 'gun'])
+    R = pd.DataFrame(R, columns=['ln', 'gun', 'yas'])
     S = ['4 SAATLIK turuncu kesisme kapanisindan sonra ILK +%50 (sure siniri yok, en az 1 yillik kesismeler, Binance spot)',
-         'LRC     n   | <=3g  <=7g  <=30g <=90g <=365g | hic']
+         'LRC     n   | <=3g  <=7g  <=30g <=90g <=365g  (her sure o sureyi doldurmus kesismelerle; son 1 yil dahil)']
     for ln, x in R.groupby('ln'):
-        g = x.gun
-        S.append(f'LRC{ln:<4d}{len(g):5d} | ' + ' '.join(f'%{(g <= b).mean() * 100:4.0f}' for b in (3, 7, 30, 90, 365)) + f' | %{np.isinf(g).mean() * 100:3.0f}')
+        o = []
+        for b in (3, 7, 30, 90, 365):
+            y = x[(x.gun <= b) | (x.yas >= b)]
+            o.append(f'%{(y.gun <= b).mean() * 100:3.0f}')
+        S.append(f'LRC{ln:<4d}{len(x):5d} | ' + '  '.join(o))
     open('lrc_4s_sonuc.txt', 'w').write('\n'.join(S) + '\n'); print('\n'.join(S))
 if __name__ == '__main__': main()
