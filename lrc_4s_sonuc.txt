@@ -1,10 +1,10 @@
 4 SAATLIK turuncu kesisme kapanisindan sonra ILK +%50 (sure siniri yok, en az 1 yillik kesismeler, Binance spot)
-LRC     n   | <=3g  <=7g  <=30g <=90g <=365g | hic
-LRC20   4521 | %   3 %   6 %  23 %  44 %  68 | % 26
-LRC50   1745 | %   2 %   6 %  21 %  41 %  62 | % 30
-LRC75   1252 | %   3 %   6 %  19 %  42 %  63 | % 31
-LRC100  1013 | %   1 %   4 %  17 %  39 %  60 | % 34
-LRC150   665 | %   2 %   5 %  17 %  46 %  69 | % 26
-LRC200   554 | %   1 %   4 %  19 %  49 %  66 | % 28
-LRC250   490 | %   2 %   5 %  25 %  53 %  70 | % 25
-LRC300   505 | %   2 %   6 %  31 %  59 %  73 | % 23
+LRC     n   | <=3g  <=7g  <=30g <=90g <=365g  (her sure o sureyi doldurmus kesismelerle; son 1 yil dahil)
+LRC20   6783 | %  3  %  6  % 23  % 44  % 72
+LRC50   2874 | %  2  %  6  % 21  % 41  % 69
+LRC75   2104 | %  3  %  6  % 19  % 41  % 70
+LRC100  1693 | %  2  %  4  % 18  % 39  % 67
+LRC150  1176 | %  2  %  5  % 17  % 43  % 73
+LRC200   976 | %  1  %  4  % 19  % 46  % 72
+LRC250   886 | %  4  %  7  % 25  % 51  % 76
+LRC300   857 | %  2  %  5  % 27  % 53  % 78
