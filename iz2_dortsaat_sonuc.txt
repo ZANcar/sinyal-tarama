@@ -1,0 +1,323 @@
+4Saat kesisme, takip 1h kapanis (579 coin)
+altTF = alt zaman dilimi kapanisi ile kontrol, ustTF = kesisme zaman dilimi kapanisi ile. esik = sadece o oranin ustunde yukselen mumlar stopu yukari ceker.
+Sirali: islem basina ortalama getiriye gore. 7 ayda cikis yoksa 7. ay kapanisi.
+
+=== 4Saat LRC250 | TUMU | 1 Kesisme kapanisi | n=700
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 28.7 med % -25 | kar % 33 %50+ % 19 zarar%30+ % 47 |  213g
+mum orta esik%20 ustTF       Hedefsiz | ort % 26.7 med %  -4 | kar % 48 %50+ % 22 zarar%30+ % 30 |  131g
+mum orta esik%20 altTF       Hedefsiz | ort % 26.6 med %  -4 | kar % 49 %50+ % 22 zarar%30+ % 30 |  129g
+mum dip esik%20 altTF        Hedefsiz | ort % 25.8 med %  -9 | kar % 44 %50+ % 21 zarar%30+ % 35 |  154g
+mum dip esik%20 ustTF        Hedefsiz | ort % 25.4 med %  -9 | kar % 43 %50+ % 21 zarar%30+ % 35 |  155g
+tepeden -%35 ustTF           Hedefsiz | ort % 17.1 med % -10 | kar % 40 %50+ % 13 zarar%30+ % 20 |   35g
+tepeden -%35 altTF           Hedefsiz | ort % 16.9 med % -10 | kar % 41 %50+ % 13 zarar%30+ % 19 |   35g
+mum dip esik%10 altTF        Hedefsiz | ort % 15.4 med %   2 | kar % 53 %50+ % 16 zarar%30+ % 18 |   40g
+mum dip esik%10 ustTF        Hedefsiz | ort % 15.2 med %   1 | kar % 52 %50+ % 17 zarar%30+ % 18 |   41g
+STOPSUZ (karsilastirma)      +%50     | ort % 13.6 med %  50 | kar % 65 %50+ % 62 zarar%30+ % 29 |   88g
+mum orta esik%20 altTF       +%50     | ort % 12.8 med %  50 | kar % 62 %50+ % 52 zarar%30+ % 23 |   50g
+mum orta esik%20 ustTF       +%50     | ort % 12.6 med %  50 | kar % 62 %50+ % 52 zarar%30+ % 23 |   50g
+mum dip esik%20 altTF        +%50     | ort % 11.9 med %  50 | kar % 59 %50+ % 56 zarar%30+ % 27 |   55g
+mum dip esik%20 ustTF        +%50     | ort % 11.8 med %  50 | kar % 59 %50+ % 56 zarar%30+ % 27 |   55g
+mum dip esik%10 ustTF        +%50     | ort % 11.1 med %   6 | kar % 55 %50+ % 42 zarar%30+ % 17 |   33g
+mum dip esik%10 altTF        +%50     | ort % 11.0 med %   6 | kar % 56 %50+ % 41 zarar%30+ % 17 |   33g
+mum orta esik%10 altTF       +%50     | ort %  9.9 med %   8 | kar % 61 %50+ % 31 zarar%30+ % 13 |   29g
+mum orta esik%10 ustTF       +%50     | ort %  9.7 med %   7 | kar % 59 %50+ % 32 zarar%30+ % 13 |   29g
+mum orta esik%10 altTF       Hedefsiz | ort %  9.1 med %   6 | kar % 58 %50+ % 12 zarar%30+ % 14 |   33g
+mum orta esik%10 ustTF       Hedefsiz | ort %  8.4 med %   4 | kar % 57 %50+ % 12 zarar%30+ % 14 |   33g
+tepeden -%35 altTF           +%50     | ort %  8.1 med % -10 | kar % 44 %50+ % 43 zarar%30+ % 19 |   26g
+tepeden -%35 ustTF           +%50     | ort %  8.0 med % -10 | kar % 44 %50+ % 43 zarar%30+ % 20 |   27g
+tepeden -%25 ustTF           +%50     | ort %  6.9 med %  -5 | kar % 42 %50+ % 31 zarar%30+ %  1 |   18g
+tepeden -%25 ustTF           Hedefsiz | ort %  6.7 med %  -5 | kar % 42 %50+ % 11 zarar%30+ %  1 |   19g
+tepeden -%25 altTF           +%50     | ort %  5.9 med %  -6 | kar % 40 %50+ % 29 zarar%30+ %  0 |   17g
+tepeden -%25 altTF           Hedefsiz | ort %  5.9 med %  -6 | kar % 40 %50+ % 10 zarar%30+ %  0 |   19g
+ATR x3 (kesisme TF)          +%50     | ort %  0.8 med %  -2 | kar % 41 %50+ %  4 zarar%30+ %  0 |    3g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  0.3 med %  -2 | kar % 41 %50+ %  1 zarar%30+ %  0 |    3g
+mum orta esik%0 ustTF        Hedefsiz | ort %  0.2 med %  -1 | kar % 39 %50+ %  0 zarar%30+ %  0 |    0g
+PSAR donusu (kesisme TF)     +%50     | ort %  0.1 med %  -1 | kar % 40 %50+ %  3 zarar%30+ %  0 |    2g
+mum orta esik%0 altTF        Hedefsiz | ort %  0.1 med %  -0 | kar % 39 %50+ %  0 zarar%30+ %  0 |    0g
+mum dip esik%0 altTF         Hedefsiz | ort %  0.1 med %  -1 | kar % 33 %50+ %  0 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         +%50     | ort %  0.0 med %  -1 | kar % 33 %50+ %  1 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     Hedefsiz | ort % -0.0 med %  -1 | kar % 40 %50+ %  1 zarar%30+ %  0 |    2g
+mum orta esik%0 ustTF        +%50     | ort % -0.1 med %  -1 | kar % 39 %50+ %  1 zarar%30+ %  0 |    0g
+mum dip esik%0 ustTF         +%50     | ort % -0.1 med %  -1 | kar % 34 %50+ %  1 zarar%30+ %  0 |    1g
+mum orta esik%0 altTF        +%50     | ort % -0.2 med %  -0 | kar % 39 %50+ %  0 zarar%30+ %  0 |    0g
+mum dip esik%0 ustTF         Hedefsiz | ort % -0.2 med %  -1 | kar % 34 %50+ %  0 zarar%30+ %  0 |    1g
+
+=== 4Saat LRC250 | TUMU | 5 Uludag geri cekilme | n=700
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 28.8 med % -24 | kar % 34 %50+ % 20 zarar%30+ % 45 |  209g
+mum orta esik%20 ustTF       Hedefsiz | ort % 27.4 med %  -2 | kar % 49 %50+ % 21 zarar%30+ % 30 |  132g
+mum orta esik%20 altTF       Hedefsiz | ort % 27.4 med %  -1 | kar % 49 %50+ % 21 zarar%30+ % 30 |  128g
+mum dip esik%20 altTF        Hedefsiz | ort % 26.9 med %  -8 | kar % 44 %50+ % 21 zarar%30+ % 35 |  151g
+mum dip esik%20 ustTF        Hedefsiz | ort % 26.5 med %  -9 | kar % 43 %50+ % 21 zarar%30+ % 35 |  152g
+tepeden -%35 ustTF           Hedefsiz | ort % 17.4 med % -10 | kar % 40 %50+ % 14 zarar%30+ % 19 |   36g
+tepeden -%35 altTF           Hedefsiz | ort % 17.2 med % -10 | kar % 41 %50+ % 13 zarar%30+ % 17 |   35g
+mum dip esik%10 altTF        Hedefsiz | ort % 15.2 med %   2 | kar % 52 %50+ % 15 zarar%30+ % 17 |   39g
+mum dip esik%10 ustTF        Hedefsiz | ort % 15.1 med %   1 | kar % 52 %50+ % 15 zarar%30+ % 17 |   40g
+STOPSUZ (karsilastirma)      +%50     | ort % 13.7 med %  50 | kar % 65 %50+ % 62 zarar%30+ % 29 |   84g
+mum orta esik%20 altTF       +%50     | ort % 13.1 med %  50 | kar % 63 %50+ % 53 zarar%30+ % 23 |   49g
+mum orta esik%20 ustTF       +%50     | ort % 13.0 med %  50 | kar % 63 %50+ % 53 zarar%30+ % 23 |   49g
+mum dip esik%20 altTF        +%50     | ort % 12.7 med %  50 | kar % 60 %50+ % 57 zarar%30+ % 27 |   53g
+mum dip esik%20 ustTF        +%50     | ort % 12.6 med %  50 | kar % 60 %50+ % 57 zarar%30+ % 27 |   54g
+mum dip esik%10 ustTF        +%50     | ort % 10.9 med %   6 | kar % 56 %50+ % 42 zarar%30+ % 16 |   32g
+mum dip esik%10 altTF        +%50     | ort % 10.8 med %   6 | kar % 56 %50+ % 41 zarar%30+ % 16 |   31g
+mum orta esik%10 altTF       +%50     | ort % 10.3 med %   9 | kar % 62 %50+ % 31 zarar%30+ % 13 |   28g
+mum orta esik%10 ustTF       +%50     | ort % 10.2 med %   8 | kar % 61 %50+ % 33 zarar%30+ % 13 |   28g
+mum orta esik%10 altTF       Hedefsiz | ort %  9.2 med %   7 | kar % 60 %50+ % 13 zarar%30+ % 15 |   32g
+mum orta esik%10 ustTF       Hedefsiz | ort %  8.7 med %   5 | kar % 59 %50+ % 12 zarar%30+ % 15 |   32g
+tepeden -%35 ustTF           +%50     | ort %  8.0 med % -10 | kar % 44 %50+ % 42 zarar%30+ % 18 |   26g
+tepeden -%35 altTF           +%50     | ort %  7.9 med % -10 | kar % 43 %50+ % 42 zarar%30+ % 17 |   26g
+tepeden -%25 altTF           Hedefsiz | ort %  7.0 med %  -6 | kar % 42 %50+ % 10 zarar%30+ %  0 |   19g
+tepeden -%25 ustTF           +%50     | ort %  6.9 med %  -6 | kar % 42 %50+ % 31 zarar%30+ %  1 |   18g
+tepeden -%25 altTF           +%50     | ort %  6.8 med %  -6 | kar % 42 %50+ % 30 zarar%30+ %  0 |   17g
+tepeden -%25 ustTF           Hedefsiz | ort %  6.8 med %  -6 | kar % 42 %50+ % 10 zarar%30+ %  1 |   20g
+ATR x3 (kesisme TF)          +%50     | ort %  0.8 med %  -2 | kar % 38 %50+ %  4 zarar%30+ %  0 |    3g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  0.7 med %  -2 | kar % 38 %50+ %  2 zarar%30+ %  0 |    3g
+mum dip esik%0 altTF         +%50     | ort %  0.2 med %  -1 | kar % 27 %50+ %  2 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        +%50     | ort %  0.2 med %  -1 | kar % 32 %50+ %  1 zarar%30+ %  0 |    0g
+PSAR donusu (kesisme TF)     +%50     | ort %  0.2 med %  -2 | kar % 35 %50+ %  3 zarar%30+ %  0 |    1g
+mum dip esik%0 ustTF         +%50     | ort %  0.1 med %  -1 | kar % 29 %50+ %  2 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     Hedefsiz | ort %  0.0 med %  -2 | kar % 35 %50+ %  0 zarar%30+ %  0 |    1g
+mum orta esik%0 ustTF        Hedefsiz | ort % -0.0 med %  -1 | kar % 32 %50+ %  0 zarar%30+ %  0 |    0g
+mum dip esik%0 altTF         Hedefsiz | ort % -0.0 med %  -1 | kar % 27 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        +%50     | ort % -0.0 med %  -1 | kar % 30 %50+ %  1 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort % -0.1 med %  -1 | kar % 30 %50+ %  0 zarar%30+ %  0 |    0g
+mum dip esik%0 ustTF         Hedefsiz | ort % -0.2 med %  -1 | kar % 29 %50+ %  0 zarar%30+ %  0 |    1g
+
+=== 4Saat LRC300 | TUMU | 1 Kesisme kapanisi | n=698
+mum dip esik%20 ustTF        Hedefsiz | ort % 28.5 med %  -5 | kar % 45 %50+ % 20 zarar%30+ % 32 |  167g
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 28.1 med % -24 | kar % 35 %50+ % 20 zarar%30+ % 45 |  213g
+mum orta esik%20 altTF       Hedefsiz | ort % 26.4 med %   1 | kar % 51 %50+ % 22 zarar%30+ % 28 |  143g
+mum orta esik%20 ustTF       Hedefsiz | ort % 26.2 med %   0 | kar % 51 %50+ % 22 zarar%30+ % 28 |  144g
+mum dip esik%20 altTF        Hedefsiz | ort % 25.1 med %  -4 | kar % 45 %50+ % 20 zarar%30+ % 32 |  160g
+mum orta esik%20 ustTF       +%50     | ort % 15.2 med %  50 | kar % 65 %50+ % 56 zarar%30+ % 22 |   48g
+mum orta esik%20 altTF       +%50     | ort % 15.1 med %  50 | kar % 65 %50+ % 54 zarar%30+ % 21 |   47g
+STOPSUZ (karsilastirma)      +%50     | ort % 15.0 med %  50 | kar % 67 %50+ % 64 zarar%30+ % 28 |   76g
+mum dip esik%20 altTF        +%50     | ort % 14.9 med %  50 | kar % 63 %50+ % 59 zarar%30+ % 25 |   53g
+mum dip esik%20 ustTF        +%50     | ort % 14.8 med %  50 | kar % 63 %50+ % 59 zarar%30+ % 25 |   53g
+tepeden -%35 ustTF           Hedefsiz | ort % 13.8 med %  -8 | kar % 41 %50+ % 12 zarar%30+ % 18 |   40g
+tepeden -%35 altTF           Hedefsiz | ort % 13.1 med %  -8 | kar % 41 %50+ % 12 zarar%30+ % 16 |   38g
+mum dip esik%10 ustTF        +%50     | ort % 11.1 med %   5 | kar % 55 %50+ % 42 zarar%30+ % 16 |   29g
+mum dip esik%10 altTF        +%50     | ort % 11.1 med %   5 | kar % 55 %50+ % 42 zarar%30+ % 15 |   29g
+mum dip esik%10 altTF        Hedefsiz | ort % 10.8 med %   1 | kar % 51 %50+ % 14 zarar%30+ % 16 |   41g
+mum dip esik%10 ustTF        Hedefsiz | ort % 10.6 med %   1 | kar % 51 %50+ % 14 zarar%30+ % 18 |   41g
+mum orta esik%10 ustTF       +%50     | ort % 10.1 med %   7 | kar % 59 %50+ % 33 zarar%30+ % 13 |   27g
+mum orta esik%10 altTF       +%50     | ort % 10.1 med %   8 | kar % 61 %50+ % 31 zarar%30+ % 13 |   26g
+tepeden -%35 ustTF           +%50     | ort %  9.5 med %  -8 | kar % 45 %50+ % 45 zarar%30+ % 18 |   27g
+tepeden -%35 altTF           +%50     | ort %  9.2 med %  -8 | kar % 45 %50+ % 44 zarar%30+ % 16 |   27g
+mum orta esik%10 altTF       Hedefsiz | ort %  9.2 med %   6 | kar % 59 %50+ % 12 zarar%30+ % 14 |   30g
+mum orta esik%10 ustTF       Hedefsiz | ort %  8.4 med %   4 | kar % 56 %50+ % 12 zarar%30+ % 14 |   30g
+tepeden -%25 ustTF           +%50     | ort %  5.8 med %  -7 | kar % 41 %50+ % 30 zarar%30+ %  2 |   17g
+tepeden -%25 altTF           +%50     | ort %  5.6 med %  -7 | kar % 41 %50+ % 29 zarar%30+ %  2 |   16g
+tepeden -%25 altTF           Hedefsiz | ort %  5.5 med %  -7 | kar % 41 %50+ %  9 zarar%30+ %  2 |   18g
+tepeden -%25 ustTF           Hedefsiz | ort %  5.4 med %  -7 | kar % 41 %50+ % 10 zarar%30+ %  2 |   19g
+ATR x3 (kesisme TF)          +%50     | ort %  0.8 med %  -2 | kar % 37 %50+ %  4 zarar%30+ %  0 |    3g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  0.7 med %  -2 | kar % 37 %50+ %  1 zarar%30+ %  0 |    3g
+PSAR donusu (kesisme TF)     +%50     | ort %  0.3 med %  -1 | kar % 41 %50+ %  2 zarar%30+ %  0 |    2g
+mum dip esik%0 ustTF         +%50     | ort %  0.2 med %  -1 | kar % 34 %50+ %  2 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     Hedefsiz | ort %  0.1 med %  -1 | kar % 41 %50+ %  1 zarar%30+ %  0 |    2g
+mum dip esik%0 altTF         +%50     | ort %  0.1 med %  -1 | kar % 32 %50+ %  1 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         Hedefsiz | ort % -0.1 med %  -1 | kar % 31 %50+ %  0 zarar%30+ %  0 |    1g
+mum dip esik%0 ustTF         Hedefsiz | ort % -0.1 med %  -1 | kar % 34 %50+ %  0 zarar%30+ %  0 |    1g
+mum orta esik%0 ustTF        +%50     | ort % -0.2 med %  -0 | kar % 39 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        +%50     | ort % -0.2 med %  -0 | kar % 40 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort % -0.3 med %  -0 | kar % 40 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        Hedefsiz | ort % -0.3 med %  -0 | kar % 39 %50+ %  0 zarar%30+ %  0 |    0g
+
+=== 4Saat LRC300 | TUMU | 5 Uludag geri cekilme | n=698
+mum dip esik%20 ustTF        Hedefsiz | ort % 28.0 med %  -4 | kar % 47 %50+ % 20 zarar%30+ % 31 |  170g
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 27.4 med % -21 | kar % 34 %50+ % 19 zarar%30+ % 44 |  209g
+mum orta esik%20 ustTF       Hedefsiz | ort % 27.1 med %   3 | kar % 53 %50+ % 21 zarar%30+ % 28 |  148g
+mum orta esik%20 altTF       Hedefsiz | ort % 26.9 med %   4 | kar % 53 %50+ % 22 zarar%30+ % 27 |  146g
+mum dip esik%20 altTF        Hedefsiz | ort % 24.3 med %  -3 | kar % 47 %50+ % 20 zarar%30+ % 31 |  162g
+STOPSUZ (karsilastirma)      +%50     | ort % 16.3 med %  50 | kar % 67 %50+ % 65 zarar%30+ % 26 |   68g
+tepeden -%35 ustTF           Hedefsiz | ort % 16.1 med %  -5 | kar % 44 %50+ % 13 zarar%30+ % 17 |   40g
+mum dip esik%20 altTF        +%50     | ort % 15.9 med %  50 | kar % 64 %50+ % 61 zarar%30+ % 24 |   50g
+mum dip esik%20 ustTF        +%50     | ort % 15.8 med %  50 | kar % 64 %50+ % 61 zarar%30+ % 25 |   51g
+mum orta esik%20 ustTF       +%50     | ort % 15.8 med %  50 | kar % 66 %50+ % 57 zarar%30+ % 22 |   48g
+mum orta esik%20 altTF       +%50     | ort % 15.8 med %  50 | kar % 66 %50+ % 56 zarar%30+ % 21 |   48g
+tepeden -%35 altTF           Hedefsiz | ort % 15.4 med %  -6 | kar % 44 %50+ % 13 zarar%30+ % 16 |   39g
+mum dip esik%10 altTF        +%50     | ort % 12.5 med %   8 | kar % 57 %50+ % 44 zarar%30+ % 15 |   28g
+mum dip esik%10 ustTF        +%50     | ort % 12.4 med %   8 | kar % 56 %50+ % 44 zarar%30+ % 15 |   29g
+mum dip esik%10 altTF        Hedefsiz | ort % 12.3 med %   4 | kar % 53 %50+ % 14 zarar%30+ % 17 |   40g
+mum dip esik%10 ustTF        Hedefsiz | ort % 12.0 med %   3 | kar % 52 %50+ % 15 zarar%30+ % 17 |   40g
+tepeden -%35 altTF           +%50     | ort % 11.5 med %  -6 | kar % 47 %50+ % 47 zarar%30+ % 16 |   24g
+tepeden -%35 ustTF           +%50     | ort % 11.5 med %  -5 | kar % 48 %50+ % 47 zarar%30+ % 17 |   25g
+mum orta esik%10 altTF       +%50     | ort % 11.2 med %  10 | kar % 63 %50+ % 33 zarar%30+ % 12 |   26g
+mum orta esik%10 ustTF       +%50     | ort % 11.1 med %   9 | kar % 62 %50+ % 35 zarar%30+ % 13 |   26g
+mum orta esik%10 altTF       Hedefsiz | ort % 10.4 med %   8 | kar % 61 %50+ % 15 zarar%30+ % 14 |   31g
+mum orta esik%10 ustTF       Hedefsiz | ort %  9.5 med %   7 | kar % 59 %50+ % 13 zarar%30+ % 14 |   31g
+tepeden -%25 ustTF           +%50     | ort %  9.2 med %  -4 | kar % 45 %50+ % 35 zarar%30+ %  1 |   17g
+tepeden -%25 ustTF           Hedefsiz | ort %  8.6 med %  -4 | kar % 45 %50+ % 11 zarar%30+ %  1 |   19g
+tepeden -%25 altTF           +%50     | ort %  8.5 med %  -4 | kar % 44 %50+ % 33 zarar%30+ %  1 |   16g
+tepeden -%25 altTF           Hedefsiz | ort %  8.3 med %  -4 | kar % 44 %50+ % 10 zarar%30+ %  1 |   18g
+ATR x3 (kesisme TF)          +%50     | ort %  0.8 med %  -2 | kar % 36 %50+ %  5 zarar%30+ %  0 |    3g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  0.7 med %  -2 | kar % 36 %50+ %  1 zarar%30+ %  0 |    3g
+mum orta esik%0 ustTF        +%50     | ort %  0.2 med %  -1 | kar % 33 %50+ %  1 zarar%30+ %  0 |    0g
+mum dip esik%0 ustTF         +%50     | ort %  0.2 med %  -1 | kar % 31 %50+ %  2 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         +%50     | ort %  0.2 med %  -1 | kar % 29 %50+ %  2 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        Hedefsiz | ort %  0.1 med %  -1 | kar % 33 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        +%50     | ort % -0.0 med %  -1 | kar % 30 %50+ %  0 zarar%30+ %  0 |    0g
+mum dip esik%0 ustTF         Hedefsiz | ort % -0.0 med %  -1 | kar % 31 %50+ %  0 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         Hedefsiz | ort % -0.1 med %  -1 | kar % 29 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort % -0.1 med %  -1 | kar % 30 %50+ %  0 zarar%30+ %  0 |    0g
+PSAR donusu (kesisme TF)     Hedefsiz | ort % -0.1 med %  -2 | kar % 33 %50+ %  1 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     +%50     | ort % -0.3 med %  -2 | kar % 33 %50+ %  2 zarar%30+ %  0 |    1g
+
+=== 4Saat LRC250 | KOMBI | 1 Kesisme kapanisi | n=112
+mum orta esik%20 altTF       Hedefsiz | ort % 38.2 med %  -6 | kar % 46 %50+ % 23 zarar%30+ % 30 |  150g
+mum orta esik%20 ustTF       Hedefsiz | ort % 37.6 med %  -6 | kar % 46 %50+ % 24 zarar%30+ % 32 |  150g
+mum dip esik%20 altTF        Hedefsiz | ort % 35.9 med % -17 | kar % 44 %50+ % 19 zarar%30+ % 37 |  169g
+mum dip esik%20 ustTF        Hedefsiz | ort % 35.3 med % -17 | kar % 41 %50+ % 19 zarar%30+ % 37 |  173g
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 33.0 med % -35 | kar % 29 %50+ % 16 zarar%30+ % 53 |  213g
+tepeden -%35 ustTF           Hedefsiz | ort % 29.3 med % -10 | kar % 42 %50+ % 14 zarar%30+ % 14 |   34g
+tepeden -%35 altTF           Hedefsiz | ort % 26.5 med % -10 | kar % 42 %50+ % 13 zarar%30+ % 12 |   34g
+mum dip esik%10 altTF        Hedefsiz | ort % 17.9 med %   6 | kar % 58 %50+ % 18 zarar%30+ % 17 |   40g
+mum dip esik%10 ustTF        Hedefsiz | ort % 16.0 med %   6 | kar % 56 %50+ % 17 zarar%30+ % 17 |   41g
+mum dip esik%10 altTF        +%50     | ort % 11.6 med %  10 | kar % 60 %50+ % 42 zarar%30+ % 16 |   34g
+mum dip esik%10 ustTF        +%50     | ort % 11.3 med %  10 | kar % 59 %50+ % 42 zarar%30+ % 16 |   34g
+mum orta esik%20 ustTF       +%50     | ort % 10.7 med %  50 | kar % 61 %50+ % 53 zarar%30+ % 24 |   48g
+mum orta esik%20 altTF       +%50     | ort % 10.5 med %  50 | kar % 60 %50+ % 52 zarar%30+ % 23 |   48g
+mum dip esik%20 altTF        +%50     | ort % 10.1 med %  50 | kar % 61 %50+ % 56 zarar%30+ % 27 |   54g
+mum dip esik%20 ustTF        +%50     | ort %  9.9 med %  50 | kar % 60 %50+ % 56 zarar%30+ % 27 |   54g
+tepeden -%25 ustTF           +%50     | ort %  9.6 med %  -2 | kar % 46 %50+ % 35 zarar%30+ %  1 |   19g
+mum orta esik%10 altTF       +%50     | ort %  9.1 med %  10 | kar % 61 %50+ % 28 zarar%30+ % 14 |   31g
+tepeden -%35 ustTF           +%50     | ort %  9.0 med % -10 | kar % 45 %50+ % 43 zarar%30+ % 14 |   25g
+tepeden -%35 altTF           +%50     | ort %  8.9 med % -10 | kar % 45 %50+ % 42 zarar%30+ % 12 |   24g
+STOPSUZ (karsilastirma)      +%50     | ort %  8.9 med %  50 | kar % 62 %50+ % 59 zarar%30+ % 31 |  100g
+mum orta esik%10 ustTF       +%50     | ort %  8.6 med %   8 | kar % 59 %50+ % 29 zarar%30+ % 15 |   31g
+mum orta esik%10 altTF       Hedefsiz | ort %  8.4 med %   7 | kar % 59 %50+ % 12 zarar%30+ % 15 |   35g
+tepeden -%25 ustTF           Hedefsiz | ort %  8.2 med %  -2 | kar % 46 %50+ % 10 zarar%30+ %  1 |   20g
+mum orta esik%10 ustTF       Hedefsiz | ort %  8.0 med %   5 | kar % 57 %50+ % 12 zarar%30+ % 16 |   36g
+tepeden -%25 altTF           +%50     | ort %  7.9 med %  -3 | kar % 44 %50+ % 32 zarar%30+ %  1 |   18g
+tepeden -%25 altTF           Hedefsiz | ort %  7.5 med %  -3 | kar % 44 %50+ %  8 zarar%30+ %  1 |   19g
+ATR x3 (kesisme TF)          +%50     | ort %  1.2 med %  -1 | kar % 42 %50+ %  4 zarar%30+ %  0 |    3g
+PSAR donusu (kesisme TF)     +%50     | ort %  1.0 med %  -1 | kar % 46 %50+ %  2 zarar%30+ %  1 |    3g
+mum dip esik%0 altTF         +%50     | ort %  0.9 med %  -1 | kar % 36 %50+ %  1 zarar%30+ %  0 |    1g
+mum dip esik%0 ustTF         +%50     | ort %  0.9 med %  -1 | kar % 40 %50+ %  1 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         Hedefsiz | ort %  0.9 med %  -1 | kar % 36 %50+ %  0 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     Hedefsiz | ort %  0.8 med %  -1 | kar % 46 %50+ %  1 zarar%30+ %  1 |    3g
+mum dip esik%0 ustTF         Hedefsiz | ort %  0.8 med %  -1 | kar % 40 %50+ %  0 zarar%30+ %  0 |    1g
+mum orta esik%0 ustTF        Hedefsiz | ort %  0.6 med %  -0 | kar % 42 %50+ %  1 zarar%30+ %  0 |    0g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  0.6 med %  -1 | kar % 42 %50+ %  0 zarar%30+ %  0 |    3g
+mum orta esik%0 ustTF        +%50     | ort %  0.5 med %  -0 | kar % 42 %50+ %  1 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        +%50     | ort %  0.3 med %  -0 | kar % 46 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort %  0.3 med %  -0 | kar % 46 %50+ %  0 zarar%30+ %  0 |    0g
+
+=== 4Saat LRC250 | KOMBI | 5 Uludag geri cekilme | n=112
+mum orta esik%20 altTF       Hedefsiz | ort % 34.3 med %  -7 | kar % 45 %50+ % 21 zarar%30+ % 32 |  152g
+mum orta esik%20 ustTF       Hedefsiz | ort % 33.6 med %  -8 | kar % 46 %50+ % 21 zarar%30+ % 32 |  152g
+mum dip esik%20 altTF        Hedefsiz | ort % 32.3 med % -16 | kar % 39 %50+ % 20 zarar%30+ % 40 |  169g
+mum dip esik%20 ustTF        Hedefsiz | ort % 31.8 med % -17 | kar % 38 %50+ % 19 zarar%30+ % 40 |  174g
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 30.0 med % -36 | kar % 29 %50+ % 17 zarar%30+ % 54 |  208g
+tepeden -%35 ustTF           Hedefsiz | ort % 26.6 med % -17 | kar % 37 %50+ % 15 zarar%30+ % 19 |   34g
+tepeden -%35 altTF           Hedefsiz | ort % 23.7 med % -16 | kar % 37 %50+ % 14 zarar%30+ % 19 |   33g
+mum dip esik%10 altTF        Hedefsiz | ort % 14.9 med %   0 | kar % 51 %50+ % 16 zarar%30+ % 17 |   39g
+mum dip esik%10 ustTF        Hedefsiz | ort % 13.2 med %  -0 | kar % 50 %50+ % 16 zarar%30+ % 17 |   39g
+mum dip esik%10 altTF        +%50     | ort %  8.2 med %   2 | kar % 53 %50+ % 38 zarar%30+ % 16 |   31g
+mum dip esik%10 ustTF        +%50     | ort %  8.0 med %   2 | kar % 52 %50+ % 38 zarar%30+ % 16 |   31g
+mum orta esik%20 ustTF       +%50     | ort %  7.2 med %  20 | kar % 59 %50+ % 49 zarar%30+ % 24 |   52g
+mum orta esik%10 altTF       +%50     | ort %  7.2 med %   6 | kar % 62 %50+ % 25 zarar%30+ % 14 |   28g
+mum orta esik%20 altTF       +%50     | ort %  7.2 med %  21 | kar % 58 %50+ % 48 zarar%30+ % 24 |   52g
+mum dip esik%20 altTF        +%50     | ort %  6.8 med %  50 | kar % 55 %50+ % 53 zarar%30+ % 31 |   63g
+mum dip esik%20 ustTF        +%50     | ort %  6.7 med %  50 | kar % 55 %50+ % 53 zarar%30+ % 31 |   63g
+mum orta esik%10 ustTF       +%50     | ort %  6.5 med %   5 | kar % 62 %50+ % 25 zarar%30+ % 14 |   28g
+mum orta esik%10 altTF       Hedefsiz | ort %  6.3 med %   6 | kar % 61 %50+ % 10 zarar%30+ % 15 |   32g
+tepeden -%25 altTF           Hedefsiz | ort %  5.7 med %  -9 | kar % 38 %50+ %  8 zarar%30+ %  1 |   18g
+mum orta esik%10 ustTF       Hedefsiz | ort %  5.7 med %   4 | kar % 60 %50+ % 10 zarar%30+ % 15 |   33g
+STOPSUZ (karsilastirma)      +%50     | ort %  5.6 med %  50 | kar % 60 %50+ % 56 zarar%30+ % 36 |  125g
+tepeden -%25 ustTF           Hedefsiz | ort %  4.8 med %  -9 | kar % 37 %50+ %  8 zarar%30+ %  1 |   18g
+tepeden -%25 ustTF           +%50     | ort %  4.2 med %  -9 | kar % 37 %50+ % 27 zarar%30+ %  1 |   16g
+tepeden -%25 altTF           +%50     | ort %  3.9 med %  -9 | kar % 38 %50+ % 26 zarar%30+ %  1 |   16g
+tepeden -%35 ustTF           +%50     | ort %  2.5 med % -17 | kar % 37 %50+ % 35 zarar%30+ % 19 |   24g
+tepeden -%35 altTF           +%50     | ort %  2.5 med % -16 | kar % 37 %50+ % 34 zarar%30+ % 19 |   24g
+PSAR donusu (kesisme TF)     Hedefsiz | ort %  1.5 med %  -2 | kar % 32 %50+ %  1 zarar%30+ %  1 |    1g
+mum dip esik%0 altTF         Hedefsiz | ort %  0.5 med %  -1 | kar % 30 %50+ %  1 zarar%30+ %  0 |    0g
+mum dip esik%0 altTF         +%50     | ort %  0.3 med %  -1 | kar % 30 %50+ %  1 zarar%30+ %  0 |    0g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  0.3 med %  -3 | kar % 32 %50+ %  1 zarar%30+ %  0 |    3g
+mum dip esik%0 ustTF         Hedefsiz | ort %  0.2 med %  -1 | kar % 31 %50+ %  1 zarar%30+ %  0 |    1g
+mum dip esik%0 ustTF         +%50     | ort %  0.1 med %  -1 | kar % 31 %50+ %  1 zarar%30+ %  0 |    1g
+ATR x3 (kesisme TF)          +%50     | ort % -0.1 med %  -3 | kar % 32 %50+ %  4 zarar%30+ %  0 |    3g
+mum orta esik%0 ustTF        +%50     | ort % -0.2 med %  -1 | kar % 32 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        Hedefsiz | ort % -0.2 med %  -1 | kar % 32 %50+ %  0 zarar%30+ %  0 |    0g
+PSAR donusu (kesisme TF)     +%50     | ort % -0.3 med %  -2 | kar % 32 %50+ %  2 zarar%30+ %  1 |    1g
+mum orta esik%0 altTF        +%50     | ort % -0.5 med %  -1 | kar % 29 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort % -0.5 med %  -1 | kar % 29 %50+ %  0 zarar%30+ %  0 |    0g
+
+=== 4Saat LRC300 | KOMBI | 1 Kesisme kapanisi | n=121
+mum dip esik%20 altTF        Hedefsiz | ort % 37.5 med %  -4 | kar % 45 %50+ % 21 zarar%30+ % 30 |  149g
+mum dip esik%20 ustTF        Hedefsiz | ort % 36.0 med %  -6 | kar % 45 %50+ % 20 zarar%30+ % 31 |  149g
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 32.4 med % -24 | kar % 37 %50+ % 23 zarar%30+ % 47 |  213g
+mum orta esik%20 altTF       Hedefsiz | ort % 32.4 med %   3 | kar % 53 %50+ % 23 zarar%30+ % 26 |  119g
+mum orta esik%20 ustTF       Hedefsiz | ort % 31.6 med %   2 | kar % 52 %50+ % 24 zarar%30+ % 26 |  120g
+mum orta esik%20 altTF       +%50     | ort % 21.0 med %  50 | kar % 71 %50+ % 63 zarar%30+ % 18 |   38g
+mum orta esik%20 ustTF       +%50     | ort % 21.0 med %  50 | kar % 70 %50+ % 64 zarar%30+ % 18 |   38g
+mum dip esik%20 altTF        +%50     | ort % 20.8 med %  50 | kar % 69 %50+ % 67 zarar%30+ % 21 |   39g
+mum dip esik%20 ustTF        +%50     | ort % 20.6 med %  50 | kar % 69 %50+ % 67 zarar%30+ % 23 |   39g
+STOPSUZ (karsilastirma)      +%50     | ort % 19.2 med %  50 | kar % 72 %50+ % 69 zarar%30+ % 26 |   48g
+tepeden -%35 ustTF           Hedefsiz | ort % 16.0 med %  -3 | kar % 47 %50+ % 15 zarar%30+ % 16 |   36g
+tepeden -%35 altTF           Hedefsiz | ort % 13.9 med %  -6 | kar % 46 %50+ % 15 zarar%30+ % 12 |   34g
+tepeden -%35 ustTF           +%50     | ort % 13.4 med %  50 | kar % 51 %50+ % 50 zarar%30+ % 16 |   24g
+mum dip esik%10 altTF        +%50     | ort % 12.6 med %   6 | kar % 58 %50+ % 43 zarar%30+ % 11 |   27g
+tepeden -%35 altTF           +%50     | ort % 12.5 med %  -6 | kar % 50 %50+ % 49 zarar%30+ % 12 |   24g
+mum dip esik%10 ustTF        +%50     | ort % 12.3 med %   6 | kar % 58 %50+ % 43 zarar%30+ % 15 |   27g
+mum orta esik%10 ustTF       +%50     | ort % 12.0 med %   8 | kar % 59 %50+ % 36 zarar%30+ % 11 |   24g
+mum orta esik%10 altTF       +%50     | ort % 11.7 med %   9 | kar % 63 %50+ % 32 zarar%30+ % 11 |   24g
+mum dip esik%10 altTF        Hedefsiz | ort % 10.6 med %   1 | kar % 50 %50+ % 11 zarar%30+ % 14 |   32g
+mum dip esik%10 ustTF        Hedefsiz | ort % 10.2 med %   1 | kar % 50 %50+ % 11 zarar%30+ % 18 |   32g
+tepeden -%25 ustTF           +%50     | ort %  8.0 med %  -4 | kar % 45 %50+ % 34 zarar%30+ %  1 |   16g
+mum orta esik%10 altTF       Hedefsiz | ort %  8.0 med %   7 | kar % 58 %50+ %  9 zarar%30+ % 14 |   26g
+tepeden -%25 altTF           +%50     | ort %  7.9 med %  -4 | kar % 45 %50+ % 32 zarar%30+ %  1 |   16g
+mum orta esik%10 ustTF       Hedefsiz | ort %  7.0 med %   4 | kar % 54 %50+ % 10 zarar%30+ % 14 |   26g
+tepeden -%25 altTF           Hedefsiz | ort %  6.4 med %  -4 | kar % 45 %50+ %  9 zarar%30+ %  1 |   17g
+tepeden -%25 ustTF           Hedefsiz | ort %  6.1 med %  -4 | kar % 45 %50+ %  9 zarar%30+ %  1 |   18g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  1.3 med %  -2 | kar % 36 %50+ %  2 zarar%30+ %  0 |    3g
+ATR x3 (kesisme TF)          +%50     | ort %  0.5 med %  -2 | kar % 36 %50+ %  4 zarar%30+ %  0 |    3g
+PSAR donusu (kesisme TF)     +%50     | ort %  0.2 med %  -1 | kar % 42 %50+ %  3 zarar%30+ %  0 |    4g
+mum dip esik%0 ustTF         +%50     | ort %  0.2 med %  -1 | kar % 31 %50+ %  2 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         +%50     | ort %  0.0 med %  -1 | kar % 29 %50+ %  2 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         Hedefsiz | ort % -0.1 med %  -1 | kar % 29 %50+ %  1 zarar%30+ %  0 |    1g
+mum dip esik%0 ustTF         Hedefsiz | ort % -0.1 med %  -1 | kar % 31 %50+ %  1 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     Hedefsiz | ort % -0.1 med %  -1 | kar % 42 %50+ %  2 zarar%30+ %  0 |    4g
+mum orta esik%0 altTF        +%50     | ort % -0.4 med %  -1 | kar % 37 %50+ %  1 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        +%50     | ort % -0.7 med %  -1 | kar % 33 %50+ %  1 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort % -0.7 med %  -1 | kar % 37 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        Hedefsiz | ort % -1.0 med %  -1 | kar % 33 %50+ %  0 zarar%30+ %  0 |    0g
+
+=== 4Saat LRC300 | KOMBI | 5 Uludag geri cekilme | n=121
+mum dip esik%20 altTF        Hedefsiz | ort % 36.5 med %   0 | kar % 50 %50+ % 19 zarar%30+ % 31 |  148g
+mum dip esik%20 ustTF        Hedefsiz | ort % 35.2 med %  -7 | kar % 49 %50+ % 19 zarar%30+ % 30 |  148g
+STOPSUZ (karsilastirma)      Hedefsiz | ort % 32.5 med % -23 | kar % 34 %50+ % 22 zarar%30+ % 45 |  208g
+mum orta esik%20 ustTF       Hedefsiz | ort % 31.4 med %   7 | kar % 54 %50+ % 24 zarar%30+ % 28 |  126g
+mum orta esik%20 altTF       Hedefsiz | ort % 30.6 med %   7 | kar % 54 %50+ % 25 zarar%30+ % 27 |  126g
+mum dip esik%20 altTF        +%50     | ort % 20.2 med %  50 | kar % 69 %50+ % 67 zarar%30+ % 23 |   38g
+mum dip esik%20 ustTF        +%50     | ort % 20.2 med %  50 | kar % 69 %50+ % 67 zarar%30+ % 22 |   38g
+mum orta esik%20 altTF       +%50     | ort % 19.7 med %  50 | kar % 69 %50+ % 63 zarar%30+ % 20 |   34g
+STOPSUZ (karsilastirma)      +%50     | ort % 19.4 med %  50 | kar % 70 %50+ % 69 zarar%30+ % 25 |   47g
+mum orta esik%20 ustTF       +%50     | ort % 19.4 med %  50 | kar % 69 %50+ % 63 zarar%30+ % 21 |   34g
+tepeden -%35 altTF           +%50     | ort % 17.3 med %  50 | kar % 55 %50+ % 55 zarar%30+ % 12 |   23g
+tepeden -%35 ustTF           Hedefsiz | ort % 17.3 med %   1 | kar % 51 %50+ % 15 zarar%30+ % 17 |   38g
+tepeden -%35 ustTF           +%50     | ort % 17.0 med %  50 | kar % 55 %50+ % 55 zarar%30+ % 17 |   23g
+tepeden -%35 altTF           Hedefsiz | ort % 15.9 med %   1 | kar % 52 %50+ % 16 zarar%30+ % 12 |   35g
+mum orta esik%10 altTF       +%50     | ort % 14.5 med %  13 | kar % 65 %50+ % 32 zarar%30+ %  9 |   22g
+mum orta esik%10 ustTF       +%50     | ort % 14.5 med %  13 | kar % 64 %50+ % 35 zarar%30+ %  9 |   22g
+mum dip esik%10 altTF        +%50     | ort % 14.4 med %   9 | kar % 63 %50+ % 42 zarar%30+ % 12 |   22g
+mum dip esik%10 ustTF        +%50     | ort % 14.3 med %   9 | kar % 62 %50+ % 43 zarar%30+ % 12 |   22g
+mum dip esik%10 altTF        Hedefsiz | ort % 12.6 med %   5 | kar % 55 %50+ % 13 zarar%30+ % 15 |   31g
+tepeden -%25 ustTF           +%50     | ort % 12.3 med %   0 | kar % 50 %50+ % 40 zarar%30+ %  1 |   16g
+mum dip esik%10 ustTF        Hedefsiz | ort % 12.0 med %   4 | kar % 55 %50+ % 14 zarar%30+ % 15 |   31g
+tepeden -%25 altTF           +%50     | ort % 11.5 med %  -0 | kar % 50 %50+ % 37 zarar%30+ %  0 |   15g
+mum orta esik%10 altTF       Hedefsiz | ort % 10.6 med %   8 | kar % 59 %50+ % 14 zarar%30+ % 12 |   23g
+tepeden -%25 ustTF           Hedefsiz | ort % 10.5 med %  -1 | kar % 50 %50+ % 12 zarar%30+ %  1 |   18g
+tepeden -%25 altTF           Hedefsiz | ort %  9.8 med %  -0 | kar % 50 %50+ % 10 zarar%30+ %  0 |   17g
+mum orta esik%10 ustTF       Hedefsiz | ort %  9.3 med %   7 | kar % 58 %50+ % 13 zarar%30+ % 12 |   23g
+ATR x3 (kesisme TF)          Hedefsiz | ort %  1.1 med %  -3 | kar % 32 %50+ %  2 zarar%30+ %  0 |    3g
+ATR x3 (kesisme TF)          +%50     | ort %  0.1 med %  -3 | kar % 32 %50+ %  6 zarar%30+ %  0 |    3g
+mum dip esik%0 ustTF         +%50     | ort % -0.0 med %  -2 | kar % 30 %50+ %  2 zarar%30+ %  0 |    1g
+mum dip esik%0 ustTF         Hedefsiz | ort % -0.1 med %  -2 | kar % 30 %50+ %  2 zarar%30+ %  0 |    1g
+mum dip esik%0 altTF         Hedefsiz | ort % -0.1 med %  -2 | kar % 29 %50+ %  2 zarar%30+ %  0 |    0g
+mum dip esik%0 altTF         +%50     | ort % -0.3 med %  -2 | kar % 29 %50+ %  2 zarar%30+ %  0 |    0g
+PSAR donusu (kesisme TF)     Hedefsiz | ort % -0.5 med %  -2 | kar % 30 %50+ %  2 zarar%30+ %  0 |    1g
+PSAR donusu (kesisme TF)     +%50     | ort % -0.7 med %  -2 | kar % 30 %50+ %  2 zarar%30+ %  0 |    1g
+mum orta esik%0 ustTF        +%50     | ort % -0.7 med %  -1 | kar % 32 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 ustTF        Hedefsiz | ort % -0.7 med %  -1 | kar % 32 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        +%50     | ort % -0.8 med %  -1 | kar % 26 %50+ %  0 zarar%30+ %  0 |    0g
+mum orta esik%0 altTF        Hedefsiz | ort % -0.8 med %  -1 | kar % 26 %50+ %  0 zarar%30+ %  0 |    0g
