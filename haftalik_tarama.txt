@@ -1,0 +1,258 @@
+HAFTALIK TARAMA (bilgi, emir yok) - veri 2026-11-24 kapanisina kadar
+Kombi = son donemde yesil yok + 6 SAR ustte + hareketini yapmamis. Giris = Uludag geri cekilme (gunluk 6 SAR alta dondu, SAR'a degmeden geri cekilip yukari dondu).
+Hedefler (test): mum yarisi; alternatif kesisme yesile donene ya da 7 ay dolana kadar tut. Haftalik SAR = fiyatin ustundeki en yakin haftalik SAR.
+
+===== Haftalik LRC75: son 7 ayda turuncu, o zamandan beri yesil yok (121 coin, kombi 7)
+* GLMR       kesisme 2026-11-22 @0.00639 | simdi 0.006092 (-5%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.024572 | h.SAR 0.0138523 | pencere 2027-06-23
+* HMSTR      kesisme 2026-11-22 @0.000146 | simdi 0.0001358 (-7%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.0002787 | h.SAR 0.00026626 | pencere 2027-06-23
+* NXPC       kesisme 2026-11-22 @0.1328 | simdi 0.1253 (-6%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.3149 | h.SAR 0.264389 | pencere 2027-06-23
+* GUN        kesisme 2026-09-13 @0.0027 | simdi 0.001315 (-51%) | GIRIS OLUSTU 2026-09-24 @0.00302 | mum yarisi 0.021195 | h.SAR 0.00229268 | pencere 2027-04-14
+* BOME       kesisme 2026-06-28 @0.0004107 | simdi 0.0004457 (+9%) | GIRIS OLUSTU 2026-07-28 @0.0005423 | mum yarisi 0.001465 | h.SAR 0.00133158 | pencere 2027-01-27
+* G          kesisme 2026-06-28 @0.00345 | simdi 0.00263 (-24%) | GIRIS OLUSTU 2026-08-21 @0.00424 | mum yarisi 0.009015 | h.SAR 0.0115841 | pencere 2027-01-27
+* COW        kesisme 2026-06-07 @0.1402 | simdi 0.0952 (-32%) | GIRIS OLUSTU 2026-06-20 @0.1581 | mum yarisi 0.31645 | h.SAR 0.169375 | pencere 2027-01-06
+  KAIA       kesisme 2026-11-22 @0.0278 | simdi 0.0278 (+0%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.05925 | h.SAR 0.0633895 | pencere 2027-06-23 | eksik: yesil var
+  INIT       kesisme 2026-11-15 @0.10805 | simdi 0.08721 (-19%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.244545 | h.SAR 0.395 | pencere 2027-06-16 | eksik: SAR temasli, hareketini yapmis
+  MASK       kesisme 2026-11-15 @0.308 | simdi 0.27 (-12%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.5375 | h.SAR 0.480053 | pencere 2027-06-16 | eksik: yesil var
+  TIA        kesisme 2026-11-08 @0.4121 | simdi 0.3232 (-22%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.67865 | h.SAR 0.716638 | pencere 2027-06-09 | eksik: SAR temasli
+  BEAMX      kesisme 2026-11-01 @0.005539 | simdi 0.003302 (-40%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.0055045 | h.SAR 0.006377 | pencere 2027-06-02 | eksik: SAR temasli, hareketini yapmis
+  GRT        kesisme 2026-11-01 @0.02019 | simdi 0.01605 (-21%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.044925 | h.SAR 0.0330991 | pencere 2027-06-02 | eksik: yesil var, SAR temasli
+  MANTA      kesisme 2026-11-01 @0.05891 | simdi 0.03435 (-42%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.10674 | h.SAR 0.102436 | pencere 2027-06-02 | eksik: yesil var
+  AMP        kesisme 2026-10-25 @0.000734 | simdi 0.000478 (-35%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.001704 | h.SAR 0.00095774 | pencere 2027-05-26 | eksik: yesil var, SAR temasli, hareketini yapmis
+  BMT        kesisme 2026-10-25 @0.03245 | simdi 0.01824 (-44%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.036955 | h.SAR - | pencere 2027-05-26 | eksik: SAR temasli, hareketini yapmis
+  NIL        kesisme 2026-10-25 @0.08975 | simdi 0.04464 (-50%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.1798 | h.SAR 0.143549 | pencere 2027-05-26 | eksik: SAR temasli, hareketini yapmis
+  REZ        kesisme 2026-10-25 @0.004754 | simdi 0.002123 (-55%) | GIRIS OLUSTU 2026-10-27 @0.005191 | mum yarisi 0.0066725 | h.SAR 0.00543368 | pencere 2027-05-26 | eksik: SAR temasli, hareketini yapmis
+  ACT        kesisme 2026-10-18 @0.00885 | simdi 0.00862 (-3%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.027885 | h.SAR 0.0135922 | pencere 2027-05-19 | eksik: SAR temasli
+  APE        kesisme 2026-10-18 @0.1427 | simdi 0.0691 (-52%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.2894 | h.SAR 0.156117 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  BAR        kesisme 2026-10-18 @0.27 | simdi 0.192 (-29%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.539 | h.SAR 0.29159 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  BLUR       kesisme 2026-10-18 @0.00963 | simdi 0.00863 (-10%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.03239 | h.SAR 0.0181071 | pencere 2027-05-19 | eksik: yesil var
+  DOGS       kesisme 2026-10-18 @3.829e-05 | simdi 2.394e-05 (-37%) | tetik var, geri cekilme bekleniyor | mum yarisi 6.912e-05 | h.SAR 3.98527e-05 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  EGLD       kesisme 2026-10-18 @3.56 | simdi 2.157 (-39%) | tetik var, geri cekilme bekleniyor | mum yarisi 6.655 | h.SAR 4.85143 | pencere 2027-05-19 | eksik: SAR temasli
+  GNS        kesisme 2026-10-18 @0.414 | simdi 0.275 (-34%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.9515 | h.SAR 0.794733 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  KSM        kesisme 2026-10-18 @4.22 | simdi 2.55 (-40%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 10.075 | h.SAR 5.17181 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  ONE        kesisme 2026-10-18 @0.001426 | simdi 0.000942 (-34%) | GIRIS OLUSTU 2026-11-10 @0.001846 | mum yarisi 0.00379 | h.SAR 0.00478956 | pencere 2027-05-19 | eksik: SAR temasli, hareketini yapmis
+  PEOPLE     kesisme 2026-10-18 @0.00747 | simdi 0.00477 (-36%) | GIRIS OLUSTU 2026-10-26 @0.0075 | mum yarisi 0.011215 | h.SAR 0.00906824 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  PEPE       kesisme 2026-10-18 @4.01e-06 | simdi 3.46e-06 (-14%) | GIRIS OLUSTU 2026-10-26 @4.32e-06 | mum yarisi 4.85e-06 | h.SAR 5.68e-06 | pencere 2027-05-19 | eksik: yesil var, SAR temasli, hareketini yapmis
+  ROSE       kesisme 2026-10-18 @0.00737 | simdi 0.00426 (-42%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.01611 | h.SAR 0.00866589 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  STX        kesisme 2026-10-18 @0.3555 | simdi 0.2603 (-27%) | GIRIS OLUSTU 2026-11-03 @0.3269 | mum yarisi 0.29635 | h.SAR 0.435803 | pencere 2027-05-19 | eksik: yesil var, SAR temasli, hareketini yapmis
+  TRUMP      kesisme 2026-10-18 @1.73 | simdi 0.838 (-52%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 5.468 | h.SAR 3.16998 | pencere 2027-05-19 | eksik: SAR temasli
+  VET        kesisme 2026-10-18 @0.006777 | simdi 0.004692 (-31%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.011478 | h.SAR 0.00885427 | pencere 2027-05-19 | eksik: yesil var, SAR temasli
+  CTK        kesisme 2026-10-11 @0.1325 | simdi 0.0686 (-48%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.25755 | h.SAR 0.167416 | pencere 2027-05-12 | eksik: yesil var, SAR temasli
+  FLUX       kesisme 2026-10-11 @0.0898 | simdi 0.0488 (-46%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.17085 | h.SAR 0.0915564 | pencere 2027-05-12 | eksik: yesil var, SAR temasli, hareketini yapmis
+  MAGIC      kesisme 2026-10-11 @0.1376 | simdi 0.065 (-53%) | GIRIS OLUSTU 2026-10-13 @0.1231 | mum yarisi 0.10915 | h.SAR 0.16195 | pencere 2027-05-12 | eksik: yesil var, SAR temasli, hareketini yapmis
+  PUNDIX     kesisme 2026-10-11 @0.1167 | simdi 0.0701 (-40%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.2266 | h.SAR 0.146587 | pencere 2027-05-12 | eksik: yesil var, SAR temasli
+  WAXP       kesisme 2026-10-11 @0.00586 | simdi 0.0033 (-44%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.00941 | h.SAR 0.00619935 | pencere 2027-05-12 | eksik: SAR temasli
+  AUDIO      kesisme 2026-10-04 @0.01675 | simdi 0.01037 (-38%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.03335 | h.SAR 0.0202438 | pencere 2027-05-05 | eksik: yesil var, SAR temasli
+  FET        kesisme 2026-10-04 @0.2531 | simdi 0.1067 (-58%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.365 | h.SAR 0.254015 | pencere 2027-05-05 | eksik: yesil var, SAR temasli, hareketini yapmis
+  JASMY      kesisme 2026-09-27 @0.00535 | simdi 0.00306 (-43%) | GIRIS OLUSTU 2026-09-29 @0.00526 | mum yarisi 0.008525 | h.SAR 0.00586496 | pencere 2027-04-28 | eksik: yesil var, SAR temasli
+  KERNEL     kesisme 2026-09-27 @0.0563 | simdi 0.0415 (-26%) | GIRIS OLUSTU 2026-10-26 @0.0479 | mum yarisi 0.1487 | h.SAR 0.0726099 | pencere 2027-04-28 | eksik: SAR temasli, hareketini yapmis
+  RARE       kesisme 2026-09-27 @0.02158 | simdi 0.01226 (-43%) | GIRIS OLUSTU 2026-09-29 @0.0181 | mum yarisi 0.03155 | h.SAR 0.0245566 | pencere 2027-04-28 | eksik: yesil var, SAR temasli, hareketini yapmis
+  RUNE       kesisme 2026-09-27 @0.76 | simdi 0.506 (-33%) | GIRIS OLUSTU 2026-09-30 @0.8 | mum yarisi 0.772 | h.SAR 0.82747 | pencere 2027-04-28 | eksik: yesil var, SAR temasli, hareketini yapmis
+  CELR       kesisme 2026-09-20 @0.003246 | simdi 0.001823 (-44%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.005263 | h.SAR 0.00422971 | pencere 2027-04-21 | eksik: yesil var, SAR temasli, hareketini yapmis
+  IQ         kesisme 2026-09-20 @0.000866 | simdi 0.000592 (-32%) | GIRIS OLUSTU 2026-10-13 @0.000841 | mum yarisi 0.0025915 | h.SAR 0.000936677 | pencere 2027-04-21 | eksik: yesil var, SAR temasli
+  RAY        kesisme 2026-09-20 @1.698 | simdi 1.2351 (-27%) | GIRIS OLUSTU 2026-09-27 @2.1745 | mum yarisi 1.8515 | h.SAR 2.43414 | pencere 2027-04-21 | eksik: yesil var, SAR temasli, hareketini yapmis
+  VTHO       kesisme 2026-09-20 @0.000668 | simdi 0.000414 (-38%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.001069 | h.SAR 0.00109433 | pencere 2027-04-21 | eksik: SAR temasli, hareketini yapmis
+  ARK        kesisme 2026-09-13 @0.1381 | simdi 0.123 (-11%) | GIRIS OLUSTU 2026-09-16 @0.1492 | mum yarisi 0.3155 | h.SAR 0.34809 | pencere 2027-04-14 | eksik: yesil var, SAR temasli
+  CVC        kesisme 2026-09-13 @0.03162 | simdi 0.01776 (-44%) | GIRIS OLUSTU 2026-11-04 @0.02227 | mum yarisi 0.0548 | h.SAR 0.0469934 | pencere 2027-04-14 | eksik: yesil var, SAR temasli, hareketini yapmis
+  IOST       kesisme 2026-09-13 @0.00077 | simdi 0.000584 (-24%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.001757 | h.SAR 0.00210648 | pencere 2027-04-14 | eksik: yesil var, SAR temasli
+  OSMO       kesisme 2026-09-13 @0.0337 | simdi 0.0284 (-16%) | GIRIS OLUSTU 2026-10-14 @0.0497 | mum yarisi 0.11365 | h.SAR 0.06642 | pencere 2027-04-14 | eksik: yesil var
+  STRAX      kesisme 2026-09-13 @0.01076 | simdi 0.00726 (-33%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.02662 | h.SAR 0.0128643 | pencere 2027-04-14 | eksik: yesil var, SAR temasli
+  ANKR       kesisme 2026-09-06 @0.00438 | simdi 0.00293 (-33%) | GIRIS OLUSTU 2026-09-09 @0.00436 | mum yarisi 0.00808 | h.SAR 0.00458501 | pencere 2027-04-07 | eksik: yesil var, SAR temasli
+  COTI       kesisme 2026-09-06 @0.01696 | simdi 0.00807 (-52%) | GIRIS OLUSTU 2026-09-08 @0.0177 | mum yarisi 0.0357 | h.SAR 0.0209685 | pencere 2027-04-07 | eksik: yesil var, SAR temasli, hareketini yapmis
+  MUBARAK    kesisme 2026-09-06 @0.03159 | simdi 0.02244 (-29%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.024105 | h.SAR 0.0837052 | pencere 2027-04-07 | eksik: SAR temasli, hareketini yapmis
+  AUCTION    kesisme 2026-08-30 @3.699 | simdi 2.459 (-34%) | GIRIS OLUSTU 2026-09-30 @3.735 | mum yarisi 6.7145 | h.SAR 3.71523 | pencere 2027-03-31 | eksik: yesil var, SAR temasli
+  SC         kesisme 2026-08-23 @0.000697 | simdi 0.000595 (-15%) | GIRIS OLUSTU 2026-08-25 @0.000657 | mum yarisi 0.0018945 | h.SAR 0.00118798 | pencere 2027-03-24 | eksik: yesil var, SAR temasli
+  BEL        kesisme 2026-08-16 @0.1107 | simdi 0.0803 (-27%) | GIRIS OLUSTU 2026-08-19 @0.1088 | mum yarisi 0.3869 | h.SAR 0.143573 | pencere 2027-03-17 | eksik: yesil var, SAR temasli
+  GPS        kesisme 2026-08-16 @0.01103 | simdi 0.00929 (-16%) | GIRIS OLUSTU 2026-09-26 @0.01206 | mum yarisi 0.01319 | h.SAR 0.0133036 | pencere 2027-03-17 | eksik: SAR temasli, hareketini yapmis
+  RED        kesisme 2026-08-16 @0.0869 | simdi 0.1036 (+19%) | GIRIS OLUSTU 2026-08-24 @0.115 | mum yarisi 0.63685 | h.SAR 0.183102 | pencere 2027-03-17 | eksik: SAR temasli
+  TST        kesisme 2026-08-09 @0.02191 | simdi 0.00972 (-56%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.03723 | h.SAR 0.0236247 | pencere 2027-03-10 | eksik: SAR temasli, hareketini yapmis
+  KAITO      kesisme 2026-08-02 @0.9974 | simdi 0.1543 (-85%) | GIRIS OLUSTU 2026-09-21 @0.3491 | mum yarisi 0.968 | h.SAR 0.374578 | pencere 2027-03-03 | eksik: SAR temasli, hareketini yapmis
+  TNSR       kesisme 2026-08-02 @0.0297 | simdi 0.0183 (-38%) | GIRIS OLUSTU 2026-08-13 @0.0318 | mum yarisi 0.19615 | h.SAR 0.0334161 | pencere 2027-03-03 | eksik: yesil var
+  HEI        kesisme 2026-07-19 @0.1078 | simdi 0.0749 (-31%) | GIRIS OLUSTU 2026-08-07 @0.2254 | mum yarisi 0.32855 | h.SAR 0.413165 | pencere 2027-02-17 | eksik: yesil var, SAR temasli, hareketini yapmis
+  ACE        kesisme 2026-07-12 @0.0722 | simdi 0.0757 (+5%) | GIRIS OLUSTU 2026-07-24 @0.106 | mum yarisi 0.51265 | h.SAR 0.29541 | pencere 2027-02-10 | eksik: yesil var
+  AGLD       kesisme 2026-07-12 @0.175 | simdi 0.1287 (-26%) | GIRIS OLUSTU 2026-09-16 @0.1775 | mum yarisi 0.5105 | h.SAR 0.22918 | pencere 2027-02-10 | eksik: yesil var
+  DODO       kesisme 2026-07-12 @0.02322 | simdi 0.04392 (+89%) | GIRIS OLUSTU 2026-07-14 @0.02395 | mum yarisi 0.03355 | h.SAR - | pencere 2027-02-10 | eksik: yesil var, SAR temasli, hareketini yapmis
+  FTT        kesisme 2026-07-12 @0.2173 | simdi 0.1826 (-16%) | GIRIS OLUSTU 2026-08-19 @0.2072 | mum yarisi 0.73265 | h.SAR 0.3462 | pencere 2027-02-10 | eksik: yesil var
+  HIVE       kesisme 2026-07-12 @0.0489 | simdi 0.0334 (-32%) | GIRIS OLUSTU 2026-08-23 @0.044 | mum yarisi 0.1574 | h.SAR 0.0520622 | pencere 2027-02-10 | eksik: yesil var, SAR temasli
+  JTO        kesisme 2026-07-12 @0.6099 | simdi 0.2311 (-62%) | GIRIS OLUSTU 2026-08-14 @0.5715 | mum yarisi 1.26055 | h.SAR 0.47874 | pencere 2027-02-10 | eksik: yesil var, SAR temasli, hareketini yapmis
+  MINA       kesisme 2026-07-12 @0.0432 | simdi 0.0398 (-8%) | GIRIS OLUSTU 2026-08-23 @0.0589 | mum yarisi 0.14095 | h.SAR 0.12394 | pencere 2027-02-10 | eksik: yesil var
+  PORTAL     kesisme 2026-07-12 @0.01141 | simdi 0.0118 (+3%) | GIRIS OLUSTU 2026-08-04 @0.01042 | mum yarisi 0.03685 | h.SAR 0.016608 | pencere 2027-02-10 | eksik: SAR temasli
+  HOT        kesisme 2026-06-28 @0.00031 | simdi 0.000316 (+2%) | GIRIS OLUSTU 2026-07-09 @0.000331 | mum yarisi 0.00082 | h.SAR 0.000596 | pencere 2027-01-27 | eksik: yesil var
+  LUMIA      kesisme 2026-06-28 @0.114 | simdi 0.0607 (-47%) | GIRIS OLUSTU 2026-07-10 @0.1246 | mum yarisi 0.2465 | h.SAR 0.172719 | pencere 2027-01-27 | eksik: hareketini yapmis
+  SYN        kesisme 2026-06-28 @0.38 | simdi 0.1079 (-72%) | GIRIS OLUSTU 2026-08-21 @0.1082 | mum yarisi 0.436865 | h.SAR 0.225715 | pencere 2027-01-27 | eksik: SAR temasli, hareketini yapmis
+  TFUEL      kesisme 2026-06-28 @0.00785 | simdi 0.00622 (-21%) | GIRIS OLUSTU 2026-07-14 @0.0079 | mum yarisi 0.02812 | h.SAR 0.0123041 | pencere 2027-01-27 | eksik: yesil var
+  BICO       kesisme 2026-06-21 @0.0438 | simdi 0.00998 (-77%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.0768 | h.SAR 0.0536294 | pencere 2027-01-20 | eksik: yesil var, SAR temasli, hareketini yapmis
+  CATI       kesisme 2026-06-21 @0.061 | simdi 0.03124 (-49%) | GIRIS OLUSTU 2026-08-08 @0.04369 | mum yarisi 0.081 | h.SAR 0.0625955 | pencere 2027-01-20 | eksik: SAR temasli
+  PHA        kesisme 2026-06-21 @0.0377 | simdi 0.0289 (-23%) | GIRIS OLUSTU 2026-08-26 @0.026 | mum yarisi 0.0837 | h.SAR 0.099212 | pencere 2027-01-20 | eksik: yesil var, SAR temasli, hareketini yapmis
+  STEEM      kesisme 2026-06-14 @0.04489 | simdi 0.04317 (-4%) | GIRIS OLUSTU 2026-07-09 @0.04022 | mum yarisi 0.107075 | h.SAR 0.0777959 | pencere 2027-01-13 | eksik: yesil var
+  AVA        kesisme 2026-06-07 @0.1843 | simdi 0.1972 (+7%) | GIRIS OLUSTU 2026-06-20 @0.1986 | mum yarisi 0.38535 | h.SAR 0.488904 | pencere 2027-01-06 | eksik: yesil var, SAR temasli
+  AR         kesisme 2026-05-31 @2.24 | simdi 2.288 (+2%) | GIRIS OLUSTU 2026-07-09 @1.962 | mum yarisi 5.065 | h.SAR 5.12936 | pencere 2026-12-30 | eksik: yesil var
+  ASTR       kesisme 2026-05-31 @0.00748 | simdi 0.004379 (-41%) | GIRIS OLUSTU 2026-06-14 @0.006034 | mum yarisi 0.019105 | h.SAR 0.00839923 | pencere 2026-12-30 | eksik: yesil var, SAR temasli
+  C98        kesisme 2026-05-31 @0.0196 | simdi 0.00856 (-56%) | GIRIS OLUSTU 2026-07-15 @0.01359 | mum yarisi 0.0435 | h.SAR 0.016244 | pencere 2026-12-30 | eksik: yesil var
+  LSK        kesisme 2026-05-31 @0.114 | simdi 0.1515 (+33%) | GIRIS OLUSTU 2026-07-08 @0.088 | mum yarisi 0.3275 | h.SAR 1.30267 | pencere 2026-12-30 | eksik: yesil var
+  NEO        kesisme 2026-05-31 @2.727 | simdi 1.519 (-44%) | GIRIS OLUSTU 2026-07-21 @2.045 | mum yarisi 5.4535 | h.SAR 2.43152 | pencere 2026-12-30 | eksik: yesil var
+  VIRTUAL    kesisme 2026-05-31 @0.7217 | simdi 0.3534 (-51%) | GIRIS OLUSTU 2026-07-20 @0.6421 | mum yarisi 1.29995 | h.SAR 0.811818 | pencere 2026-12-30 | eksik: yesil var, SAR temasli
+  ALICE      kesisme 2026-05-24 @0.1255 | simdi 0.0947 (-25%) | GIRIS OLUSTU 2026-08-18 @0.1359 | mum yarisi 0.369 | h.SAR 0.225155 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  ARPA       kesisme 2026-05-24 @0.01089 | simdi 0.00759 (-30%) | GIRIS OLUSTU 2026-07-08 @0.00883 | mum yarisi 0.01719 | h.SAR 0.0133174 | pencere 2026-12-23 | eksik: yesil var
+  GTC        kesisme 2026-05-24 @0.102 | simdi 0.12232 (+20%) | GIRIS OLUSTU 2026-08-05 @0.07926 | mum yarisi 0.3085 | h.SAR 0.387749 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  KMNO       kesisme 2026-05-24 @0.01969 | simdi 0.02269 (+15%) | GIRIS OLUSTU 2026-06-18 @0.01743 | mum yarisi 0.060185 | h.SAR 0.048768 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  ORDI       kesisme 2026-05-24 @3.944 | simdi 2.553 (-35%) | GIRIS OLUSTU 2026-06-19 @3.541 | mum yarisi 6.3615 | h.SAR 7.86141 | pencere 2026-12-23 | eksik: yesil var, SAR temasli, hareketini yapmis
+  POLYX      kesisme 2026-05-24 @0.0557 | simdi 0.02449 (-56%) | GIRIS OLUSTU 2026-08-23 @0.036 | mum yarisi 0.1018 | h.SAR 0.0392069 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  POWR       kesisme 2026-05-24 @0.0636 | simdi 0.0382 (-40%) | GIRIS OLUSTU 2026-08-25 @0.0452 | mum yarisi 0.12985 | h.SAR 0.09247 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  PYTH       kesisme 2026-05-24 @0.0413 | simdi 0.04865 (+18%) | GIRIS OLUSTU 2026-06-13 @0.0381 | mum yarisi 0.143 | h.SAR 0.0948186 | pencere 2026-12-23 | eksik: yesil var
+  QI         kesisme 2026-05-24 @0.00153 | simdi 0.001475 (-4%) | GIRIS OLUSTU 2026-07-28 @0.001199 | mum yarisi 0.006475 | h.SAR 0.00500716 | pencere 2026-12-23 | eksik: yesil var
+  STRK       kesisme 2026-05-24 @0.0398 | simdi 0.02993 (-25%) | GIRIS OLUSTU 2026-06-18 @0.0355 | mum yarisi 0.15575 | h.SAR 0.115392 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  TLM        kesisme 2026-05-24 @0.001437 | simdi 0.000903 (-37%) | GIRIS OLUSTU 2026-07-05 @0.003313 | mum yarisi 0.003768 | h.SAR 0.0027192 | pencere 2026-12-23 | eksik: yesil var
+  ZIL        kesisme 2026-05-24 @0.00388 | simdi 0.000801 (-79%) | GIRIS OLUSTU 2026-07-08 @0.00302 | mum yarisi 0.008655 | h.SAR 0.00367163 | pencere 2026-12-23 | eksik: yesil var, SAR temasli
+  COMP       kesisme 2026-05-17 @21.17 | simdi 17.33 (-18%) | GIRIS OLUSTU 2026-06-11 @17.89 | mum yarisi 36.28 | h.SAR 29.3 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  ENJ        kesisme 2026-05-17 @0.04122 | simdi 0.01837 (-55%) | GIRIS OLUSTU 2026-06-15 @0.03155 | mum yarisi 0.07247 | h.SAR 0.029426 | pencere 2026-12-16 | eksik: yesil var, SAR temasli, hareketini yapmis
+  INJ        kesisme 2026-05-17 @4.558 | simdi 5.859 (+29%) | GIRIS OLUSTU 2026-05-29 @6.433 | mum yarisi 9.6 | h.SAR 9.38843 | pencere 2026-12-16 | eksik: yesil var, SAR temasli, hareketini yapmis
+  LDO        kesisme 2026-05-17 @0.349 | simdi 0.2288 (-34%) | GIRIS OLUSTU 2026-06-18 @0.2778 | mum yarisi 0.9297 | h.SAR 0.654819 | pencere 2026-12-16 | eksik: yesil var
+  MTL        kesisme 2026-05-17 @0.294 | simdi 0.2008 (-32%) | GIRIS OLUSTU 2026-08-26 @0.234 | mum yarisi 0.558 | h.SAR 0.388809 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  ONDO       kesisme 2026-05-17 @0.3461 | simdi 0.2784 (-20%) | GIRIS OLUSTU 2026-07-17 @0.3731 | mum yarisi 0.68565 | h.SAR 0.569786 | pencere 2026-12-16 | eksik: yesil var, hareketini yapmis
+  ORCA       kesisme 2026-05-17 @1.475 | simdi 1.166 (-21%) | GIRIS OLUSTU 2026-06-16 @1.148 | mum yarisi 1.803 | h.SAR 3.20016 | pencere 2026-12-16 | eksik: yesil var, SAR temasli, hareketini yapmis
+  POL        kesisme 2026-05-17 @0.0908 | simdi 0.0759 (-16%) | GIRIS OLUSTU 2026-07-17 @0.08303 | mum yarisi 0.1888 | h.SAR 0.117171 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  RAD        kesisme 2026-05-17 @0.297 | simdi 0.2 (-33%) | GIRIS OLUSTU 2026-05-19 @0.311 | mum yarisi 0.543 | h.SAR 0.421298 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  SLP        kesisme 2026-05-17 @0.000649 | simdi 0.000406 (-37%) | GIRIS OLUSTU 2026-07-03 @0.000591 | mum yarisi 0.0015955 | h.SAR 0.000649939 | pencere 2026-12-16 | eksik: yesil var
+  WIN        kesisme 2026-05-17 @1.902e-05 | simdi 5.912e-05 (+211%) | GIRIS OLUSTU 2026-06-19 @1.915e-05 | mum yarisi 4.461e-05 | h.SAR 7.19332e-05 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  WLD        kesisme 2026-05-17 @0.2359 | simdi 0.2358 (-0%) | GIRIS OLUSTU 2026-05-25 @0.3305 | mum yarisi 1.21885 | h.SAR 0.562069 | pencere 2026-12-16 | eksik: yesil var
+  XEC        kesisme 2026-05-17 @7.28e-06 | simdi 4.94e-06 (-32%) | GIRIS OLUSTU 2026-07-15 @6.62e-06 | mum yarisi 1.5885e-05 | h.SAR 9.7881e-06 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  YFI        kesisme 2026-05-17 @2462 | simdi 1611 (-35%) | GIRIS OLUSTU 2026-07-08 @2290 | mum yarisi 4327.5 | h.SAR 2701.25 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  ZRX        kesisme 2026-05-17 @0.1058 | simdi 0.0753 (-29%) | GIRIS OLUSTU 2026-06-17 @0.0889 | mum yarisi 0.19865 | h.SAR 0.118855 | pencere 2026-12-16 | eksik: yesil var, SAR temasli
+  ALGO       kesisme 2026-05-10 @0.129 | simdi 0.0789 (-39%) | GIRIS OLUSTU 2026-08-07 @0.089 | mum yarisi 0.2077 | h.SAR 0.136177 | pencere 2026-12-09 | eksik: yesil var, SAR temasli
+  PSG        kesisme 2026-05-10 @1.171 | simdi 0.313 (-73%) | GIRIS OLUSTU 2026-05-14 @1.006 | mum yarisi 1.607 | h.SAR 0.472265 | pencere 2026-12-09 | eksik: yesil var, SAR temasli, hareketini yapmis
+  QKC        kesisme 2026-05-10 @0.003306 | simdi 0.001881 (-43%) | GIRIS OLUSTU 2026-05-19 @0.002949 | mum yarisi 0.007426 | h.SAR 0.00312578 | pencere 2026-12-09 | eksik: yesil var
+  DOT        kesisme 2026-05-03 @1.209 | simdi 0.653 (-46%) | GIRIS OLUSTU 2026-05-10 @1.383 | mum yarisi 3.0165 | h.SAR 1.29975 | pencere 2026-12-02 | eksik: yesil var, SAR temasli
+  MOVR       kesisme 2026-05-03 @2.426 | simdi 0.817 (-66%) | GIRIS OLUSTU 2026-07-10 @1.396 | mum yarisi 4.765 | h.SAR 3.2882 | pencere 2026-12-02 | eksik: yesil var, SAR temasli, hareketini yapmis
+  AXS        kesisme 2026-04-26 @1.42 | simdi 0.618 (-56%) | GIRIS OLUSTU 2026-05-01 @1.392 | mum yarisi 2.1285 | h.SAR 1.30297 | pencere 2026-11-25 | eksik: yesil var, SAR temasli, hareketini yapmis
+
+===== Aylik LRC20: son 7 ayda turuncu, o zamandan beri yesil yok (130 coin, kombi 5)
+* BLUR       kesisme 2026-10-31 @0.00804 | simdi 0.00863 (+7%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.030705 | h.SAR 0.0181071 | pencere 2027-06-01
+* FIDA       kesisme 2026-10-31 @0.01665 | simdi 0.0127 (-24%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.037665 | h.SAR 0.0197291 | pencere 2027-06-01
+* F          kesisme 2026-10-31 @0.002867 | simdi 0.002112 (-26%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.009365 | h.SAR 0.00457299 | pencere 2027-06-01
+* THE        kesisme 2026-09-30 @0.0759 | simdi 0.0244 (-68%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.32375 | h.SAR 0.0729566 | pencere 2027-05-01
+* COW        kesisme 2026-08-31 @0.1223 | simdi 0.0952 (-22%) | GIRIS OLUSTU 2026-09-24 @0.1438 | mum yarisi 0.2391 | h.SAR 0.169375 | pencere 2027-04-01
+  AGLD       kesisme 2026-10-31 @0.1912 | simdi 0.1287 (-33%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.27655 | h.SAR 0.22918 | pencere 2027-06-01 | eksik: yesil var, hareketini yapmis
+  AMP        kesisme 2026-10-31 @0.000717 | simdi 0.000478 (-33%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.0016995 | h.SAR 0.00095774 | pencere 2027-06-01 | eksik: yesil var, hareketini yapmis
+  AUDIO      kesisme 2026-10-31 @0.01316 | simdi 0.01037 (-21%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.02875 | h.SAR 0.0202438 | pencere 2027-06-01 | eksik: yesil var
+  BEAMX      kesisme 2026-10-31 @0.0052 | simdi 0.003302 (-36%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.004262 | h.SAR 0.006377 | pencere 2027-06-01 | eksik: hareketini yapmis
+  CKB        kesisme 2026-10-31 @0.001228 | simdi 0.000752 (-39%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.002207 | h.SAR 0.00203277 | pencere 2027-06-01 | eksik: SAR temasli
+  DODO       kesisme 2026-10-31 @0.02344 | simdi 0.04392 (+87%) | GIRIS OLUSTU 2026-11-16 @0.0329 | mum yarisi 0.0255 | h.SAR - | pencere 2027-06-01 | eksik: SAR temasli, hareketini yapmis
+  EGLD       kesisme 2026-10-31 @3.414 | simdi 2.157 (-37%) | tetik var, geri cekilme bekleniyor | mum yarisi 6.655 | h.SAR 4.85143 | pencere 2027-06-01 | eksik: yesil var, SAR temasli
+  FLUX       kesisme 2026-10-31 @0.0595 | simdi 0.0488 (-18%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.17085 | h.SAR 0.0915564 | pencere 2027-06-01 | eksik: yesil var, SAR temasli
+  GRT        kesisme 2026-10-31 @0.02051 | simdi 0.01605 (-22%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.044925 | h.SAR 0.0330991 | pencere 2027-06-01 | eksik: yesil var, SAR temasli
+  ILV        kesisme 2026-10-31 @3.1 | simdi 2.18 (-30%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 8.315 | h.SAR 4.14495 | pencere 2027-06-01 | eksik: yesil var
+  IQ         kesisme 2026-10-31 @0.000744 | simdi 0.000592 (-20%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.0014945 | h.SAR 0.000936677 | pencere 2027-06-01 | eksik: yesil var
+  JASMY      kesisme 2026-10-31 @0.0037 | simdi 0.00306 (-17%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.00703 | h.SAR 0.00586496 | pencere 2027-06-01 | eksik: yesil var
+  JOE        kesisme 2026-10-31 @0.0283 | simdi 0.0182 (-36%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.07145 | h.SAR 0.0455715 | pencere 2027-06-01 | eksik: yesil var
+  JUV        kesisme 2026-10-31 @0.266 | simdi 0.225 (-15%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.5985 | h.SAR 0.357594 | pencere 2027-06-01 | eksik: yesil var
+  MAGIC      kesisme 2026-10-31 @0.0828 | simdi 0.065 (-21%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.1021 | h.SAR 0.16195 | pencere 2027-06-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  NEO        kesisme 2026-10-31 @1.986 | simdi 1.519 (-24%) | tetik var, geri cekilme bekleniyor | mum yarisi 3.7725 | h.SAR 2.43152 | pencere 2027-06-01 | eksik: yesil var
+  RAY        kesisme 2026-10-31 @1.648 | simdi 1.2351 (-25%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 2.04725 | h.SAR 2.43414 | pencere 2027-06-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  RSR        kesisme 2026-10-31 @0.001515 | simdi 0.001216 (-20%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.0034225 | h.SAR 0.00285811 | pencere 2027-06-01 | eksik: yesil var
+  SAND       kesisme 2026-10-31 @0.04631 | simdi 0.03165 (-32%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.123405 | h.SAR 0.0799089 | pencere 2027-06-01 | eksik: yesil var, hareketini yapmis
+  SKL        kesisme 2026-10-31 @0.00403 | simdi 0.00273 (-32%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.01229 | h.SAR 0.00524077 | pencere 2027-06-01 | eksik: yesil var
+  SUPER      kesisme 2026-10-31 @0.1683 | simdi 0.1092 (-35%) | GIRIS OLUSTU 2026-11-09 @0.1582 | mum yarisi 0.23445 | h.SAR 0.264759 | pencere 2027-06-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  THETA      kesisme 2026-10-31 @0.1588 | simdi 0.1271 (-20%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.3308 | h.SAR 0.23152 | pencere 2027-06-01 | eksik: yesil var
+  VET        kesisme 2026-10-31 @0.005866 | simdi 0.004692 (-20%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.011478 | h.SAR 0.00885427 | pencere 2027-06-01 | eksik: yesil var
+  VTHO       kesisme 2026-10-31 @0.00057 | simdi 0.000414 (-27%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.0008195 | h.SAR 0.00109433 | pencere 2027-06-01 | eksik: yesil var, hareketini yapmis
+  ZK         kesisme 2026-10-31 @0.01056 | simdi 0.00637 (-40%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.04602 | h.SAR 0.0174839 | pencere 2027-06-01 | eksik: yesil var, hareketini yapmis
+  ANKR       kesisme 2026-09-30 @0.00499 | simdi 0.00293 (-41%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.007295 | h.SAR 0.00458501 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  APE        kesisme 2026-09-30 @0.1506 | simdi 0.0691 (-54%) | GIRIS OLUSTU 2026-10-04 @0.167 | mum yarisi 0.3368 | h.SAR 0.156117 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  AR         kesisme 2026-09-30 @4.112 | simdi 2.288 (-44%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 5.11 | h.SAR 5.12936 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  ASTR       kesisme 2026-09-30 @0.007321 | simdi 0.004379 (-40%) | GIRIS OLUSTU 2026-10-03 @0.007541 | mum yarisi 0.0180795 | h.SAR 0.00839923 | pencere 2027-05-01 | eksik: yesil var
+  AVA        kesisme 2026-09-30 @0.2457 | simdi 0.1972 (-20%) | GIRIS OLUSTU 2026-10-19 @0.4234 | mum yarisi 0.3634 | h.SAR 0.488904 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  BIO        kesisme 2026-09-30 @0.03104 | simdi 0.01464 (-53%) | GIRIS OLUSTU 2026-11-04 @0.02106 | mum yarisi 0.0889 | h.SAR 0.0310248 | pencere 2027-05-01 | eksik: hareketini yapmis
+  BOME       kesisme 2026-09-30 @0.0010028 | simdi 0.0004457 (-56%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.001085 | h.SAR 0.00133158 | pencere 2027-05-01 | eksik: SAR temasli, hareketini yapmis
+  C98        kesisme 2026-09-30 @0.01624 | simdi 0.00856 (-47%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.04283 | h.SAR 0.016244 | pencere 2027-05-01 | eksik: yesil var
+  CATI       kesisme 2026-09-30 @0.06007 | simdi 0.03124 (-48%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.070125 | h.SAR 0.0625955 | pencere 2027-05-01 | eksik: SAR temasli, hareketini yapmis
+  CELR       kesisme 2026-09-30 @0.003121 | simdi 0.001823 (-42%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.005263 | h.SAR 0.00422971 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  CHR        kesisme 2026-09-30 @0.02231 | simdi 0.01214 (-46%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.05209 | h.SAR 0.0258148 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  COTI       kesisme 2026-09-30 @0.01324 | simdi 0.00807 (-39%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.0357 | h.SAR 0.0209685 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  CTK        kesisme 2026-09-30 @0.1264 | simdi 0.0686 (-46%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.25755 | h.SAR 0.167416 | pencere 2027-05-01 | eksik: yesil var
+  CVC        kesisme 2026-09-30 @0.03132 | simdi 0.01776 (-43%) | GIRIS OLUSTU 2026-11-04 @0.02227 | mum yarisi 0.0514 | h.SAR 0.0469934 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  DOGS       kesisme 2026-09-30 @4.834e-05 | simdi 2.394e-05 (-50%) | tetik var, geri cekilme bekleniyor | mum yarisi 7.8e-05 | h.SAR 3.98527e-05 | pencere 2027-05-01 | eksik: hareketini yapmis
+  DYDX       kesisme 2026-09-30 @0.14397 | simdi 0.06995 (-51%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.34975 | h.SAR 0.171832 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  FTT        kesisme 2026-09-30 @0.2524 | simdi 0.1826 (-28%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.57765 | h.SAR 0.3462 | pencere 2027-05-01 | eksik: yesil var
+  G          kesisme 2026-09-30 @0.00472 | simdi 0.00263 (-44%) | GIRIS OLUSTU 2026-11-04 @0.00331 | mum yarisi 0.009885 | h.SAR 0.0115841 | pencere 2027-05-01 | eksik: SAR temasli, hareketini yapmis
+  HIVE       kesisme 2026-09-30 @0.0567 | simdi 0.0334 (-41%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.1136 | h.SAR 0.0520622 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  HOT        kesisme 2026-09-30 @0.000449 | simdi 0.000316 (-30%) | GIRIS OLUSTU 2026-11-01 @0.00037 | mum yarisi 0.000609 | h.SAR 0.000596 | pencere 2027-05-01 | eksik: yesil var
+  IOST       kesisme 2026-09-30 @0.000898 | simdi 0.000584 (-35%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.00161 | h.SAR 0.00210648 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  LSK        kesisme 2026-09-30 @0.2857 | simdi 0.1515 (-47%) | tetik var, geri cekilme bekleniyor | mum yarisi 1.1404 | h.SAR 1.30267 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  LUMIA      kesisme 2026-09-30 @0.085 | simdi 0.0607 (-29%) | GIRIS OLUSTU 2026-10-13 @0.1052 | mum yarisi 0.1795 | h.SAR 0.172719 | pencere 2027-05-01 | eksik: hareketini yapmis
+  MINA       kesisme 2026-09-30 @0.1447 | simdi 0.0398 (-72%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.12335 | h.SAR 0.12394 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  ONE        kesisme 2026-09-30 @0.002242 | simdi 0.000942 (-58%) | GIRIS OLUSTU 2026-11-10 @0.001846 | mum yarisi 0.00568 | h.SAR 0.00478956 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  OSMO       kesisme 2026-09-30 @0.0367 | simdi 0.0284 (-23%) | GIRIS OLUSTU 2026-10-14 @0.0497 | mum yarisi 0.11365 | h.SAR 0.06642 | pencere 2027-05-01 | eksik: yesil var
+  PEOPLE     kesisme 2026-09-30 @0.00938 | simdi 0.00477 (-49%) | GIRIS OLUSTU 2026-10-26 @0.0075 | mum yarisi 0.01169 | h.SAR 0.00906824 | pencere 2027-05-01 | eksik: SAR temasli, hareketini yapmis
+  PHA        kesisme 2026-09-30 @0.0792 | simdi 0.0289 (-64%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.06285 | h.SAR 0.099212 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  PORTAL     kesisme 2026-09-30 @0.01687 | simdi 0.0118 (-30%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.029315 | h.SAR 0.016608 | pencere 2027-05-01 | eksik: SAR temasli, hareketini yapmis
+  ROSE       kesisme 2026-09-30 @0.00899 | simdi 0.00426 (-53%) | GIRIS OLUSTU 2026-10-13 @0.00834 | mum yarisi 0.017455 | h.SAR 0.00866589 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  RUNE       kesisme 2026-09-30 @0.8 | simdi 0.506 (-37%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.772 | h.SAR 0.82747 | pencere 2027-05-01 | eksik: SAR temasli, hareketini yapmis
+  STEEM      kesisme 2026-09-30 @0.0651 | simdi 0.04317 (-34%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.080965 | h.SAR 0.0777959 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  STRK       kesisme 2026-09-30 @0.04315 | simdi 0.02993 (-31%) | GIRIS OLUSTU 2026-10-02 @0.04297 | mum yarisi 0.150835 | h.SAR 0.115392 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  STX        kesisme 2026-09-30 @0.3719 | simdi 0.2603 (-30%) | GIRIS OLUSTU 2026-10-03 @0.3845 | mum yarisi 0.39635 | h.SAR 0.435803 | pencere 2027-05-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  SUSHI      kesisme 2026-09-30 @0.2719 | simdi 0.1522 (-44%) | GIRIS OLUSTU 2026-10-03 @0.2563 | mum yarisi 0.39705 | h.SAR 0.331893 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  TFUEL      kesisme 2026-09-30 @0.01048 | simdi 0.00622 (-41%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.01974 | h.SAR 0.0123041 | pencere 2027-05-01 | eksik: yesil var
+  VIRTUAL    kesisme 2026-09-30 @0.8056 | simdi 0.3534 (-56%) | tetik var, geri cekilme bekleniyor | mum yarisi 1.1796 | h.SAR 0.811818 | pencere 2027-05-01 | eksik: yesil var, hareketini yapmis
+  ACE        kesisme 2026-08-31 @0.1676 | simdi 0.0757 (-55%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.5084 | h.SAR 0.29541 | pencere 2027-04-01 | eksik: SAR temasli, hareketini yapmis
+  ALGO       kesisme 2026-08-31 @0.0856 | simdi 0.0789 (-8%) | GIRIS OLUSTU 2026-09-11 @0.0935 | mum yarisi 0.16805 | h.SAR 0.136177 | pencere 2027-04-01 | eksik: yesil var
+  ALICE      kesisme 2026-08-31 @0.134 | simdi 0.0947 (-29%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.369 | h.SAR 0.225155 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  ARB        kesisme 2026-08-31 @0.1094 | simdi 0.1104 (+1%) | GIRIS OLUSTU 2026-09-05 @0.1772 | mum yarisi 0.3141 | h.SAR 0.239496 | pencere 2027-04-01 | eksik: yesil var
+  ARPA       kesisme 2026-08-31 @0.00957 | simdi 0.00759 (-21%) | GIRIS OLUSTU 2026-09-21 @0.01072 | mum yarisi 0.01709 | h.SAR 0.0133174 | pencere 2027-04-01 | eksik: yesil var
+  BAND       kesisme 2026-08-31 @0.1803 | simdi 0.142 (-21%) | GIRIS OLUSTU 2026-09-21 @0.2162 | mum yarisi 0.4825 | h.SAR 0.248184 | pencere 2027-04-01 | eksik: yesil var
+  BICO       kesisme 2026-08-31 @0.02351 | simdi 0.00998 (-58%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.06382 | h.SAR 0.0536294 | pencere 2027-04-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  CELO       kesisme 2026-08-31 @0.07373 | simdi 0.05431 (-26%) | GIRIS OLUSTU 2026-09-05 @0.07892 | mum yarisi 0.27779 | h.SAR 0.112337 | pencere 2027-04-01 | eksik: yesil var
+  DOT        kesisme 2026-08-31 @0.84 | simdi 0.653 (-22%) | GIRIS OLUSTU 2026-09-14 @1.004 | mum yarisi 2.7575 | h.SAR 1.29975 | pencere 2027-04-01 | eksik: yesil var
+  EDU        kesisme 2026-08-31 @0.048 | simdi 0.0484 (+1%) | GIRIS OLUSTU 2026-10-08 @0.066 | mum yarisi 0.127 | h.SAR 0.0759404 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  ENJ        kesisme 2026-08-31 @0.02451 | simdi 0.01837 (-25%) | GIRIS OLUSTU 2026-09-07 @0.02754 | mum yarisi 0.063955 | h.SAR 0.029426 | pencere 2027-04-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  FET        kesisme 2026-08-31 @0.1535 | simdi 0.1067 (-30%) | GIRIS OLUSTU 2026-09-21 @0.205 | mum yarisi 0.4055 | h.SAR 0.254015 | pencere 2027-04-01 | eksik: yesil var
+  FLOKI      kesisme 2026-08-31 @2.42e-05 | simdi 1.616e-05 (-33%) | GIRIS OLUSTU 2026-09-24 @2.838e-05 | mum yarisi 6.579e-05 | h.SAR 2.84043e-05 | pencere 2027-04-01 | eksik: yesil var
+  GAS        kesisme 2026-08-31 @1.215 | simdi 0.914 (-25%) | GIRIS OLUSTU 2026-09-24 @1.445 | mum yarisi 2.1905 | h.SAR 1.45318 | pencere 2027-04-01 | eksik: yesil var
+  GTC        kesisme 2026-08-31 @0.08144 | simdi 0.12232 (+50%) | GIRIS OLUSTU 2026-09-03 @0.08134 | mum yarisi 0.224 | h.SAR 0.387749 | pencere 2027-04-01 | eksik: yesil var
+  HEI        kesisme 2026-08-31 @0.1378 | simdi 0.0749 (-46%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.27835 | h.SAR 0.413165 | pencere 2027-04-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  IMX        kesisme 2026-08-31 @0.1246 | simdi 0.0882 (-29%) | GIRIS OLUSTU 2026-09-21 @0.1514 | mum yarisi 0.5316 | h.SAR 0.192994 | pencere 2027-04-01 | eksik: yesil var
+  IOTX       kesisme 2026-08-31 @0.002865 | simdi 0.002307 (-19%) | GIRIS OLUSTU 2026-09-24 @0.003599 | mum yarisi 0.0141905 | h.SAR 0.00483579 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  KAIA       kesisme 2026-08-31 @0.0294 | simdi 0.0278 (-5%) | GIRIS OLUSTU 2026-09-30 @0.0345 | mum yarisi 0.0943 | h.SAR 0.0633895 | pencere 2027-04-01 | eksik: yesil var
+  KMNO       kesisme 2026-08-31 @0.02432 | simdi 0.02269 (-7%) | GIRIS OLUSTU 2026-09-02 @0.02441 | mum yarisi 0.058685 | h.SAR 0.048768 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  KSM        kesisme 2026-08-31 @3.57 | simdi 2.55 (-29%) | GIRIS OLUSTU 2026-09-03 @3.65 | mum yarisi 10.295 | h.SAR 5.17181 | pencere 2027-04-01 | eksik: yesil var
+  MANA       kesisme 2026-08-31 @0.0716 | simdi 0.0552 (-23%) | GIRIS OLUSTU 2026-09-21 @0.0857 | mum yarisi 0.21875 | h.SAR 0.10724 | pencere 2027-04-01 | eksik: yesil var
+  MOVR       kesisme 2026-08-31 @0.808 | simdi 0.817 (+1%) | GIRIS OLUSTU 2026-09-03 @0.783 | mum yarisi 3.6955 | h.SAR 3.2882 | pencere 2027-04-01 | eksik: yesil var
+  MTL        kesisme 2026-08-31 @0.238 | simdi 0.2008 (-16%) | GIRIS OLUSTU 2026-09-03 @0.236 | mum yarisi 0.484 | h.SAR 0.388809 | pencere 2027-04-01 | eksik: yesil var
+  ONG        kesisme 2026-08-31 @0.08907 | simdi 0.05271 (-41%) | tetik yok (gunluk SAR'lar henuz alta donmedi) | mum yarisi 0.17407 | h.SAR 0.217219 | pencere 2027-04-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  ORCA       kesisme 2026-08-31 @1.26 | simdi 1.166 (-7%) | GIRIS OLUSTU 2026-09-09 @1.45 | mum yarisi 1.4635 | h.SAR 3.20016 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  ORDI       kesisme 2026-08-31 @3.897 | simdi 2.553 (-34%) | GIRIS OLUSTU 2026-09-24 @4.587 | mum yarisi 5.6845 | h.SAR 7.86141 | pencere 2027-04-01 | eksik: SAR temasli, hareketini yapmis
+  PENGU      kesisme 2026-08-31 @0.008731 | simdi 0.004221 (-52%) | GIRIS OLUSTU 2026-09-25 @0.010286 | mum yarisi 0.022488 | h.SAR 0.00995991 | pencere 2027-04-01 | eksik: hareketini yapmis
+  PEPE       kesisme 2026-08-31 @3.55e-06 | simdi 3.46e-06 (-3%) | GIRIS OLUSTU 2026-09-21 @4.77e-06 | mum yarisi 7.465e-06 | h.SAR 5.68e-06 | pencere 2027-04-01 | eksik: yesil var
+  POL        kesisme 2026-08-31 @0.09061 | simdi 0.0759 (-16%) | GIRIS OLUSTU 2026-09-29 @0.11764 | mum yarisi 0.18193 | h.SAR 0.117171 | pencere 2027-04-01 | eksik: yesil var, SAR temasli
+  POLYX      kesisme 2026-08-31 @0.0335 | simdi 0.02449 (-27%) | tetik var, geri cekilme bekleniyor | mum yarisi 0.08275 | h.SAR 0.0392069 | pencere 2027-04-01 | eksik: yesil var
+  PYTH       kesisme 2026-08-31 @0.04959 | simdi 0.04865 (-2%) | GIRIS OLUSTU 2026-09-05 @0.05519 | mum yarisi 0.1154 | h.SAR 0.0948186 | pencere 2027-04-01 | eksik: yesil var
+  QI         kesisme 2026-08-31 @0.00126 | simdi 0.001475 (+17%) | GIRIS OLUSTU 2026-09-28 @0.00317 | mum yarisi 0.006475 | h.SAR 0.00500716 | pencere 2027-04-01 | eksik: yesil var
+  QTUM       kesisme 2026-08-31 @0.822 | simdi 0.625 (-24%) | GIRIS OLUSTU 2026-09-24 @1.001 | mum yarisi 1.8215 | h.SAR 1.04677 | pencere 2027-04-01 | eksik: yesil var
+  RAD        kesisme 2026-08-31 @0.232 | simdi 0.2 (-14%) | GIRIS OLUSTU 2026-10-09 @0.329 | mum yarisi 0.4625 | h.SAR 0.421298 | pencere 2027-04-01 | eksik: yesil var
+  RLC        kesisme 2026-08-31 @0.3048 | simdi 0.3041 (-0%) | GIRIS OLUSTU 2026-09-24 @0.334 | mum yarisi 0.839 | h.SAR 1.35255 | pencere 2027-04-01 | eksik: yesil var
+  RPL        kesisme 2026-08-31 @1.594 | simdi 1.163 (-27%) | GIRIS OLUSTU 2026-09-10 @1.687 | mum yarisi 3.86 | h.SAR 2.11556 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  SC         kesisme 2026-08-31 @0.000597 | simdi 0.000595 (-0%) | GIRIS OLUSTU 2026-09-05 @0.00074 | mum yarisi 0.001786 | h.SAR 0.00118798 | pencere 2027-04-01 | eksik: yesil var
+  SEI        kesisme 2026-08-31 @0.04443 | simdi 0.03283 (-26%) | GIRIS OLUSTU 2026-09-24 @0.0625 | mum yarisi 0.19779 | h.SAR 0.0795812 | pencere 2027-04-01 | eksik: yesil var
+  SLP        kesisme 2026-08-31 @0.000616 | simdi 0.000406 (-34%) | GIRIS OLUSTU 2026-09-02 @0.000612 | mum yarisi 0.0012425 | h.SAR 0.000649939 | pencere 2027-04-01 | eksik: yesil var
+  UMA        kesisme 2026-08-31 @0.365 | simdi 0.233 (-36%) | GIRIS OLUSTU 2026-09-03 @0.371 | mum yarisi 0.933 | h.SAR 0.465178 | pencere 2027-04-01 | eksik: yesil var, hareketini yapmis
+  WIN        kesisme 2026-08-31 @3.198e-05 | simdi 5.912e-05 (+85%) | GIRIS OLUSTU 2026-09-21 @4.002e-05 | mum yarisi 4.306e-05 | h.SAR 7.19332e-05 | pencere 2027-04-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  ZEN        kesisme 2026-08-31 @5.643 | simdi 3.612 (-36%) | GIRIS OLUSTU 2026-09-03 @5.954 | mum yarisi 14.367 | h.SAR 8.02556 | pencere 2027-04-01 | eksik: yesil var
+  ZIL        kesisme 2026-08-31 @0.002586 | simdi 0.000801 (-69%) | GIRIS OLUSTU 2026-09-03 @0.002742 | mum yarisi 0.007288 | h.SAR 0.00367163 | pencere 2027-04-01 | eksik: yesil var
+  ZRX        kesisme 2026-08-31 @0.0952 | simdi 0.0753 (-21%) | GIRIS OLUSTU 2026-09-18 @0.1157 | mum yarisi 0.1817 | h.SAR 0.118855 | pencere 2027-04-01 | eksik: yesil var
+  ATOM       kesisme 2026-07-31 @1.229 | simdi 1.25 (+2%) | GIRIS OLUSTU 2026-08-07 @1.364 | mum yarisi 2.486 | h.SAR 1.95518 | pencere 2027-03-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  AXS        kesisme 2026-07-31 @0.843 | simdi 0.618 (-27%) | GIRIS OLUSTU 2026-08-10 @0.912 | mum yarisi 1.899 | h.SAR 1.30297 | pencere 2027-03-01 | eksik: yesil var, SAR temasli
+  DOGE       kesisme 2026-07-31 @0.06962 | simdi 0.05532 (-21%) | GIRIS OLUSTU 2026-08-13 @0.07019 | mum yarisi 0.18752 | h.SAR 0.0888376 | pencere 2027-03-01 | eksik: yesil var
+  ENS        kesisme 2026-07-31 @4.25 | simdi 3.46 (-19%) | GIRIS OLUSTU 2026-08-23 @5.89 | mum yarisi 16.98 | h.SAR 6.44454 | pencere 2027-03-01 | eksik: yesil var, hareketini yapmis
+  FIL        kesisme 2026-07-31 @0.7154 | simdi 0.5349 (-25%) | GIRIS OLUSTU 2026-08-23 @0.7739 | mum yarisi 2.3134 | h.SAR 1.06968 | pencere 2027-03-01 | eksik: yesil var, hareketini yapmis
+  JTO        kesisme 2026-07-31 @0.5152 | simdi 0.2311 (-55%) | GIRIS OLUSTU 2026-08-14 @0.5715 | mum yarisi 1.18205 | h.SAR 0.47874 | pencere 2027-03-01 | eksik: yesil var, hareketini yapmis
+  POWR       kesisme 2026-07-31 @0.0399 | simdi 0.0382 (-4%) | GIRIS OLUSTU 2026-08-25 @0.0452 | mum yarisi 0.11015 | h.SAR 0.09247 | pencere 2027-03-01 | eksik: yesil var
+  RENDER     kesisme 2026-07-31 @1.374 | simdi 1.281 (-7%) | GIRIS OLUSTU 2026-08-23 @1.513 | mum yarisi 2.348 | h.SAR 2.153 | pencere 2027-03-01 | eksik: yesil var, hareketini yapmis
+  SHIB       kesisme 2026-07-31 @4.71e-06 | simdi 3.54e-06 (-25%) | GIRIS OLUSTU 2026-08-23 @5.55e-06 | mum yarisi 9.445e-06 | h.SAR 5.61619e-06 | pencere 2027-03-01 | eksik: yesil var
+  TLM        kesisme 2026-07-31 @0.001826 | simdi 0.000903 (-51%) | GIRIS OLUSTU 2026-09-30 @0.001534 | mum yarisi 0.00326 | h.SAR 0.0027192 | pencere 2027-03-01 | eksik: yesil var, SAR temasli, hareketini yapmis
+  TRB        kesisme 2026-07-31 @13.58 | simdi 12.61 (-7%) | GIRIS OLUSTU 2026-08-26 @17.97 | mum yarisi 24.48 | h.SAR 22.97 | pencere 2027-03-01 | eksik: yesil var, hareketini yapmis
+  T          kesisme 2026-07-31 @0.00339 | simdi 0.00367 (+8%) | GIRIS OLUSTU 2026-08-23 @0.00384 | mum yarisi 0.010675 | h.SAR 0.0078202 | pencere 2027-03-01 | eksik: yesil var
+  WLD        kesisme 2026-07-31 @0.2998 | simdi 0.2358 (-21%) | GIRIS OLUSTU 2026-08-13 @0.341 | mum yarisi 1.21885 | h.SAR 0.562069 | pencere 2027-03-01 | eksik: yesil var, SAR temasli
+  XEC        kesisme 2026-07-31 @6.68e-06 | simdi 4.94e-06 (-26%) | GIRIS OLUSTU 2026-08-23 @7.3e-06 | mum yarisi 1.375e-05 | h.SAR 9.7881e-06 | pencere 2027-03-01 | eksik: yesil var
+  XTZ        kesisme 2026-07-31 @0.2013 | simdi 0.2118 (+5%) | GIRIS OLUSTU 2026-08-23 @0.2352 | mum yarisi 0.59885 | h.SAR 0.379143 | pencere 2027-03-01 | eksik: yesil var
+  YFI        kesisme 2026-07-31 @2004 | simdi 1611 (-20%) | GIRIS OLUSTU 2026-11-06 @1988 | mum yarisi 3888 | h.SAR 2701.25 | pencere 2027-03-01 | eksik: yesil var
+  SYN        kesisme 2026-06-30 @0.5636 | simdi 0.1079 (-81%) | GIRIS OLUSTU 2026-08-21 @0.1082 | mum yarisi 0.59866 | h.SAR 0.225715 | pencere 2027-01-29 | eksik: yesil var, SAR temasli, hareketini yapmis
+  AERO       kesisme 2026-04-30 @0.4494 | simdi 0.3993 (-11%) | GIRIS OLUSTU 2026-06-18 @0.4436 | mum yarisi 0.9291 | h.SAR 0.889832 | pencere 2026-11-29 | eksik: yesil var
