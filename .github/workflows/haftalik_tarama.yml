@@ -1,7 +1,5 @@
 name: Haftalik tarama (bilgi, emir yok)
 on:
-  schedule:
-    - cron: '30 0 * * 1'
   push:
     branches: [analiz]
     paths: ['haftalik_tetik.txt']
