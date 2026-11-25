@@ -32,24 +32,26 @@ def tara(st,D):
                 elif c[k]>c[k-1]: gir=k; break
             a=max(0,di-365); tp=a+int(np.argmax(h[a:di+1])); yari=(h[tp]+l[tp:di+1].min())/2
             ws=SW[:,-1]; ws=ws[ws>c[-1]]
+            ri=gir if gir is not None else di; ref=c[ri]; tepe=h[ri+1:].max() if ri+1<n else c[ri]
             S.append(dict(coin=s[:-4],sinyal=ad,kombi=(not yesil) and sar_ust and (not har),yesil_yok=not yesil,sar_ust=sar_ust,hareket_yok=not har,
                 kesisme=B.index[di].date(),k_fiyat=c[di],fiyat=c[-1],degisim=c[-1]/c[di]-1,
                 tetik=B.index[tet].date() if tet is not None else None,giris=B.index[gir].date() if gir is not None else None,
                 g_fiyat=c[gir] if gir is not None else np.nan,mum_yarisi=yari,h_sar=ws.min() if len(ws) else np.nan,
-                gunluk_sar_alt=bool(tamalt[-1]),pencere_sonu=(B.index[di]+pd.Timedelta(days=213)).date()))
+                gunluk_sar_alt=bool(tamalt[-1]),ref_tip='giris' if gir is not None else 'kesisme',ref=ref,h30=ref*1.3,h50=ref*1.5,ok30=tepe>=ref*1.3,ok50=tepe>=ref*1.5,tepe=tepe,cik35=max(tepe,ref)*0.65,pencere_sonu=(B.index[di]+pd.Timedelta(days=213)).date()))
     return pd.DataFrame(S), son_t
 def yaz(R,son_t):
     f=lambda x:f'{x:.6g}' if pd.notna(x) else '-'
     L=[f'HAFTALIK TARAMA (bilgi, emir yok) - veri {pd.Timestamp(son_t).date()} kapanisina kadar',
        'Kombi = son donemde yesil yok + 6 SAR ustte + hareketini yapmamis. Giris = Uludag geri cekilme (gunluk 6 SAR alta dondu, SAR\'a degmeden geri cekilip yukari dondu).',
-       'Hedefler (test): mum yarisi; alternatif kesisme yesile donene ya da 7 ay dolana kadar tut. Haftalik SAR = fiyatin ustundeki en yakin haftalik SAR.']
+       'Hedefler (test): mum yarisi; alternatif kesisme yesile donene ya da 7 ay dolana kadar tut. Haftalik SAR = fiyatin ustundeki en yakin haftalik SAR.',
+       'Cikis seviyeleri (25.11.2026 testi): +%30 / +%50 hedef (giris olustuysa giris fiyatindan, olusmadiysa kesisme fiyatindan; [OK]=gorulmus), tepeden -%35 = o tarihten beri gorulen en yuksek x 0.65.']
     for ad in ('Haftalik LRC75','Aylik LRC20'):
         x=R[R.sinyal==ad].sort_values(['kombi','kesisme'],ascending=[False,False])
         L.append(f'\n===== {ad}: son 7 ayda turuncu, o zamandan beri yesil yok ({len(x)} coin, kombi {int(x.kombi.sum())})')
         for _,r in x.iterrows():
             eksik=[] if r.kombi else [k for k,v in (('yesil var',not r.yesil_yok),('SAR temasli',not r.sar_ust),('hareketini yapmis',not r.hareket_yok)) if v]
             durum=(f'GIRIS OLUSTU {r.giris} @{f(r.g_fiyat)}' if r.giris else ('tetik var, geri cekilme bekleniyor' if r.tetik else 'tetik yok (gunluk SAR\'lar henuz alta donmedi)'))
-            L.append(f"{'*' if r.kombi else ' '} {r.coin:10s} kesisme {r.kesisme} @{f(r.k_fiyat)} | simdi {f(r.fiyat)} ({r.degisim*100:+.0f}%) | {durum} | mum yarisi {f(r.mum_yarisi)} | h.SAR {f(r.h_sar)} | pencere {r.pencere_sonu}"+(f" | eksik: {', '.join(eksik)}" if eksik else ''))
+            L.append(f"{'*' if r.kombi else ' '} {r.coin:10s} kesisme {r.kesisme} @{f(r.k_fiyat)} | simdi {f(r.fiyat)} ({r.degisim*100:+.0f}%) | {durum} | mum yarisi {f(r.mum_yarisi)} | h.SAR {f(r.h_sar)} | pencere {r.pencere_sonu}"+f" | {r.ref_tip}e gore +%30 {f(r.h30)}{'[OK]' if r.ok30 else ''} +%50 {f(r.h50)}{'[OK]' if r.ok50 else ''} tepeden-%35 {f(r.cik35)}"+(f" | eksik: {', '.join(eksik)}" if eksik else ''))
     return '\n'.join(L)
 if __name__=='__main__':
     import st_main as st
