@@ -1,0 +1,15 @@
+VIX satis testi - 4 saatlik (578 coin)
+Yarisi hedefte (haftalik/aylik +%50, gunluk/4s +%30) satildi; kalan yari kurala gore. 2018 sonrasi, Uludag geri cekilme girisi. Haftalik/aylik sadece kombi.
+B1 = VIX onceki gun >=15 iken 15 altinda kapanirsa; B2 = VIX 15 altindaysa hemen. Kural yoksa 7. ay sonunda satis.
+
+=== 4Saat LRC250 | n=702 (hedefe ulasan 525)
+A kalan: tepeden -%35                            | tum islemler ort % 21.4 med %  14 | hedefe ulasanlarda ort % 37.5 med %  21 | kalan yari tutma med   22g
+B1 kalan: VIX 15 alti kirilinca                  | tum islemler ort % 27.3 med %  11 | hedefe ulasanlarda ort % 45.5 med %  21 | kalan yari tutma med  129g
+B2 kalan: VIX<15 ilk gun                         | tum islemler ort % 26.8 med %  13 | hedefe ulasanlarda ort % 44.8 med %  24 | kalan yari tutma med  129g
+C kalan: VIX 15 alti kirilinca veya tepeden -%35 | tum islemler ort % 19.8 med %  17 | hedefe ulasanlarda ort % 35.5 med %  23 | kalan yari tutma med   12g
+
+=== 4Saat LRC300 | n=698 (hedefe ulasan 542)
+A kalan: tepeden -%35                            | tum islemler ort % 20.7 med %  16 | hedefe ulasanlarda ort % 34.6 med %  22 | kalan yari tutma med   25g
+B1 kalan: VIX 15 alti kirilinca                  | tum islemler ort % 27.0 med %  12 | hedefe ulasanlarda ort % 42.7 med %  19 | kalan yari tutma med  136g
+B2 kalan: VIX<15 ilk gun                         | tum islemler ort % 26.6 med %  13 | hedefe ulasanlarda ort % 42.2 med %  22 | kalan yari tutma med  134g
+C kalan: VIX 15 alti kirilinca veya tepeden -%35 | tum islemler ort % 19.5 med %  18 | hedefe ulasanlarda ort % 33.1 med %  24 | kalan yari tutma med   15g
