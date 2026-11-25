@@ -1,0 +1,35 @@
+4Saat kesisme, takip 1h kapanis (579 coin)
+Stop: kesisme TF'sinde her yukselen mumun (kapanis>onceki kapanis) dip-tepe ortasi, sadece yukari; alt TF mumu altinda KAPANIRSA cikis (o kapanistan).
+Ayni alt TF mumunda hedef ve stop -> stop sayildi. 7 ayda ikisi de yoksa 7. ay kapanisinda satildi.
+
+=== 4Saat LRC250 | TUMU | giris: 1 Kesisme kapanisi | n=700
++%50 hedef  | ort % -0.2 medyan %   -0 | kar % 39 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+Hedefsiz    | ort %  0.1 medyan %   -0 | kar % 39 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC250 | KOMBI | giris: 1 Kesisme kapanisi | n=112
++%50 hedef  | ort %  0.3 medyan %   -0 | kar % 46 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+Hedefsiz    | ort %  0.3 medyan %   -0 | kar % 46 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC250 | TUMU | giris: 5 Uludag geri cekilme | n=700
++%50 hedef  | ort % -0.0 medyan %   -1 | kar % 30 %50+ %  1 zarar %20+ %  0 %30+ %  0 | stop % 99 hedef %  1 sure %  0 | sure med    0g
+Hedefsiz    | ort % -0.1 medyan %   -1 | kar % 30 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC250 | KOMBI | giris: 5 Uludag geri cekilme | n=112
++%50 hedef  | ort % -0.5 medyan %   -1 | kar % 29 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+Hedefsiz    | ort % -0.5 medyan %   -1 | kar % 29 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC300 | TUMU | giris: 1 Kesisme kapanisi | n=698
++%50 hedef  | ort % -0.2 medyan %   -0 | kar % 40 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+Hedefsiz    | ort % -0.3 medyan %   -0 | kar % 40 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC300 | KOMBI | giris: 1 Kesisme kapanisi | n=121
++%50 hedef  | ort % -0.4 medyan %   -1 | kar % 37 %50+ %  1 zarar %20+ %  0 %30+ %  0 | stop % 99 hedef %  1 sure %  0 | sure med    0g
+Hedefsiz    | ort % -0.7 medyan %   -1 | kar % 37 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC300 | TUMU | giris: 5 Uludag geri cekilme | n=698
++%50 hedef  | ort % -0.0 medyan %   -1 | kar % 30 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+Hedefsiz    | ort % -0.1 medyan %   -1 | kar % 30 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== 4Saat LRC300 | KOMBI | giris: 5 Uludag geri cekilme | n=121
++%50 hedef  | ort % -0.8 medyan %   -1 | kar % 26 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+Hedefsiz    | ort % -0.8 medyan %   -1 | kar % 26 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
