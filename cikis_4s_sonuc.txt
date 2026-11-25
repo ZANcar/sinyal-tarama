@@ -1,0 +1,66 @@
+4 SAATLIK verisiyle: 4Saat LRC250/300 (yesil yok penceresi 26 bar, hareket 20 bar, tetik/cikis 4s SAR)
+Getiri = cikis fiyati / giris fiyati (tepe teorik). hedef% = kural 7 ay icinde tetiklendi (yoksa 7. ay sonunda satildi)
+
+=== 4Saat LRC250 | TUMU | giris: 1 Kesisme kapanisi | kesisme n=701 kacan=0
+0 Tepe (teorik)                      medyan %   78 ort %  218 | kar %100 %50+ % 62 %100+ % 43 | zarar %30+ %  0 | sure med   63g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -18 ort %   28 | kar % 41 %50+ % 29 %100+ % 16 | zarar %30+ % 43 | sure med  213g | hedef % 26
+2 Mum yarisi hedefi                  medyan %  -12 ort %   24 | kar % 44 %50+ % 26 %100+ % 16 | zarar %30+ % 41 | sure med  213g | hedef % 31
+3 Kesisme yesile donunce             medyan %  -13 ort %   25 | kar % 35 %50+ % 16 %100+ % 11 | zarar %30+ % 38 | sure med  213g | hedef % 31
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -1 ort %    0 | kar % 38 %50+ %  1 %100+ %  0 | zarar %30+ %  0 | sure med    1g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -26 ort %   30 | kar % 33 %50+ % 19 %100+ % 14 | zarar %30+ % 46 | sure med  213g | hedef %100
+
+=== 4Saat LRC250 | TUMU | giris: 5 Uludag geri cekilme | kesisme n=701 kacan=0
+0 Tepe (teorik)                      medyan %   77 ort %  214 | kar %100 %50+ % 62 %100+ % 42 | zarar %30+ %  0 | sure med   60g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -16 ort %   25 | kar % 42 %50+ % 28 %100+ % 17 | zarar %30+ % 41 | sure med  207g | hedef % 27
+2 Mum yarisi hedefi                  medyan %  -12 ort %   24 | kar % 45 %50+ % 27 %100+ % 16 | zarar %30+ % 40 | sure med  206g | hedef % 30
+3 Kesisme yesile donunce             medyan %  -18 ort %   26 | kar % 34 %50+ % 18 %100+ % 12 | zarar %30+ % 43 | sure med  208g | hedef % 23
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -2 ort %    0 | kar % 35 %50+ %  1 %100+ %  0 | zarar %30+ %  0 | sure med    3g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -25 ort %   30 | kar % 34 %50+ % 20 %100+ % 14 | zarar %30+ % 46 | sure med  209g | hedef %100
+
+=== 4Saat LRC250 | KOMBI | giris: 1 Kesisme kapanisi | kesisme n=112 kacan=0
+0 Tepe (teorik)                      medyan %   75 ort %  218 | kar %100 %50+ % 59 %100+ % 37 | zarar %30+ %  0 | sure med   40g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -34 ort %   23 | kar % 33 %50+ % 25 %100+ % 16 | zarar %30+ % 51 | sure med  213g | hedef % 20
+2 Mum yarisi hedefi                  medyan %  -23 ort %   19 | kar % 38 %50+ % 26 %100+ % 16 | zarar %30+ % 46 | sure med  213g | hedef % 29
+3 Kesisme yesile donunce             medyan %  -22 ort %   29 | kar % 30 %50+ % 14 %100+ % 10 | zarar %30+ % 44 | sure med  213g | hedef % 29
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %    0 ort %   -0 | kar % 47 %50+ %  0 %100+ %  0 | zarar %30+ %  0 | sure med    0g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -35 ort %   35 | kar % 28 %50+ % 17 %100+ % 13 | zarar %30+ % 53 | sure med  213g | hedef %100
+
+=== 4Saat LRC250 | KOMBI | giris: 5 Uludag geri cekilme | kesisme n=112 kacan=0
+0 Tepe (teorik)                      medyan %   69 ort %  206 | kar %100 %50+ % 56 %100+ % 36 | zarar %30+ %  0 | sure med   38g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -32 ort %   13 | kar % 34 %50+ % 23 %100+ % 17 | zarar %30+ % 51 | sure med  208g | hedef % 21
+2 Mum yarisi hedefi                  medyan %  -22 ort %   15 | kar % 39 %50+ % 25 %100+ % 17 | zarar %30+ % 46 | sure med  206g | hedef % 29
+3 Kesisme yesile donunce             medyan %  -25 ort %   27 | kar % 30 %50+ % 15 %100+ % 11 | zarar %30+ % 48 | sure med  206g | hedef % 24
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -3 ort %   -0 | kar % 29 %50+ %  1 %100+ %  1 | zarar %30+ %  0 | sure med    3g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -36 ort %   32 | kar % 29 %50+ % 17 %100+ % 13 | zarar %30+ % 54 | sure med  208g | hedef %100
+
+=== 4Saat LRC300 | TUMU | giris: 1 Kesisme kapanisi | kesisme n=698 kacan=0
+0 Tepe (teorik)                      medyan %   82 ort %  210 | kar %100 %50+ % 64 %100+ % 41 | zarar %30+ %  0 | sure med   66g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -18 ort %   23 | kar % 42 %50+ % 29 %100+ % 17 | zarar %30+ % 42 | sure med  213g | hedef % 26
+2 Mum yarisi hedefi                  medyan %  -14 ort %   22 | kar % 44 %50+ % 27 %100+ % 16 | zarar %30+ % 40 | sure med  213g | hedef % 29
+3 Kesisme yesile donunce             medyan %  -11 ort %   20 | kar % 35 %50+ % 14 %100+ % 11 | zarar %30+ % 37 | sure med  213g | hedef % 33
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -1 ort %    0 | kar % 35 %50+ %  0 %100+ %  0 | zarar %30+ %  0 | sure med    1g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -23 ort %   29 | kar % 35 %50+ % 20 %100+ % 14 | zarar %30+ % 45 | sure med  213g | hedef %100
+
+=== 4Saat LRC300 | TUMU | giris: 5 Uludag geri cekilme | kesisme n=698 kacan=0
+0 Tepe (teorik)                      medyan %   78 ort %  208 | kar %100 %50+ % 65 %100+ % 42 | zarar %30+ %  0 | sure med   62g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -14 ort %   23 | kar % 42 %50+ % 30 %100+ % 17 | zarar %30+ % 41 | sure med  207g | hedef % 28
+2 Mum yarisi hedefi                  medyan %  -11 ort %   21 | kar % 43 %50+ % 26 %100+ % 16 | zarar %30+ % 40 | sure med  206g | hedef % 29
+3 Kesisme yesile donunce             medyan %  -19 ort %   21 | kar % 32 %50+ % 17 %100+ % 12 | zarar %30+ % 41 | sure med  208g | hedef % 21
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -2 ort %    0 | kar % 34 %50+ %  1 %100+ %  1 | zarar %30+ %  0 | sure med    2g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -21 ort %   28 | kar % 34 %50+ % 19 %100+ % 14 | zarar %30+ % 44 | sure med  209g | hedef %100
+
+=== 4Saat LRC300 | KOMBI | giris: 1 Kesisme kapanisi | kesisme n=121 kacan=0
+0 Tepe (teorik)                      medyan %   96 ort %  205 | kar %100 %50+ % 69 %100+ % 48 | zarar %30+ %  0 | sure med   62g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -24 ort %   33 | kar % 41 %50+ % 29 %100+ % 22 | zarar %30+ % 46 | sure med  213g | hedef % 21
+2 Mum yarisi hedefi                  medyan %  -21 ort %   32 | kar % 42 %50+ % 27 %100+ % 19 | zarar %30+ % 45 | sure med  213g | hedef % 25
+3 Kesisme yesile donunce             medyan %  -19 ort %   28 | kar % 40 %50+ % 20 %100+ % 15 | zarar %30+ % 43 | sure med  213g | hedef % 28
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -0 ort %    0 | kar % 43 %50+ %  0 %100+ %  0 | zarar %30+ %  0 | sure med    0g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -24 ort %   33 | kar % 38 %50+ % 23 %100+ % 18 | zarar %30+ % 47 | sure med  213g | hedef %100
+
+=== 4Saat LRC300 | KOMBI | giris: 5 Uludag geri cekilme | kesisme n=121 kacan=0
+0 Tepe (teorik)                      medyan %   93 ort %  204 | kar %100 %50+ % 69 %100+ % 47 | zarar %30+ %  0 | sure med   56g | hedef %100
+1 Haftalik SAR hedefi                medyan %  -21 ort %   33 | kar % 39 %50+ % 30 %100+ % 21 | zarar %30+ % 44 | sure med  207g | hedef % 22
+2 Mum yarisi hedefi                  medyan %  -21 ort %   32 | kar % 40 %50+ % 28 %100+ % 20 | zarar %30+ % 43 | sure med  206g | hedef % 25
+3 Kesisme yesile donunce             medyan %  -22 ort %   28 | kar % 35 %50+ % 23 %100+ % 16 | zarar %30+ % 43 | sure med  207g | hedef % 22
+4 Gunluk/alt TF 6 SAR uste donunce   medyan %   -3 ort %    1 | kar % 32 %50+ %  2 %100+ %  1 | zarar %30+ %  0 | sure med    3g | hedef %100
+6 Pencere sonu (7 ay tut)            medyan %  -24 ort %   33 | kar % 34 %50+ % 22 %100+ % 18 | zarar %30+ % 45 | sure med  208g | hedef %100
