@@ -71,3 +71,53 @@ def rapor(R,baslik):
                     g=q.getiri
                     S.append(f'{cad:36s} medyan %{g.median()*100:5.0f} ort %{g.mean()*100:5.0f} | kar %{(g>0).mean()*100:3.0f} %50+ %{(g>=.5).mean()*100:3.0f} %100+ %{(g>=1).mean()*100:3.0f} | zarar %30+ %{(g<=-.3).mean()*100:3.0f} | sure med {q.gun.median():4.0f}g | hedef %{q.hedef.mean()*100:3.0f}')
     return '\n'.join(S)
+
+# ---- sabit kar hedefi + stop testi (kisa vade) ----
+HEDEF=(0.2,0.3,0.5,1.0); STOP=(0.1,0.2,0.3,None)
+def calis_sabit(st,B,bpd,ayarlar,sym=''):
+    bar=pd.Timedelta(hours=24/bpd)
+    h,l,c=B.high.values,B.low.values,B.close.values; n=len(c); W7=213*bpd
+    SD=np.array([v for _,v in st._sar6(h,l,c)]); tamalt=np.all(SD<c,axis=0); smax=np.nanmax(SD,axis=0)
+    R=[]
+    for ad,kod,lens,pen in ayarlar:
+        if kod is None: P=B.copy(); P['son']=np.arange(n)
+        else: P=donem(B,kod,bar)
+        ph,pl,pc=(P[x].values.astype(float) for x in ('high','low','close')); son_i=P.son.values.astype(int)
+        SP=SD if kod is None else np.array([v for _,v in st._sar6(ph,pl,pc)])
+        for ln in lens:
+            if len(P)<ln+2: continue
+            _,_,up,dn=st.lrc(ph,pl,ln)
+            for j in up[up>=ln]:
+                di=int(son_i[j]); bit=di+W7
+                if bit>=n: continue
+                kombi=(not ((dn<j)&(dn>=j-pen)).any()) and (SP[:,j]<pc[j]).sum()==0 and pc[j]/pl[max(0,j-20):j+1].min()<1.7
+                gir={'1 Kesisme kapanisi':di}; stt=0
+                for k in range(di,bit):
+                    if stt==0:
+                        if tamalt[k]: stt=1
+                    elif l[k]<=smax[k]: stt=0
+                    elif stt==1:
+                        if c[k]<c[k-1]: stt=2
+                    elif c[k]>c[k-1]: gir['5 Uludag geri cekilme']=k; break
+                for gad,k in gir.items():
+                    if k+1>bit: continue
+                    fy=c[k]; hh,ll,cc=h[k+1:bit+1],l[k+1:bit+1],c[k+1:bit+1]
+                    for T in HEDEF:
+                        th=np.where(hh>=fy*(1+T))[0]; ti=th[0] if len(th) else 10**9
+                        for S in STOP:
+                            sl=np.where(ll<=fy*(1-S))[0] if S else []; si=sl[0] if len(sl) else 10**9
+                            if si<=ti and si<10**9: g,t,s='stop',si,-S
+                            elif ti<10**9: g,t,s='hedef',ti,T
+                            else: g,t,s='sure',len(cc)-1,cc[-1]/fy-1
+                            R.append((sym,f'{ad} LRC{ln}',kombi,gad,T,S if S else 0,g,s,(t+1)/bpd))
+    return R
+def rapor_sabit(R,baslik):
+    R=pd.DataFrame(R,columns=['sym','sinyal','kombi','giris','hedef','stop','sonuc','getiri','gun'])
+    S=[baslik,'Ayni mumda hem hedef hem stop -> stop sayildi. Ne hedef ne stop 7 ay icinde gelmezse 7. ay kapanisinda satildi.',
+       'ort = islem basina ortalama getiri (beklenen deger), hedef% = hedefe ulasan, stop% = stopla cikan, sure = medyan gun']
+    for (sg,gad),x in R.groupby(['sinyal','giris']):
+        for etk,y in (('TUMU',x),('KOMBI',x[x.kombi])):
+            S.append(f'\n=== {sg} | {etk} | giris: {gad} | n={len(y)//(len(HEDEF)*len(STOP))}')
+            for (T,Sp),z in y.groupby(['hedef','stop']):
+                S.append(f"hedef +%{T*100:3.0f} stop {'-%'+str(int(Sp*100)) if Sp else 'yok':5s} | ort %{z.getiri.mean()*100:5.1f} medyan %{z.getiri.median()*100:5.0f} | hedef %{(z.sonuc=='hedef').mean()*100:3.0f} stop %{(z.sonuc=='stop').mean()*100:3.0f} sure-sonu %{(z.sonuc=='sure').mean()*100:3.0f} | sure {z.gun.median():4.0f}g")
+    return '\n'.join(S)
