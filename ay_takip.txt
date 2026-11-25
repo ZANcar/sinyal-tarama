@@ -1,25 +1,26 @@
-AY SONU TAKIP | calisma 2026-11-25 00:31 UTC | son gunluk mum 25.11 (acik olabilir)
+AY SONU TAKIP | calisma 2026-11-25 00:43 UTC | son gunluk mum 25.11 (acik olabilir)
 LSK sinyali = bu ay yukselisle gidiyor VE en yakin ustteki aylik SAR %60 icinde (LSK Agustos 2026: +%40 ay, SAR +%51)
 kolonlar: ay = Kasim mumu acilisa gore | LRC20 aylik (fark=cizgiler arasi/fiyat) | mavi/kirmizi egim + yukari - asagi | kanalAlt = alt kanal cizgisi yonu
 TSI ay/hafta/gun Y yesil K kirmizi | AY SAR: ustteki/toplam, en yakin ustteki mesafe | H SAR ayni haftalik
 
->> VR     0.001665   ay  +11% | LRC20 TURUNCU +0.14 (tur 11.26 yes 05.26) mavi +H kirmizi - kanalAlt + | TSI ay Y h Y g K | AY SAR 6/6 +19% | H SAR 2/6 +26% | dibe +34% | gate
-   CAGA   2.126e-05  ay   -2% | LRC20 TURUNCU +0.06 (tur 10.26 yes 02.26) mavi - kirmizi + kanalAlt + | TSI ay Y h Y g K | AY SAR 6/6 +60% | H SAR 6/6 +42% | dibe +9% | gate
-   GAS    0.907      ay  -26% | LRC20 TURUNCU +0.15 (tur 08.26 yes 06.26) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +78% | H SAR 6/6 +56% | dibe +6% | binance
-   1INCH  0.0575     ay  -28% | LRC20 TURUNCU +0.15 (tur 12.23 yes 10.22) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +89% | H SAR 6/6 +65% | dibe +1% | binance
-   BAND   0.1413     ay  -28% | LRC20 TURUNCU +0.00 (tur 08.26 yes 06.26) mavi - kirmizi - kanalAlt + | TSI ay Y h K g Y | AY SAR 6/6 +92% | H SAR 6/6 +69% | dibe +9% | binance
-   IQ     0.00059    ay  -21% | LRC20 yesil   -0.08 (tur 10.26 yes 11.26) mavi - kirmizi - kanalAlt + | TSI ay Y h K g Y | AY SAR 6/6 +103% | H SAR 6/6 +52% | dibe +5% | binance
-   ILV    2.17       ay  -30% | LRC20 yesil   -0.00 (tur 10.26 yes 11.26) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +103% | H SAR 6/6 +82% | dibe +5% | binance
-   FLR    0.005055   ay  -16% | LRC20 TURUNCU +0.04 (tur - yes -) mavi - kirmizi - kanalAlt - | TSI ay Y h K g Y | AY SAR 6/6 +110% | H SAR 6/6 +30% | dibe +11% | gate
-   FIDA   0.01265    ay  -24% | LRC20 yesil   -0.02 (tur 10.26 yes 11.26) mavi - kirmizi + kanalAlt + | TSI ay Y h K g Y | AY SAR 6/6 +113% | H SAR 6/6 +44% | dibe +6% | binance
-   KNC    0.0916     ay  -26% | LRC20 TURUNCU +0.08 (tur 01.24 yes 08.23) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +121% | H SAR 6/6 +50% | dibe +2% | binance
-   TKO    0.0387     ay  -19% | LRC20 TURUNCU +0.02 (tur 11.26 yes 05.26) mavi -H kirmizi - kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +140% | H SAR 6/6 +50% | dibe +12% | binance
-   SSV    1.531      ay  -32% | LRC20 yesil   -0.10 (tur - yes 03.26) mavi -H kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +151% | H SAR 6/6 +112% | dibe +4% | binance
-   ID     0.0198     ay  -33% | LRC20 TURUNCU +0.03 (tur 11.26 yes 04.26) mavi +H kirmizi - kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +193% | H SAR 6/6 +91% | dibe +5% | binance
-   AUDIO  0.01033    ay  -22% | LRC20 TURUNCU +0.10 (tur 10.26 yes 05.26) mavi + kirmizi + kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +207% | H SAR 5/6 +88% | dibe +16% | binance
-   BEL    0.0797     ay  -21% | LRC20 TURUNCU +0.08 (tur 11.26 yes 07.26) mavi +H kirmizi + kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +237% | H SAR 6/6 +78% | dibe +7% | binance
-   NEO    1.512      ay  -24% | LRC20 TURUNCU +0.15 (tur 10.26 yes 05.26) mavi -H kirmizi - kanalAlt - | TSI ay Y h K g Y | AY SAR 6/6 +357% | H SAR 6/6 +50% | dibe +6% | binance
-   HIVE   0.0332     ay  -29% | LRC20 TURUNCU +0.10 (tur 09.26 yes 06.26) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +368% | H SAR 6/6 +50% | dibe +3% | binance
-   SPELL  5.86e-05   ay  -26% | LRC20 yesil   -0.03 (tur 01.24 yes 05.26) mavi -H kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +450% | H SAR 6/6 +71% | dibe +2% | binance
-   MANTA  0.03403    ay  -43% | LRC20 TURUNCU +0.12 (tur 11.26 yes -) mavi +H kirmizi - kanalAlt + | TSI ay K h K g K | AY SAR 6/6 +574% | H SAR 6/6 +188% | dibe +1% | binance
-   AGLD   0.1277     ay  -33% | LRC20 TURUNCU +0.13 (tur 10.26 yes 04.26) mavi +H kirmizi + kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +853% | H SAR 6/6 +76% | dibe +28% | binance
+>> VR     0.001665   ay  +11% | LRC20 TURUNCU +0.14 (tur 11.26 yes 05.26) mavi +H kirmizi - kanalAlt + | TSI ay Y h Y g K | AY SAR 6/6 +19% | H SAR 2/6 +26% | G SAR ust 4/6 ilk 0.001744 (+5%) alt 0.0016339 (-2%) | H LRC100 yesil | dibe +34% | gate
+   CAGA   2.126e-05  ay   -2% | LRC20 TURUNCU +0.06 (tur 10.26 yes 02.26) mavi - kirmizi + kanalAlt + | TSI ay Y h Y g K | AY SAR 6/6 +60% | H SAR 6/6 +42% | G SAR ust 6/6 ilk 2.4361e-05 (+15%) alt nan (-) | H LRC100 yesil | dibe +9% | gate
+   GAS    0.91       ay  -25% | LRC20 TURUNCU +0.15 (tur 08.26 yes 06.26) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +77% | H SAR 6/6 +55% | G SAR ust 6/6 ilk 0.96 (+5%) alt nan (-) | H LRC100 TURUNCU | dibe +6% | binance
+   1INCH  0.0576     ay  -28% | LRC20 TURUNCU +0.15 (tur 12.23 yes 10.22) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +88% | H SAR 6/6 +64% | G SAR ust 5/6 ilk 0.064 (+11%) alt 0.057237 (-1%) | H LRC100 TURUNCU | dibe +1% | binance
+   BAND   0.1417     ay  -28% | LRC20 TURUNCU +0.00 (tur 08.26 yes 06.26) mavi - kirmizi - kanalAlt + | TSI ay Y h K g Y | AY SAR 6/6 +92% | H SAR 6/6 +68% | G SAR ust 2/6 ilk 0.149 (+5%) alt 0.13008 (-8%) | H LRC100 yesil | dibe +10% | binance
+   IQ     0.000591   ay  -21% | LRC20 yesil   -0.07 (tur 10.26 yes 11.26) mavi - kirmizi - kanalAlt + | TSI ay Y h K g Y | AY SAR 6/6 +102% | H SAR 6/6 +52% | G SAR ust 0/6 ilk nan (-) alt 0.00056986 (-4%) | H LRC100 yesil | dibe +5% | binance
+   ILV    2.16       ay  -31% | LRC20 yesil   -0.00 (tur 10.26 yes 11.26) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +104% | H SAR 6/6 +83% | G SAR ust 5/6 ilk 2.4567 (+14%) alt 2.066 (-4%) | H LRC100 yesil | dibe +5% | binance
+   FLR    0.005055   ay  -16% | LRC20 TURUNCU +0.04 (tur - yes -) mavi - kirmizi - kanalAlt - | TSI ay Y h K g Y | AY SAR 6/6 +110% | H SAR 6/6 +30% | G SAR ust 4/6 ilk 0.005426 (+7%) alt 0.0046049 (-9%) | H LRC100 yesil | dibe +11% | gate
+   FIDA   0.01267    ay  -24% | LRC20 yesil   -0.02 (tur 10.26 yes 11.26) mavi - kirmizi + kanalAlt + | TSI ay Y h K g Y | AY SAR 6/6 +113% | H SAR 6/6 +43% | G SAR ust 6/6 ilk 0.013956 (+10%) alt nan (-) | H LRC100 yesil | dibe +6% | binance
+   KNC    0.0917     ay  -26% | LRC20 TURUNCU +0.08 (tur 01.24 yes 08.23) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +120% | H SAR 6/6 +50% | G SAR ust 5/6 ilk 0.0967 (+5%) alt 0.089545 (-2%) | H LRC100 TURUNCU | dibe +3% | binance
+   TKO    0.0386     ay  -19% | LRC20 TURUNCU +0.02 (tur 11.26 yes 05.26) mavi -H kirmizi - kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +141% | H SAR 6/6 +51% | G SAR ust 6/6 ilk 0.050918 (+32%) alt nan (-) | H LRC100 yesil | dibe +12% | binance
+   SSV    1.534      ay  -32% | LRC20 yesil   -0.09 (tur - yes 03.26) mavi -H kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +151% | H SAR 6/6 +112% | G SAR ust 6/6 ilk 1.694 (+10%) alt nan (-) | H LRC100 yesil | dibe +4% | binance
+   ID     0.0198     ay  -33% | LRC20 TURUNCU +0.03 (tur 11.26 yes 04.26) mavi +H kirmizi - kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +193% | H SAR 6/6 +91% | G SAR ust 6/6 ilk 0.0217 (+10%) alt nan (-) | H LRC100 yesil | dibe +5% | binance
+   AUDIO  0.01035    ay  -21% | LRC20 TURUNCU +0.10 (tur 10.26 yes 05.26) mavi + kirmizi + kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +206% | H SAR 5/6 +88% | G SAR ust 6/6 ilk 0.011545 (+12%) alt nan (-) | H LRC100 yesil | dibe +16% | binance
+   BEL    0.0799     ay  -21% | LRC20 TURUNCU +0.08 (tur 11.26 yes 07.26) mavi +H kirmizi + kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +236% | H SAR 6/6 +77% | G SAR ust 5/6 ilk 0.0858 (+7%) alt 0.076587 (-4%) | H LRC100 yesil | dibe +7% | binance
+   ENJ    0.0183     ay  -24% | LRC20 TURUNCU +0.58 (tur 08.26 yes 05.26) mavi - kirmizi + kanalAlt + | TSI ay K h K g Y | AY SAR 2/6 +256% | H SAR 6/6 +47% | G SAR ust 5/6 ilk 0.01961 (+7%) alt 0.016756 (-8%) | H LRC100 TURUNCU | dibe +182900% | binance
+   NEO    1.51       ay  -24% | LRC20 TURUNCU +0.15 (tur 10.26 yes 05.26) mavi -H kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +357% | H SAR 6/6 +50% | G SAR ust 0/6 ilk nan (-) alt 1.4289 (-5%) | H LRC100 yesil | dibe +6% | binance
+   HIVE   0.0332     ay  -29% | LRC20 TURUNCU +0.10 (tur 09.26 yes 06.26) mavi - kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +368% | H SAR 6/6 +50% | G SAR ust 6/6 ilk 0.0357 (+8%) alt nan (-) | H LRC100 yesil | dibe +3% | binance
+   SPELL  5.84e-05   ay  -26% | LRC20 yesil   -0.03 (tur 01.24 yes 05.26) mavi -H kirmizi - kanalAlt - | TSI ay Y h K g K | AY SAR 6/6 +452% | H SAR 6/6 +71% | G SAR ust 5/6 ilk 6.36e-05 (+9%) alt 5.7817e-05 (-1%) | H LRC100 yesil | dibe +1% | binance
+   MANTA  0.03424    ay  -43% | LRC20 TURUNCU +0.12 (tur 11.26 yes -) mavi +H kirmizi - kanalAlt + | TSI ay K h K g K | AY SAR 6/6 +570% | H SAR 6/6 +186% | G SAR ust 6/6 ilk 0.04212 (+23%) alt nan (-) | H LRC100 yesil | dibe +1% | binance
+   AGLD   0.1281     ay  -33% | LRC20 TURUNCU +0.13 (tur 10.26 yes 04.26) mavi +H kirmizi + kanalAlt + | TSI ay Y h K g K | AY SAR 6/6 +850% | H SAR 6/6 +76% | G SAR ust 5/6 ilk 0.1416 (+11%) alt 0.12581 (-2%) | H LRC100 yesil | dibe +28% | binance
