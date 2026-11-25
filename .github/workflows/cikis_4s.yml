@@ -1,0 +1,27 @@
+name: Cikis 4s test (tek seferlik)
+on:
+  push:
+    branches: [analiz]
+    paths: ['cikis_4s_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          git fetch origin main veri
+          git show origin/main:sinyal_tarama.py > st_main.py
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz
+      - run: python cikis_4s.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp cikis_4s_sonuc.txt cikis_4s.csv.gz /tmp/
+          git checkout -f -B veri origin/veri
+          cp /tmp/cikis_4s_sonuc.txt /tmp/cikis_4s.csv.gz .
+          git add cikis_4s_sonuc.txt cikis_4s.csv.gz; git commit -m "cikis 4s $(date -u +%F)"; git push origin veri
