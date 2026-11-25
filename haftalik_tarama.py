@@ -39,11 +39,26 @@ def tara(st,D):
                 g_fiyat=c[gir] if gir is not None else np.nan,mum_yarisi=yari,h_sar=ws.min() if len(ws) else np.nan,
                 gunluk_sar_alt=bool(tamalt[-1]),ref_tip='giris' if gir is not None else 'kesisme',ref=ref,h30=ref*1.3,h50=ref*1.5,ok30=tepe>=ref*1.3,ok50=tepe>=ref*1.5,tepe=tepe,cik35=max(tepe,ref)*0.65,pencere_sonu=(B.index[di]+pd.Timedelta(days=213)).date()))
     return pd.DataFrame(S), son_t
+def vix_satir():
+    try:
+        import requests, io
+        r=requests.get('https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv',timeout=30); r.raise_for_status()
+        v=pd.read_csv(io.StringIO(r.text),parse_dates=['DATE']).set_index('DATE').CLOSE; kay='CBOE'
+    except Exception:
+        try: v=pd.read_csv('vix.csv',parse_dates=['DATE']).set_index('DATE').CLOSE; kay='yedek dosya (guncel olmayabilir)'
+        except Exception: return 'VIX: veri alinamadi'
+    v=v.sort_index(); son=v.iloc[-1]; o20=v.iloc[-21] if len(v)>21 else np.nan
+    grup='>30' if son>=30 else ('20-30' if son>=20 else ('15-20' if son>=15 else '<15'))
+    yorum={'>30':'ALIM ICIN UYUMLU: gecmis testte en iyi grup (+%50 gorme %77-100)','20-30':'ALIM ICIN UYUMLU: gecmis testte ortalamanin ustu (+%50 %62-100)',
+           '15-20':'NOTR/ZAYIF: gecmis testte en zayif gruplardan (+%50 %48-87)','<15':'DIKKAT: Uludag tespiti - rahatlama bolgesi, tepede yakalanma riski (testte +%50 %54-81)'}[grup]
+    return (f"VIX ({kay}): {son:.1f} ({v.index[-1].date()}), 20 gun once {o20:.1f} -> {'yukseliyor' if son>o20 else 'dusuyor'} | VIX {grup}: {yorum}."
+            " Satis tarafi icin VIX test edilmedi. Uludag: VIX 55 ustunde kriptoya etkisi azalir; zirvede (herkes korkarken) alim.")
 def yaz(R,son_t):
     f=lambda x:f'{x:.6g}' if pd.notna(x) else '-'
     L=[f'HAFTALIK TARAMA (bilgi, emir yok) - veri {pd.Timestamp(son_t).date()} kapanisina kadar',
        'Kombi = son donemde yesil yok + 6 SAR ustte + hareketini yapmamis. Giris = Uludag geri cekilme (gunluk 6 SAR alta dondu, SAR\'a degmeden geri cekilip yukari dondu).',
        'Hedefler (test): mum yarisi; alternatif kesisme yesile donene ya da 7 ay dolana kadar tut. Haftalik SAR = fiyatin ustundeki en yakin haftalik SAR.',
+       vix_satir(),
        'Cikis seviyeleri (25.11.2026 testi): +%30 / +%50 hedef (giris olustuysa giris fiyatindan, olusmadiysa kesisme fiyatindan; [OK]=gorulmus), tepeden -%35 = o tarihten beri gorulen en yuksek x 0.65.']
     for ad in ('Haftalik LRC75','Aylik LRC20'):
         x=R[R.sinyal==ad].sort_values(['kombi','kesisme'],ascending=[False,False])
