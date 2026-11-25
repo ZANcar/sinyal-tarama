@@ -121,3 +121,68 @@ def rapor_sabit(R,baslik):
             for (T,Sp),z in y.groupby(['hedef','stop']):
                 S.append(f"hedef +%{T*100:3.0f} stop {'-%'+str(int(Sp*100)) if Sp else 'yok':5s} | ort %{z.getiri.mean()*100:5.1f} medyan %{z.getiri.median()*100:5.0f} | hedef %{(z.sonuc=='hedef').mean()*100:3.0f} stop %{(z.sonuc=='stop').mean()*100:3.0f} sure-sonu %{(z.sonuc=='sure').mean()*100:3.0f} | sure {z.gun.median():4.0f}g")
     return '\n'.join(S)
+
+# ---- iz suren stop: kesisme TF'sinde her yukselen mumun (kapanis > onceki kapanis) dip-tepe ortasi; alt TF kapanisi altina inerse cik ----
+def donem2(B,kod,bar):
+    if kod in ('4h','D'):
+        key=B.index.floor('4h' if kod=='4h' else 'D')
+        P=B.groupby(key).agg(AGG); P['son']=pd.Series(np.arange(len(B)),index=B.index).groupby(key).max().values
+        tam=(P.index+pd.Timedelta(kod if kod=='4h' else '1D'))<=B.index[-1]+bar
+        return P[tam]
+    return donem(B,kod,bar)
+def calis_iz(st,B,bpd,ayarlar,sym=''):
+    # B: takip (alt) zaman dilimi. ayarlar: (ad, kod, lens, pen, bar_gun) ; tetik SAR'lari: W/M icin B (gunluk), D/4h icin kesisme TF'si
+    bar=pd.Timedelta(hours=24/bpd)
+    h,l,c=B.high.values,B.low.values,B.close.values; n=len(c); W7=int(213*bpd)
+    R=[]
+    for ad,kod,lens,pen in ayarlar:
+        P=donem2(B,kod,bar)
+        ph,pl,pc=(P[x].values.astype(float) for x in ('high','low','close')); son_i=P.son.values.astype(int)
+        if len(P)<min(lens)+2: continue
+        SP=np.array([v for _,v in st._sar6(ph,pl,pc)])
+        if kod in ('W-SUN','M'): T_h,T_l,T_c,T_son=h,l,c,np.arange(n); TS=np.array([v for _,v in st._sar6(h,l,c)])
+        else: T_h,T_l,T_c,T_son=ph,pl,pc,son_i; TS=SP
+        tamalt=np.all(TS<T_c,axis=0); smax=np.nanmax(TS,axis=0); Tpos=np.searchsorted(T_son,np.arange(n))
+        yuk=np.r_[False,pc[1:]>pc[:-1]]; orta=(ph+pl)/2
+        for ln in lens:
+            if len(P)<ln+2: continue
+            _,_,up,dn=st.lrc(ph,pl,ln)
+            for j in up[up>=ln]:
+                di=int(son_i[j]); bit=di+W7
+                if bit>=n: continue
+                kombi=(not ((dn<j)&(dn>=j-pen)).any()) and (SP[:,j]<pc[j]).sum()==0 and pc[j]/pl[max(0,j-20):j+1].min()<1.7
+                gir={'1 Kesisme kapanisi':di}; stt=0; t0=Tpos[di]
+                for q in range(t0,len(T_c)):
+                    if T_son[q]>bit: break
+                    if stt==0:
+                        if tamalt[q]: stt=1
+                    elif T_l[q]<=smax[q]: stt=0
+                    elif stt==1:
+                        if T_c[q]<T_c[q-1]: stt=2
+                    elif T_c[q]>T_c[q-1]: gir['5 Uludag geri cekilme']=int(T_son[q]); break
+                for gad,k in gir.items():
+                    if k+1>bit: continue
+                    fy=c[k]; stp=np.full(bit+2-k,-np.inf)      # stp[i] -> B[k+i] icin gecerli stop
+                    js=np.where(yuk&(son_i>=k)&(son_i<bit))[0]
+                    for jj in js: stp[son_i[jj]+1-k]=max(stp[son_i[jj]+1-k],orta[jj])
+                    stp=np.maximum.accumulate(stp)[1:bit+1-k]
+                    cc,hh=c[k+1:bit+1],h[k+1:bit+1]
+                    sx=np.where(cc<stp)[0]; ts=sx[0] if len(sx) else 10**9
+                    tx=np.where(hh>=fy*1.5)[0]; tt=tx[0] if len(tx) else 10**9
+                    for var,ttt in (('Hedefsiz',10**9),('+%50 hedef',tt)):
+                        if ts<10**9 and ts<=ttt: s,g,t=cc[ts]/fy-1,'stop',ts
+                        elif ttt<10**9: s,g,t=0.5,'hedef',ttt
+                        else: s,g,t=cc[-1]/fy-1,'sure',len(cc)-1
+                        R.append(dict(sym=sym,sinyal=f'{ad} LRC{ln}',kombi=kombi,giris=gad,var=var,sonuc=g,getiri=s,gun=(t+1)/bpd,
+                                      stop_kurdu=bool(len(js))))
+    return R
+def rapor_iz(R,baslik):
+    R=pd.DataFrame(R); S=[baslik,'Stop: kesisme TF\'sinde her yukselen mumun (kapanis>onceki kapanis) dip-tepe ortasi, sadece yukari; alt TF mumu altinda KAPANIRSA cikis (o kapanistan).',
+       'Ayni alt TF mumunda hedef ve stop -> stop sayildi. 7 ayda ikisi de yoksa 7. ay kapanisinda satildi.']
+    for (sg,gad),x in R.groupby(['sinyal','giris']):
+        for etk,y in (('TUMU',x),('KOMBI',x[x.kombi])):
+            S.append(f'\n=== {sg} | {etk} | giris: {gad} | n={len(y)//2}')
+            for var,z in y.groupby('var'):
+                g=z.getiri
+                S.append(f"{var:11s} | ort %{g.mean()*100:5.1f} medyan %{g.median()*100:5.0f} | kar %{(g>0).mean()*100:3.0f} %50+ %{(g>=.5).mean()*100:3.0f} zarar %20+ %{(g<=-.2).mean()*100:3.0f} %30+ %{(g<=-.3).mean()*100:3.0f} | stop %{(z.sonuc=='stop').mean()*100:3.0f} hedef %{(z.sonuc=='hedef').mean()*100:3.0f} sure %{(z.sonuc=='sure').mean()*100:3.0f} | sure med {z.gun.median():4.0f}g")
+    return '\n'.join(S)
