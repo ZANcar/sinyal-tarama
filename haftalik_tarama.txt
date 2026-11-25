@@ -1,6 +1,7 @@
 HAFTALIK TARAMA (bilgi, emir yok) - veri 2026-11-24 kapanisina kadar
 Kombi = son donemde yesil yok + 6 SAR ustte + hareketini yapmamis. Giris = Uludag geri cekilme (gunluk 6 SAR alta dondu, SAR'a degmeden geri cekilip yukari dondu).
 Hedefler (test): mum yarisi; alternatif kesisme yesile donene ya da 7 ay dolana kadar tut. Haftalik SAR = fiyatin ustundeki en yakin haftalik SAR.
+VIX (CBOE): 26.4 (2026-11-24), 20 gun once 17.5 -> yukseliyor | VIX 20-30: ALIM ICIN UYUMLU: gecmis testte ortalamanin ustu (+%50 %62-100). Satis tarafi icin VIX test edilmedi. Uludag: VIX 55 ustunde kriptoya etkisi azalir; zirvede (herkes korkarken) alim.
 Cikis seviyeleri (25.11.2026 testi): +%30 / +%50 hedef (giris olustuysa giris fiyatindan, olusmadiysa kesisme fiyatindan; [OK]=gorulmus), tepeden -%35 = o tarihten beri gorulen en yuksek x 0.65.
 
 ===== Haftalik LRC75: son 7 ayda turuncu, o zamandan beri yesil yok (121 coin, kombi 7)
