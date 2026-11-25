@@ -24,8 +24,8 @@ jobs:
       - run: python iz_alt.py ${{ matrix.mod }}
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          cp iz_${{ matrix.mod }}_sonuc.txt /tmp/
+          cp iz2_${{ matrix.mod }}_sonuc.txt /tmp/
           for i in 1 2 3 4 5; do
-            git fetch origin veri && git checkout -f -B veri origin/veri && cp /tmp/iz_${{ matrix.mod }}_sonuc.txt . && git add iz_${{ matrix.mod }}_sonuc.txt && git commit -m "iz ${{ matrix.mod }} $(date -u +%F)" && git push origin veri && break
+            git fetch origin veri && git checkout -f -B veri origin/veri && cp /tmp/iz2_${{ matrix.mod }}_sonuc.txt . && git add iz2_${{ matrix.mod }}_sonuc.txt && git commit -m "iz ${{ matrix.mod }} $(date -u +%F)" && git push origin veri && break
             sleep 10
           done

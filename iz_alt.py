@@ -30,8 +30,8 @@ def main(mod):
             if not v: continue
             sym,d=v; say+=1
             B=pd.DataFrame(d[:,1:],columns=['high','low','close'],index=pd.to_datetime(d[:,0].astype('int64'),unit='ms'))
-            try: R+=cm.calis_iz(st,B,bpd,ay,sym)
+            try: R+=cm.calis_iz2(st,B,bpd,ay,sym)
             except Exception as e: print(sym,e)
     print(say,'coin')
-    open(f'iz_{mod}_sonuc.txt','w').write(cm.rapor_iz(R,f'{ay[0][0]} kesisme, takip {iv} kapanis ({say} coin)'))
+    open(f'iz2_{mod}_sonuc.txt','w').write(cm.rapor_iz2(R,f'{ay[0][0]} kesisme, takip {iv} kapanis ({say} coin)'))
 if __name__=='__main__': main(sys.argv[1])

@@ -186,3 +186,105 @@ def rapor_iz(R,baslik):
                 g=z.getiri
                 S.append(f"{var:11s} | ort %{g.mean()*100:5.1f} medyan %{g.median()*100:5.0f} | kar %{(g>0).mean()*100:3.0f} %50+ %{(g>=.5).mean()*100:3.0f} zarar %20+ %{(g<=-.2).mean()*100:3.0f} %30+ %{(g<=-.3).mean()*100:3.0f} | stop %{(z.sonuc=='stop').mean()*100:3.0f} hedef %{(z.sonuc=='hedef').mean()*100:3.0f} sure %{(z.sonuc=='sure').mean()*100:3.0f} | sure med {z.gun.median():4.0f}g")
     return '\n'.join(S)
+
+# ---- stop varyasyonlari (v2) ----
+def kurallar():
+    K=[]
+    for tip in ('orta','dip'):
+        for esik in (0,0.10,0.20):
+            for kon in ('alt','ust'): K.append(('mum',tip,esik,kon))
+    for x in (0.25,0.35):
+        for kon in ('alt','ust'): K.append(('tepe',x,None,kon))
+    K.append(('atr',3,None,'ust')); K.append(('sar',None,None,'ust')); K.append(('yok',None,None,None))
+    return K
+def kad(r):
+    if r[0]=='mum': return f"mum {r[1]} esik%{int(r[2]*100)} {r[3]}TF"
+    if r[0]=='tepe': return f"tepeden -%{int(r[1]*100)} {r[3]}TF"
+    if r[0]=='atr': return 'ATR x3 (kesisme TF)'
+    if r[0]=='yok': return 'STOPSUZ (karsilastirma)'
+    return 'PSAR donusu (kesisme TF)'
+def calis_iz2(st,B,bpd,ayarlar,sym=''):
+    bar=pd.Timedelta(hours=24/bpd)
+    h,l,c=B.high.values,B.low.values,B.close.values; n=len(c); W7=int(213*bpd); K=kurallar()
+    R=[]
+    for ad,kod,lens,pen in ayarlar:
+        P=donem2(B,kod,bar)
+        ph,pl,pc=(P[x].values.astype(float) for x in ('high','low','close')); si=P.son.values.astype(int); m_=len(pc)
+        if m_<min(lens)+2: continue
+        SP=np.array([v for _,v in st._sar6(ph,pl,pc)])
+        if kod in ('W-SUN','M'): T_l,T_c,T_son=l,c,np.arange(n); TS=np.array([v for _,v in st._sar6(h,l,c)])
+        else: T_l,T_c,T_son=pl,pc,si; TS=SP
+        tamalt=np.all(TS<T_c,axis=0); smax=np.nanmax(TS,axis=0); Tpos=np.searchsorted(T_son,np.arange(n))
+        art=np.r_[0,pc[1:]/pc[:-1]-1]; orta=(ph+pl)/2
+        tr=np.maximum(ph-pl,np.maximum(abs(ph-np.r_[pc[0],pc[:-1]]),abs(pl-np.r_[pc[0],pc[:-1]]))); atr=pd.Series(tr).rolling(14,min_periods=1).mean().values
+        psar=SP[0]
+        for ln in lens:
+            if m_<ln+2: continue
+            _,_,up,dn=st.lrc(ph,pl,ln)
+            for j in up[up>=ln]:
+                di=int(si[j]); bit=di+W7
+                if bit>=n: continue
+                kombi=(not ((dn<j)&(dn>=j-pen)).any()) and (SP[:,j]<pc[j]).sum()==0 and pc[j]/pl[max(0,j-20):j+1].min()<1.7
+                gir={'1 Kesisme kapanisi':di}; stt=0
+                for q in range(Tpos[di],len(T_c)):
+                    if T_son[q]>bit: break
+                    if stt==0:
+                        if tamalt[q]: stt=1
+                    elif T_l[q]<=smax[q]: stt=0
+                    elif stt==1:
+                        if T_c[q]<T_c[q-1]: stt=2
+                    elif T_c[q]>T_c[q-1]: gir['5 Uludag geri cekilme']=int(T_son[q]); break
+                for gad,k in gir.items():
+                    if k+1>bit: continue
+                    fy=c[k]; cc,hh=c[k+1:bit+1],h[k+1:bit+1]; L=len(cc)
+                    tx=np.where(hh>=fy*1.5)[0]; tt=tx[0] if len(tx) else 10**9
+                    J=np.where((si>=k)&(si<=bit))[0]               # girisle/sonra kapanan kesisme TF mumlari
+                    Ju=J[si[J]>k]                                   # cikis kontrolu yapilabilecek kesisme TF kapanislari
+                    peakB=np.maximum.accumulate(hh)
+                    for r in K:
+                        ex=10**9                                    # B icinde (k+1 tabanli) cikis indeksi
+                        if r[0]=='mum':
+                            lv=orta if r[1]=='orta' else pl
+                            ok=J[(art[J]>r[2])&(art[J]>0)]
+                            if r[3]=='alt':
+                                stp=np.full(L+1,-np.inf)
+                                for jj in ok:
+                                    p=si[jj]-k                      # mum kapanisi B[k+p]; stop B[k+p+1]'den itibaren -> cc indeksi p
+                                    if p<L: stp[p]=max(stp[p],lv[jj])
+                                stp=np.maximum.accumulate(stp)[:L]; w=np.where(cc<stp)[0]; ex=w[0] if len(w) else ex
+                            else:
+                                cur=-np.inf; okset=set(ok.tolist())
+                                for jj in J:
+                                    if si[jj]>k and pc[jj]<cur: ex=si[jj]-k-1; break
+                                    if jj in okset: cur=max(cur,lv[jj])
+                        elif r[0]=='tepe':
+                            if r[3]=='alt':
+                                w=np.where(cc<peakB*(1-r[1]))[0]; ex=w[0] if len(w) else ex
+                            else:
+                                for jj in Ju:
+                                    if pc[jj]<peakB[si[jj]-k-1]*(1-r[1]): ex=si[jj]-k-1; break
+                        elif r[0]=='atr':
+                            for jj in Ju:
+                                if pc[jj]<peakB[si[jj]-k-1-0]-3*atr[jj-1]: ex=si[jj]-k-1; break
+                        elif r[0]=='sar':
+                            alt=False
+                            for jj in Ju:
+                                if psar[jj]<pc[jj]: alt=True
+                                elif alt and psar[jj]>pc[jj]: ex=si[jj]-k-1; break
+                        for var,ttt in (('Hedefsiz',10**9),('+%50',tt)):
+                            if ex<10**9 and ex<=ttt: s,t=cc[ex]/fy-1,ex
+                            elif ttt<10**9: s,t=0.5,ttt
+                            else: s,t=cc[-1]/fy-1,L-1
+                            R.append((sym,f'{ad} LRC{ln}',kombi,gad,kad(r),var,s,(t+1)/bpd))
+    return R
+def rapor_iz2(R,baslik):
+    R=pd.DataFrame(R,columns=['sym','sinyal','kombi','giris','kural','var','getiri','gun'])
+    S=[baslik,"altTF = alt zaman dilimi kapanisi ile kontrol, ustTF = kesisme zaman dilimi kapanisi ile. esik = sadece o oranin ustunde yukselen mumlar stopu yukari ceker.",
+       "Sirali: islem basina ortalama getiriye gore. 7 ayda cikis yoksa 7. ay kapanisi."]
+    for (sg,etk),x in [((a,'TUMU'),y) for a,y in R.groupby('sinyal')]+[((a,'KOMBI'),y[y.kombi]) for a,y in R.groupby('sinyal')]:
+        for gad,y in x.groupby('giris'):
+            S.append(f'\n=== {sg} | {etk} | {gad} | n={len(y)//(R.kural.nunique()*2)}')
+            T=y.groupby(['kural','var']).agg(ort=('getiri','mean'),med=('getiri','median'),kar=('getiri',lambda g:(g>0).mean()),z30=('getiri',lambda g:(g<=-.3).mean()),p50=('getiri',lambda g:(g>=.5).mean()),gun=('gun','median')).sort_values('ort',ascending=False)
+            for (kk,vv),r in T.iterrows():
+                S.append(f"{kk:28s} {vv:8s} | ort %{r.ort*100:5.1f} med %{r.med*100:4.0f} | kar %{r.kar*100:3.0f} %50+ %{r.p50*100:3.0f} zarar%30+ %{r.z30*100:3.0f} | {r.gun:4.0f}g")
+    return '\n'.join(S)
