@@ -288,3 +288,44 @@ def rapor_iz2(R,baslik):
             for (kk,vv),r in T.iterrows():
                 S.append(f"{kk:28s} {vv:8s} | ort %{r.ort*100:5.1f} med %{r.med*100:4.0f} | kar %{r.kar*100:3.0f} %50+ %{r.p50*100:3.0f} zarar%30+ %{r.z30*100:3.0f} | {r.gun:4.0f}g")
     return '\n'.join(S)
+
+# ---- yeni secenekler: zaman stopu, yarim satis + tepeden geri, haftalik filtre ----
+def calis_yeni(st,B,bpd,lens,ad,sym=''):
+    h,l,c=B.high.values,B.low.values,B.close.values; n=len(c); W7=int(213*bpd); R=[]
+    SD=np.array([v for _,v in st._sar6(h,l,c)]); tamalt=np.all(SD<c,axis=0); smax=np.nanmax(SD,axis=0)
+    for ln in lens:
+        if n<ln+2: continue
+        _,_,up,dn=st.lrc(h,l,ln)
+        for di in up[up>=ln]:
+            bit=di+W7
+            if bit>=n: continue
+            gir={'1':di}; stt=0
+            for k in range(di,bit):
+                if stt==0:
+                    if tamalt[k]: stt=1
+                elif l[k]<=smax[k]: stt=0
+                elif stt==1:
+                    if c[k]<c[k-1]: stt=2
+                elif c[k]>c[k-1]: gir['5']=k; break
+            for gk,k in gir.items():
+                fy=c[k]; hh,cc=h[k+1:bit+1],c[k+1:bit+1]; L=len(cc)
+                def ilk(mask):
+                    w=np.where(mask)[0]; return w[0] if len(w) else 10**9
+                t50=ilk(hh>=fy*1.5); t30=ilk(hh>=fy*1.3); pk=np.maximum.accumulate(hh); tp35=ilk(cc<pk*0.65)
+                res={'+%50 stopsuz':(0.5,t50) if t50<10**9 else (cc[-1]/fy-1,L-1)}
+                for N in (30,60,90):
+                    Nb=int(N*bpd); res[f'+%50, {N}g dolmazsa sat']=(0.5,t50) if t50<Nb else (cc[min(Nb,L)-1]/fy-1,min(Nb,L)-1)
+                res['+%50 veya tepeden -%35']=(0.5,t50) if t50<tp35 else ((cc[tp35]/fy-1,tp35) if tp35<10**9 else (cc[-1]/fy-1,L-1))
+                if t30<10**9:
+                    w=np.where(cc[t30:]<pk[t30:]*0.65)[0]; r2=(cc[t30+w[0]]/fy-1,t30+w[0]) if len(w) else (cc[-1]/fy-1,L-1)
+                    res['yarisi +%30, kalan tepeden -%35']=(0.15+0.5*r2[0],r2[1])
+                else: res['yarisi +%30, kalan tepeden -%35']=(cc[tp35]/fy-1,tp35) if tp35<10**9 else (cc[-1]/fy-1,L-1)
+                for kk,(r,t) in res.items(): R.append((sym,f'{ad} LRC{ln}',gk,kk,r,(t+1)/bpd))
+    return R
+def rapor_yeni(R,baslik):
+    R=pd.DataFrame(R,columns=['sym','sinyal','giris','kural','getiri','gun']); S=[baslik]
+    for (sg,gk),y in R.groupby(['sinyal','giris']):
+        S.append(f'\n== {sg} giris {gk} | n={len(y)//6}')
+        T=y.groupby('kural').getiri.agg(ort='mean',med='median',kar=lambda g:(g>0).mean(),z30=lambda g:(g<=-.3).mean()).join(y.groupby('kural').gun.median()).sort_values('ort',ascending=False)
+        for k,r in T.iterrows(): S.append(f'  {k:34s} ort %{r.ort*100:5.1f} med %{r.med*100:4.0f} kar %{r.kar*100:3.0f} zarar30+ %{r.z30*100:3.0f} {r.gun:4.0f}g')
+    return '\n'.join(S)
