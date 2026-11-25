@@ -1,0 +1,25 @@
+name: Gunluk veri guncelle (bilgi)
+on:
+  push:
+    branches: [analiz]
+    paths: ['veri_tetik.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests pandas
+      - run: python veri_guncelle.py
+      - name: veri dalina yaz
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp gunluk_son.csv.gz /tmp/
+          git fetch origin veri && git checkout -f -B veri origin/veri
+          cp /tmp/gunluk_son.csv.gz . && git add gunluk_son.csv.gz
+          git commit -m "gunluk veri $(date -u +'%F %H:%M')" && git push origin veri
