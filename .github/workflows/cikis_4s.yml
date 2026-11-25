@@ -22,6 +22,6 @@ jobs:
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           cp cikis_4s_sonuc.txt cikis_4s.csv.gz /tmp/
-          git checkout -f -B veri origin/veri
+          git fetch origin veri && git checkout -f -B veri origin/veri
           cp /tmp/cikis_4s_sonuc.txt /tmp/cikis_4s.csv.gz .
           git add cikis_4s_sonuc.txt cikis_4s.csv.gz; git commit -m "cikis 4s $(date -u +%F)"; git push origin veri

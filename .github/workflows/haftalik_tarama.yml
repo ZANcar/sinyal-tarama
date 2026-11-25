@@ -24,6 +24,6 @@ jobs:
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           cp haftalik_tarama.txt haftalik_tarama.csv gunluk_son.csv.gz /tmp/
-          git checkout -f -B veri origin/veri
+          git fetch origin veri && git checkout -f -B veri origin/veri
           cp /tmp/haftalik_tarama.txt /tmp/haftalik_tarama.csv /tmp/gunluk_son.csv.gz .
           git add haftalik_tarama.txt haftalik_tarama.csv gunluk_son.csv.gz; git commit -m "haftalik tarama $(date -u +%F)"; git push origin veri
