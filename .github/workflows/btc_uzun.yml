@@ -1,0 +1,24 @@
+name: BTC Bitstamp uzun gecmis (bilgi)
+on:
+  push:
+    branches: [analiz]
+    paths: ['btc_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests pandas
+      - run: python bitstamp_btc.py
+      - name: veri dalina yaz
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp btc_bitstamp.csv /tmp/
+          git fetch origin veri && git checkout -f -B veri origin/veri
+          cp /tmp/btc_bitstamp.csv . && git add btc_bitstamp.csv
+          git commit -m "btc bitstamp $(date -u +'%F')" && git push origin veri
