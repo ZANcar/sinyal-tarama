@@ -6,7 +6,7 @@ import datetime, os, sys
 import numpy as np, pandas as pd, requests
 import st_main as st     # main dalindaki sinyal_tarama.py (workflow kopyalar)
 
-BIN = ['ILV', 'BAND', 'IQ', 'FIDA', 'KNC', 'TKO', 'SSV', 'ID', 'AUDIO', 'BEL', 'HIVE', 'NEO', 'SPELL', 'MANTA', 'AGLD', 'GAS', '1INCH']
+BIN = ['ILV', 'BAND', 'IQ', 'FIDA', 'KNC', 'TKO', 'SSV', 'ID', 'AUDIO', 'BEL', 'HIVE', 'NEO', 'SPELL', 'MANTA', 'AGLD', 'GAS', '1INCH', 'ENJ']
 GATE = ['VR', 'CAGA', 'FLR']
 H = {'User-Agent': 'Mozilla/5.0'}
 
@@ -63,6 +63,14 @@ def sar_ust(D):
     return len(ust), len(S), (ust.min() / c[-1] - 1) if len(ust) else np.nan
 
 
+def sar_iki(D):
+    h, l, c = (D[k].values.astype(float) for k in ('high', 'low', 'close'))
+    S = np.array([s for _, s in st._sar6(h, l, c)])[:, -1]
+    S = S[~np.isnan(S)]
+    u, a = S[S > c[-1]], S[S < c[-1]]
+    return len(u), (u.min() / c[-1] - 1) if len(u) else np.nan, (a.max() / c[-1] - 1) if len(a) else np.nan, (u.min() if len(u) else np.nan), (a.max() if len(a) else np.nan)
+
+
 def satir(coin, D, M, W, kaynak):
     h, l, c = (M[k].values.astype(float) for k in ('high', 'low', 'close'))
     hi, lo, up, dn = st.lrc(h, l, 20)
@@ -71,6 +79,9 @@ def satir(coin, D, M, W, kaynak):
     n_ust, n_tum, mes = sar_ust(M)
     wn, wt, wmes = sar_ust(W)
     son = lambda a: M.index[a[-1]].strftime('%m.%y') if len(a) else '-'
+    gn, gu, ga, gus, gas = sar_iki(D)
+    whi, wlo, wup, wdn = st.lrc(W.high.values.astype(float), W.low.values.astype(float), 100)
+    h100 = ('TURUNCU' if whi[-1] > wlo[-1] else 'yesil') if len(W) > 101 else '-'
     acilis = M.open.values[-1]
     return dict(tarih=D.index[-1].strftime('%d.%m'), coin=coin, kaynak=kaynak, fiyat=c[-1],
                 ay_degisim=c[-1] / acilis - 1, onceki_ay=c[-2] / M.open.values[-2] - 1,
@@ -79,7 +90,7 @@ def satir(coin, D, M, W, kaynak):
                 kanal_alt_egim=np.sign(kanal_alt[-1] - kanal_alt[-2]),
                 tsi_ay=tsi_yon(c), tsi_h=tsi_yon(W.close.values), tsi_g=tsi_yon(D.close.values),
                 ay_sar_ust=f'{n_ust}/{n_tum}', ay_sar_mes=mes, h_sar_ust=f'{wn}/{wt}', h_sar_mes=wmes,
-                dibe=c[-1] / l.min() - 1,
+                dibe=c[-1] / l.min() - 1, g_sar_ust=gn, g_sar_ust_mes=gu, g_sar_alt_mes=ga, g_sar_ust_fiyat=gus, g_sar_alt_fiyat=gas, h_lrc100=h100,
                 lsk_sinyal=bool(c[-1] > acilis and not np.isnan(mes) and mes <= 0.6))
 
 
@@ -112,7 +123,7 @@ def main():
     for _, r in R.iterrows():
         S.append(f"{'>>' if r.lsk_sinyal else '  '} {r.coin:6s} {r.fiyat:<10.5g} ay {yz(r.ay_degisim):>5s} | LRC20 {r.lrc20:7s} {r.fark:+.2f} "
                  f"(tur {r.son_tur} yes {r.son_yes}) mavi {'+' if r.mavi_egim > 0 else '-'}{'H' if r.mavi_hizli else ''} kirmizi {'+' if r.kirmizi_egim > 0 else '-'} kanalAlt {'+' if r.kanal_alt_egim > 0 else '-'} | "
-                 f"TSI ay {r.tsi_ay} h {r.tsi_h} g {r.tsi_g} | AY SAR {r.ay_sar_ust} {yz(r.ay_sar_mes)} | H SAR {r.h_sar_ust} {yz(r.h_sar_mes)} | dibe {yz(r.dibe)} | {r.kaynak}")
+                 f"TSI ay {r.tsi_ay} h {r.tsi_h} g {r.tsi_g} | AY SAR {r.ay_sar_ust} {yz(r.ay_sar_mes)} | H SAR {r.h_sar_ust} {yz(r.h_sar_mes)} | G SAR ust {r.g_sar_ust}/6 ilk {r.g_sar_ust_fiyat:.5g} ({yz(r.g_sar_ust_mes)}) alt {r.g_sar_alt_fiyat:.5g} ({yz(r.g_sar_alt_mes)}) | H LRC100 {r.h_lrc100} | dibe {yz(r.dibe)} | {r.kaynak}")
     open('ay_takip.txt', 'w').write('\n'.join(S) + '\n')
     print('\n'.join(S))
 
