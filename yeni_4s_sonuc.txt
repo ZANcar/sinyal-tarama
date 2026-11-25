@@ -1,0 +1,33 @@
+4 SAATLIK: zaman stopu / yarim satis (578 coin)
+
+== 4Saat LRC250 giris 1 | n=701
+  yarisi +%30, kalan tepeden -%35    ort % 21.9 med %  15 kar % 76 zarar30+ % 11   48g
+  +%50 stopsuz                       ort % 13.5 med %  50 kar % 64 zarar30+ % 29   89g
+  +%50, 90g dolmazsa sat             ort % 10.9 med %  50 kar % 56 zarar30+ % 23   89g
+  +%50, 60g dolmazsa sat             ort % 10.6 med %   9 kar % 57 zarar30+ % 22   60g
+  +%50 veya tepeden -%35             ort %  7.8 med % -10 kar % 44 zarar30+ % 20   27g
+  +%50, 30g dolmazsa sat             ort %  5.5 med %   0 kar % 50 zarar30+ % 12   30g
+
+== 4Saat LRC250 giris 5 | n=701
+  yarisi +%30, kalan tepeden -%35    ort % 21.3 med %  14 kar % 75 zarar30+ % 10   47g
+  +%50 stopsuz                       ort % 13.6 med %  50 kar % 65 zarar30+ % 29   84g
+  +%50, 90g dolmazsa sat             ort % 11.3 med %  50 kar % 57 zarar30+ % 24   84g
+  +%50, 60g dolmazsa sat             ort % 10.7 med %   9 kar % 55 zarar30+ % 22   60g
+  +%50 veya tepeden -%35             ort %  7.8 med % -10 kar % 43 zarar30+ % 18   26g
+  +%50, 30g dolmazsa sat             ort %  6.3 med %  -0 kar % 49 zarar30+ % 10   30g
+
+== 4Saat LRC300 giris 1 | n=698
+  yarisi +%30, kalan tepeden -%35    ort % 19.3 med %  15 kar % 77 zarar30+ % 10   54g
+  +%50 stopsuz                       ort % 15.0 med %  50 kar % 67 zarar30+ % 28   76g
+  +%50, 90g dolmazsa sat             ort % 13.1 med %  50 kar % 58 zarar30+ % 23   76g
+  +%50, 60g dolmazsa sat             ort % 11.9 med %  13 kar % 56 zarar30+ % 20   60g
+  +%50 veya tepeden -%35             ort %  9.5 med %  -8 kar % 46 zarar30+ % 18   27g
+  +%50, 30g dolmazsa sat             ort %  8.0 med %   2 kar % 53 zarar30+ % 10   30g
+
+== 4Saat LRC300 giris 5 | n=698
+  yarisi +%30, kalan tepeden -%35    ort % 20.7 med %  16 kar % 78 zarar30+ % 10   52g
+  +%50 stopsuz                       ort % 16.3 med %  50 kar % 67 zarar30+ % 26   68g
+  +%50, 90g dolmazsa sat             ort % 14.3 med %  50 kar % 60 zarar30+ % 22   68g
+  +%50, 60g dolmazsa sat             ort % 13.5 med %  25 kar % 58 zarar30+ % 18   60g
+  +%50 veya tepeden -%35             ort % 11.4 med %  -5 kar % 48 zarar30+ % 17   25g
+  +%50, 30g dolmazsa sat             ort % 10.8 med %   4 kar % 56 zarar30+ %  9   30g
