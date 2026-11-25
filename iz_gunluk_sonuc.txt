@@ -1,0 +1,35 @@
+Gunluk kesisme, takip 4h kapanis (542 coin)
+Stop: kesisme TF'sinde her yukselen mumun (kapanis>onceki kapanis) dip-tepe ortasi, sadece yukari; alt TF mumu altinda KAPANIRSA cikis (o kapanistan).
+Ayni alt TF mumunda hedef ve stop -> stop sayildi. 7 ayda ikisi de yoksa 7. ay kapanisinda satildi.
+
+=== Gunluk LRC50 | TUMU | giris: 1 Kesisme kapanisi | n=843
++%50 hedef  | ort %  0.3 medyan %   -0 | kar % 45 %50+ %  2 zarar %20+ %  1 %30+ %  1 | stop % 98 hedef %  2 sure %  0 | sure med    2g
+Hedefsiz    | ort % -0.1 medyan %   -0 | kar % 44 %50+ %  0 zarar %20+ %  1 %30+ %  1 | stop %100 hedef %  0 sure %  0 | sure med    2g
+
+=== Gunluk LRC50 | KOMBI | giris: 1 Kesisme kapanisi | n=50
++%50 hedef  | ort %  0.4 medyan %   -0 | kar % 50 %50+ %  2 zarar %20+ %  4 %30+ %  2 | stop % 98 hedef %  2 sure %  0 | sure med    2g
+Hedefsiz    | ort % -0.2 medyan %   -0 | kar % 50 %50+ %  0 zarar %20+ %  4 %30+ %  2 | stop %100 hedef %  0 sure %  0 | sure med    2g
+
+=== Gunluk LRC50 | TUMU | giris: 5 Uludag geri cekilme | n=835
++%50 hedef  | ort %  0.5 medyan %   -1 | kar % 31 %50+ %  2 zarar %20+ %  0 %30+ %  0 | stop % 98 hedef %  2 sure %  0 | sure med    0g
+Hedefsiz    | ort %  0.3 medyan %   -1 | kar % 31 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    0g
+
+=== Gunluk LRC50 | KOMBI | giris: 5 Uludag geri cekilme | n=49
++%50 hedef  | ort % -0.3 medyan %   -2 | kar % 27 %50+ %  2 zarar %20+ %  0 %30+ %  0 | stop % 98 hedef %  2 sure %  0 | sure med    1g
+Hedefsiz    | ort % -0.9 medyan %   -2 | kar % 27 %50+ %  0 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    1g
+
+=== Gunluk LRC75 | TUMU | giris: 1 Kesisme kapanisi | n=776
++%50 hedef  | ort %  0.3 medyan %   -1 | kar % 42 %50+ %  1 zarar %20+ %  2 %30+ %  1 | stop % 99 hedef %  1 sure %  0 | sure med    1g
+Hedefsiz    | ort %  0.6 medyan %   -1 | kar % 42 %50+ %  1 zarar %20+ %  2 %30+ %  1 | stop %100 hedef %  0 sure %  0 | sure med    1g
+
+=== Gunluk LRC75 | KOMBI | giris: 1 Kesisme kapanisi | n=66
++%50 hedef  | ort % -2.1 medyan %   -1 | kar % 36 %50+ %  0 zarar %20+ %  2 %30+ %  2 | stop %100 hedef %  0 sure %  0 | sure med    2g
+Hedefsiz    | ort % -2.1 medyan %   -1 | kar % 36 %50+ %  0 zarar %20+ %  2 %30+ %  2 | stop %100 hedef %  0 sure %  0 | sure med    2g
+
+=== Gunluk LRC75 | TUMU | giris: 5 Uludag geri cekilme | n=768
++%50 hedef  | ort %  1.1 medyan %   -1 | kar % 35 %50+ %  2 zarar %20+ %  0 %30+ %  0 | stop % 98 hedef %  2 sure %  0 | sure med    1g
+Hedefsiz    | ort %  0.9 medyan %   -1 | kar % 35 %50+ %  1 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    1g
+
+=== Gunluk LRC75 | KOMBI | giris: 5 Uludag geri cekilme | n=66
++%50 hedef  | ort %  5.4 medyan %   -0 | kar % 48 %50+ %  9 zarar %20+ %  0 %30+ %  0 | stop % 91 hedef %  9 sure %  0 | sure med    1g
+Hedefsiz    | ort %  5.0 medyan %   -0 | kar % 48 %50+ %  3 zarar %20+ %  0 %30+ %  0 | stop %100 hedef %  0 sure %  0 | sure med    1g
