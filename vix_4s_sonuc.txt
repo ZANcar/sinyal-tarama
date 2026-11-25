@@ -1,0 +1,48 @@
+VIX / maliyet tavani - 4 saatlik (578 coin)
+Giris: Uludag geri cekilme. +%50 = 7 ayda gorme orani. Getiriler: h50=+%50 hedef stopsuz, y30=yarisi +%30 kalan tepeden -%35, y50=yarisi +%50 kalan tepeden -%35.
+Tavan = giriste fiyatin ustundeki en yuksek iki aylik SAR'in alttaki (yorum). kirdi = 7 ayda fiyat tavani gordu mu.
+
+=== 4Saat LRC250 | TUMU | n= 702 | +%50 % 62 | ort h50 % 13.7 y30 % 21.4 y50 % 29.2 | med y30 %  14
+  VIX <15                  n= 146 | +%50 % 59 | ort h50 % 12.9 y30 % 13.6 y50 % 19.0 | med y30 %  14
+  VIX 15-20                n= 289 | +%50 % 55 | ort h50 %  4.0 y30 % 17.0 y50 % 22.1 | med y30 %  11
+  VIX 20-30                n= 224 | +%50 % 69 | ort h50 % 21.3 y30 % 27.5 y50 % 38.6 | med y30 %  18
+  VIX >30                  n=  43 | +%50 % 91 | ort h50 % 41.5 y30 % 45.3 y50 % 62.9 | med y30 %  29
+  VIX dusuyor (20g)        n= 371 | +%50 % 61 | ort h50 % 11.4 y30 % 23.3 y50 % 30.3 | med y30 %  13
+  VIX yukseliyor (20g)     n= 331 | +%50 % 63 | ort h50 % 16.3 y30 % 19.2 y50 % 28.0 | med y30 %  15
+  hedef tavanin ALTINDA    n= 591 | +%50 % 64 | ort h50 % 14.7 y30 % 23.1 y50 % 31.1 | med y30 %  14 | tavani gordu % 10
+  hedef tavanin USTUNDE    n=   1 | +%50 %  0 | ort h50 %  0.0 y30 %  0.0 y50 %  0.0 | med y30 %   0 | tavani gordu %  0
+  ustte aylik SAR yok      n=  89 | +%50 % 55 | ort h50 %  8.6 y30 % 10.9 y50 % 19.7 | med y30 %  12 | tavani gordu %nan
+  ustte tek aylik SAR      n=  21 | +%50 % 52 | ort h50 %  6.4 y30 % 18.9 y50 % 18.3 | med y30 %  15 | tavani gordu % 19
+
+=== 4Saat LRC250 | KOMBI | n= 112 | +%50 % 56 | ort h50 %  5.6 y30 % 22.9 y50 % 29.8 | med y30 %  12
+  VIX <15                  n=  29 | +%50 % 69 | ort h50 % 21.1 y30 % 13.8 y50 % 28.8 | med y30 %  14
+  VIX 15-20                n=  44 | +%50 % 45 | ort h50 % -8.6 y30 % 17.3 y50 % 21.8 | med y30 %   1
+  VIX 20-30                n=  36 | +%50 % 58 | ort h50 % 10.1 y30 % 38.9 y50 % 41.4 | med y30 %  13
+  VIX >30                  n=   3 | +%50 % 67 | ort h50 %  9.6 y30 % -0.4 y50 % 15.9 | med y30 %   8
+  VIX dusuyor (20g)        n=  60 | +%50 % 58 | ort h50 %  7.6 y30 % 26.6 y50 % 36.7 | med y30 %  12
+  VIX yukseliyor (20g)     n=  52 | +%50 % 54 | ort h50 %  3.3 y30 % 18.5 y50 % 21.8 | med y30 %  12
+  hedef tavanin ALTINDA    n=  91 | +%50 % 59 | ort h50 %  6.8 y30 % 25.9 y50 % 34.3 | med y30 %  12 | tavani gordu % 13
+  ustte aylik SAR yok      n=  18 | +%50 % 44 | ort h50 %  2.0 y30 %  9.3 y50 %  9.5 | med y30 %  11 | tavani gordu %nan
+  ustte tek aylik SAR      n=   3 | +%50 % 33 | ort h50 % -9.1 y30 % 10.3 y50 % 13.7 | med y30 %  -1 | tavani gordu % 33
+
+=== 4Saat LRC300 | TUMU | n= 698 | +%50 % 65 | ort h50 % 16.3 y30 % 20.7 y50 % 26.3 | med y30 %  16
+  VIX <15                  n= 163 | +%50 % 54 | ort h50 %  8.3 y30 % 11.7 y50 % 12.2 | med y30 %  14
+  VIX 15-20                n= 248 | +%50 % 59 | ort h50 %  8.1 y30 % 18.4 y50 % 21.9 | med y30 %  15
+  VIX 20-30                n= 222 | +%50 % 73 | ort h50 % 25.6 y30 % 23.8 y50 % 33.5 | med y30 %  18
+  VIX >30                  n=  65 | +%50 % 83 | ort h50 % 36.6 y30 % 41.3 y50 % 53.4 | med y30 %  27
+  VIX dusuyor (20g)        n= 344 | +%50 % 60 | ort h50 % 10.8 y30 % 15.9 y50 % 20.6 | med y30 %  14
+  VIX yukseliyor (20g)     n= 354 | +%50 % 69 | ort h50 % 21.7 y30 % 25.4 y50 % 31.8 | med y30 %  20
+  hedef tavanin ALTINDA    n= 595 | +%50 % 67 | ort h50 % 18.2 y30 % 22.0 y50 % 28.4 | med y30 %  17 | tavani gordu %  9
+  hedef tavanin USTUNDE    n=   1 | +%50 %  0 | ort h50 %  0.0 y30 %  0.0 y50 %  0.0 | med y30 %   0 | tavani gordu %  0
+  ustte aylik SAR yok      n=  86 | +%50 % 47 | ort h50 %  1.0 y30 % 12.7 y50 % 12.4 | med y30 %  12 | tavani gordu %nan
+  ustte tek aylik SAR      n=  16 | +%50 % 69 | ort h50 % 32.0 y30 % 16.7 y50 % 23.6 | med y30 %  17 | tavani gordu % 12
+
+=== 4Saat LRC300 | KOMBI | n= 121 | +%50 % 69 | ort h50 % 19.5 y30 % 21.9 y50 % 26.2 | med y30 %  19
+  VIX <15                  n=  24 | +%50 % 54 | ort h50 % 13.4 y30 % 15.9 y50 % 13.6 | med y30 %  14
+  VIX 15-20                n=  43 | +%50 % 65 | ort h50 % 13.4 y30 % 23.5 y50 % 27.1 | med y30 %  20
+  VIX 20-30                n=  48 | +%50 % 75 | ort h50 % 24.1 y30 % 21.4 y50 % 29.0 | med y30 %  20
+  VIX >30                  n=   6 | +%50 %100 | ort h50 % 50.0 y30 % 38.2 y50 % 48.2 | med y30 %  22
+  VIX dusuyor (20g)        n=  61 | +%50 % 66 | ort h50 % 19.0 y30 % 18.4 y50 % 20.8 | med y30 %  17
+  VIX yukseliyor (20g)     n=  60 | +%50 % 72 | ort h50 % 19.9 y30 % 25.4 y50 % 31.8 | med y30 %  21
+  hedef tavanin ALTINDA    n= 106 | +%50 % 71 | ort h50 % 20.6 y30 % 23.5 y50 % 28.2 | med y30 %  19 | tavani gordu %  6
+  ustte aylik SAR yok      n=  15 | +%50 % 53 | ort h50 % 11.2 y30 % 10.1 y50 % 12.6 | med y30 %  13 | tavani gordu %nan
