@@ -1,0 +1,31 @@
+name: Haftalik tarama (bilgi, emir yok)
+on:
+  schedule:
+    - cron: '30 0 * * 1'
+  push:
+    branches: [analiz]
+    paths: ['haftalik_tetik.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: analiz}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          git fetch origin main veri
+          git show origin/main:sinyal_tarama.py > st_main.py
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz
+      - run: python veri_guncelle.py && python haftalik_tarama.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp haftalik_tarama.txt haftalik_tarama.csv gunluk_son.csv.gz /tmp/
+          git checkout -f -B veri origin/veri
+          cp /tmp/haftalik_tarama.txt /tmp/haftalik_tarama.csv /tmp/gunluk_son.csv.gz .
+          git add haftalik_tarama.txt haftalik_tarama.csv gunluk_son.csv.gz; git commit -m "haftalik tarama $(date -u +%F)"; git push origin veri

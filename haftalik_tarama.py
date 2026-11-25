@@ -1,0 +1,59 @@
+# BILGI AMACLI HAFTALIK TARAMA (emir yok): Haftalik LRC75 + Aylik LRC20 turuncu kesismeler, Uludag kombi ve giris durumu
+import sys, numpy as np, pandas as pd
+from cikis_motor import donem
+BAD={'COCOSUSDT','DREPUSDT','SUSDT','NPXSUSDT','PAXUSDT','LUNAUSDT','APTUSDT','BTTCUSDT','WBETHUSDT','BNSOLUSDT','USDSOLDUSDT','WBTCUSDT','XAUTUSDT','USDSUSDT','BTCDOMUSDT','BFUSDUSDT','FDUSDUSDT','USDCUSDT','TUSDUSDT','EURUSDT','AEURUSDT','USDPUSDT','DAIUSDT','PAXGUSDT'}
+def tara(st,D):
+    S=[]; son_t=D.tarih.max()
+    for s,g in D.groupby('sym'):
+        if s in BAD: continue
+        B=g.set_index('tarih').sort_index()[['high','low','close']]
+        if B.index[-1]<son_t-pd.Timedelta(days=3) or len(B)<200: continue
+        h,l,c=B.high.values,B.low.values,B.close.values; n=len(c); bar=pd.Timedelta(days=1)
+        SD=np.array([v for _,v in st._sar6(h,l,c)]); tamalt=np.all(SD<c,axis=0); smax=np.nanmax(SD,axis=0)
+        Wk=donem(B,'W-SUN',bar); SW=np.array([v for _,v in st._sar6(*(Wk[x].values.astype(float) for x in ('high','low','close')))])
+        for ad,kod,ln,pen in (('Haftalik LRC75','W-SUN',75,26),('Aylik LRC20','M',20,6)):
+            P=donem(B,kod,bar)
+            if len(P)<ln+2: continue
+            ph,pl,pc=(P[x].values.astype(float) for x in ('high','low','close')); si=P.son.values.astype(int)
+            SP=np.array([v for _,v in st._sar6(ph,pl,pc)])
+            _,_,up,dn=st.lrc(ph,pl,ln)
+            up=up[up>=ln]
+            if not len(up): continue
+            j=int(up[-1]); di=int(si[j])
+            if n-1-di>213 or (dn>j).any(): continue        # son 7 ay icinde ve o zamandan beri yesil yok
+            yesil=((dn<j)&(dn>=j-pen)).any(); sar_ust=(SP[:,j]<pc[j]).sum()==0; har=pc[j]/pl[max(0,j-20):j+1].min()>=1.7
+            stt=0; gir=None; tet=None
+            for k in range(di,n):
+                if stt==0:
+                    if tamalt[k]: stt=1; tet=tet if tet is not None else k
+                elif l[k]<=smax[k]: stt=0
+                elif stt==1:
+                    if c[k]<c[k-1]: stt=2
+                elif c[k]>c[k-1]: gir=k; break
+            a=max(0,di-365); tp=a+int(np.argmax(h[a:di+1])); yari=(h[tp]+l[tp:di+1].min())/2
+            ws=SW[:,-1]; ws=ws[ws>c[-1]]
+            S.append(dict(coin=s[:-4],sinyal=ad,kombi=(not yesil) and sar_ust and (not har),yesil_yok=not yesil,sar_ust=sar_ust,hareket_yok=not har,
+                kesisme=B.index[di].date(),k_fiyat=c[di],fiyat=c[-1],degisim=c[-1]/c[di]-1,
+                tetik=B.index[tet].date() if tet is not None else None,giris=B.index[gir].date() if gir is not None else None,
+                g_fiyat=c[gir] if gir is not None else np.nan,mum_yarisi=yari,h_sar=ws.min() if len(ws) else np.nan,
+                gunluk_sar_alt=bool(tamalt[-1]),pencere_sonu=(B.index[di]+pd.Timedelta(days=213)).date()))
+    return pd.DataFrame(S), son_t
+def yaz(R,son_t):
+    f=lambda x:f'{x:.6g}' if pd.notna(x) else '-'
+    L=[f'HAFTALIK TARAMA (bilgi, emir yok) - veri {pd.Timestamp(son_t).date()} kapanisina kadar',
+       'Kombi = son donemde yesil yok + 6 SAR ustte + hareketini yapmamis. Giris = Uludag geri cekilme (gunluk 6 SAR alta dondu, SAR\'a degmeden geri cekilip yukari dondu).',
+       'Hedefler (test): mum yarisi; alternatif kesisme yesile donene ya da 7 ay dolana kadar tut. Haftalik SAR = fiyatin ustundeki en yakin haftalik SAR.']
+    for ad in ('Haftalik LRC75','Aylik LRC20'):
+        x=R[R.sinyal==ad].sort_values(['kombi','kesisme'],ascending=[False,False])
+        L.append(f'\n===== {ad}: son 7 ayda turuncu, o zamandan beri yesil yok ({len(x)} coin, kombi {int(x.kombi.sum())})')
+        for _,r in x.iterrows():
+            eksik=[] if r.kombi else [k for k,v in (('yesil var',not r.yesil_yok),('SAR temasli',not r.sar_ust),('hareketini yapmis',not r.hareket_yok)) if v]
+            durum=(f'GIRIS OLUSTU {r.giris} @{f(r.g_fiyat)}' if r.giris else ('tetik var, geri cekilme bekleniyor' if r.tetik else 'tetik yok (gunluk SAR\'lar henuz alta donmedi)'))
+            L.append(f"{'*' if r.kombi else ' '} {r.coin:10s} kesisme {r.kesisme} @{f(r.k_fiyat)} | simdi {f(r.fiyat)} ({r.degisim*100:+.0f}%) | {durum} | mum yarisi {f(r.mum_yarisi)} | h.SAR {f(r.h_sar)} | pencere {r.pencere_sonu}"+(f" | eksik: {', '.join(eksik)}" if eksik else ''))
+    return '\n'.join(L)
+if __name__=='__main__':
+    import st_main as st
+    D=pd.read_csv('gunluk.csv.gz',parse_dates=['tarih']); Y=pd.read_csv('gunluk_son.csv.gz',parse_dates=['tarih']); Y=Y[~Y.acik]
+    D=pd.concat([D[['sym','tarih','high','low','close']],Y[['sym','tarih','high','low','close']]]).drop_duplicates(['sym','tarih'],keep='last')
+    D=D[D.sym.isin(Y.sym.unique())]
+    R,t=tara(st,D); R.to_csv('haftalik_tarama.csv',index=False); open('haftalik_tarama.txt','w').write(yaz(R,t)); print(len(R))
