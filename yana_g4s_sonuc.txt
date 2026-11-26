@@ -1,0 +1,17 @@
+GUNLUK yana atan SAR -> sonraki 4s mumlar (578 coin). Olay = gunluk mum kapanisi (yana atmanin ilk gunu). Getiri = N gun sonraki 4s kapanis.
+Once +%5 / once +%10 = 7 gun icinde 4s mumlarda hangisi once geldi (+X mi -X mi); ayni mumda ikisi -> dusus sayildi.
+
+grup                         n | 1g yukari%  1g ort |  2g yuk%  3g yuk%  3g ort |  7g yuk% |  once+5%  once-5% | once+10% once-10%
+TABAN rastgele gun      251993 |      48.1%   0.04% |    47.6%    47.0%   0.09% |    45.3% |    48.1%    48.8% |    39.4%    36.7%
+YANA ALT Fast             5847 |      45.5%   0.17% |    45.2%    45.3%   0.15% |    42.1% |    48.7%    48.4% |    42.3%    38.5%
+YANA ALT Linear           3151 |      45.6%   0.04% |    42.9%    43.9%  -0.05% |    42.3% |    48.4%    48.8% |    42.2%    39.6%
+YANA ALT Lucid            6587 |      46.3%   0.22% |    44.7%    45.4%   0.41% |    43.6% |    48.9%    48.1% |    42.4%    38.3%
+YANA ALT Moderate         4040 |      45.4%   0.12% |    45.0%    45.0%   0.26% |    43.2% |    49.3%    48.0% |    42.3%    38.7%
+YANA ALT PSAR             5394 |      45.3%   0.13% |    44.8%    45.4%   0.30% |    43.0% |    48.4%    48.7% |    42.8%    38.2%
+YANA ALT TSlow            2226 |      45.5%   0.11% |    42.5%    42.8%  -0.05% |    40.3% |    48.7%    48.4% |    42.0%    39.9%
+YANA UST Fast             6561 |      52.8%   0.45% |    49.8%    47.5%   0.15% |    44.4% |    49.0%    48.0% |    38.9%    37.6%
+YANA UST Linear           3466 |      54.3%   0.62% |    48.1%    47.8%   0.18% |    46.2% |    51.4%    45.7% |    40.6%    36.3%
+YANA UST Lucid            6816 |      51.7%   0.40% |    48.7%    47.2%   0.24% |    45.0% |    48.9%    48.0% |    39.9%    37.5%
+YANA UST Moderate         4750 |      52.5%   0.50% |    49.0%    47.9%   0.26% |    44.9% |    48.4%    48.7% |    39.9%    38.3%
+YANA UST PSAR             5969 |      52.7%   0.54% |    49.4%    47.6%   0.25% |    45.0% |    48.9%    47.8% |    39.7%    37.3%
+YANA UST TSlow            2405 |      53.4%   0.42% |    48.6%    48.8%   0.18% |    46.7% |    50.0%    47.6% |    41.2%    36.2%
