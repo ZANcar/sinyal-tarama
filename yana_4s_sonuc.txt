@@ -1,0 +1,34 @@
+YANA ATAN SAR + TSI - 4 SAATLIK (578 coin; TABAN her 30. mum)
+Yana atma = ZNCR tanimi (SAR bu mum = onceki mum; ALT=fiyatin altinda, UST=ustunde), olay = yana atmanin ilk mumu. TSI = 9/3 + linreg10, donus mumu ve o andaki deger.
+Birlikte = yana atma ile TSI donusu en fazla 3 mum arayla. Hedefler gun ici tepe/dip. TABAN = her 5. mum (rastgele karsilastirma).
+
+grup                                                             n |  +%30 7g  +%50 7g  +%50 30g  +%50 90g |  -%20 7g  -%30 30g
+TABAN rastgele mum                                          157898 |    11.5%     4.5%     20.3%     42.2% |    14.8%     28.8%
+TSI dipten yesil (-0.8..-0.6)                                41535 |    10.7%     3.9%     18.8%     40.6% |    15.9%     28.4%
+TSI dipten yesil (<=-0.8)                                    13300 |    11.5%     4.3%     18.7%     40.2% |    16.0%     28.7%
+TSI tepeden kirmizi (0.6..0.8)                               32678 |    13.7%     5.9%     23.3%     43.9% |    14.2%     28.3%
+TSI tepeden kirmizi (>=0.8)                                  10174 |    17.7%     8.4%     25.4%     43.9% |    17.4%     30.4%
+YANA ALT + TSI dipten yesil [Fast]                            2314 |    11.0%     3.9%     20.0%     39.6% |    24.5%     32.6%
+YANA ALT + TSI dipten yesil [Linear]                           384 |    14.2%     4.2%     18.4%     36.0% |    19.4%     27.4%
+YANA ALT + TSI dipten yesil [Lucid]                           1882 |    11.0%     4.3%     18.3%     37.5% |    24.9%     34.2%
+YANA ALT + TSI dipten yesil [Moderate]                        1297 |    11.6%     5.1%     19.5%     37.3% |    29.8%     35.8%
+YANA ALT + TSI dipten yesil [PSAR]                            1648 |    10.8%     4.2%     18.6%     37.4% |    27.4%     35.4%
+YANA ALT + TSI dipten yesil [TSlow]                            430 |    12.3%     4.7%     19.4%     39.8% |    19.7%     27.2%
+YANA ALT Fast                                                41356 |    11.7%     4.8%     20.8%     42.0% |    15.7%     28.7%
+YANA ALT Linear                                              20308 |    12.2%     5.0%     21.7%     43.4% |    14.8%     27.4%
+YANA ALT Lucid                                               44386 |    12.5%     5.2%     21.3%     42.3% |    15.8%     28.7%
+YANA ALT Moderate                                            28221 |    12.2%     5.1%     20.9%     42.2% |    15.6%     28.5%
+YANA ALT PSAR                                                37322 |    12.1%     5.0%     20.6%     42.2% |    15.8%     28.8%
+YANA ALT TSlow                                               14840 |    13.0%     5.5%     21.9%     43.4% |    15.2%     28.1%
+YANA UST + TSI tepeden kirmizi [Fast]                         3107 |    14.0%     5.8%     25.8%     46.9% |    11.4%     24.5%
+YANA UST + TSI tepeden kirmizi [Linear]                        554 |    11.2%     4.3%     27.5%     48.1% |    13.7%     23.7%
+YANA UST + TSI tepeden kirmizi [Lucid]                        2384 |    13.4%     5.5%     26.1%     47.6% |    12.0%     24.1%
+YANA UST + TSI tepeden kirmizi [Moderate]                     1722 |    12.9%     5.4%     25.2%     48.5% |    11.5%     23.2%
+YANA UST + TSI tepeden kirmizi [PSAR]                         2151 |    13.0%     5.6%     26.0%     47.6% |    11.6%     24.3%
+YANA UST + TSI tepeden kirmizi [TSlow]                         566 |    12.0%     5.7%     25.4%     47.0% |    14.5%     26.2%
+YANA UST Fast                                                47738 |    11.0%     4.2%     20.2%     41.7% |    14.6%     27.8%
+YANA UST Linear                                              23972 |    10.5%     3.9%     20.0%     41.3% |    14.5%     28.2%
+YANA UST Lucid                                               49078 |    10.8%     4.1%     20.0%     41.6% |    14.9%     27.9%
+YANA UST Moderate                                            33191 |    10.8%     4.3%     20.1%     41.3% |    14.8%     27.8%
+YANA UST PSAR                                                42771 |    10.9%     4.3%     20.2%     41.6% |    14.8%     28.2%
+YANA UST TSlow                                               17639 |    10.4%     4.0%     20.0%     41.6% |    14.1%     28.7%
