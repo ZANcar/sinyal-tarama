@@ -1,0 +1,32 @@
+SAR BIRLESME - 4 SAATLIK (578 coin)
+Birlesme: PSAR=Moderate=Fast ve SAR fiyatin USTUNDE (dusus trendi). Hedef: gun ici tepe. Her ufuk icin yeterince eski olaylar (yas>=ufuk veya hedef gorulmus).
+Karsilastirma (onceki test, rastgele coin-gun, gunluk): 30g +%50 %22, 90g %42.
+
+=== A birlesme kapanisi | olay n=33378
+  +%50: 7g % 4.2 (n=33244) | 30g %19.6 (n=32703) | 60g %32.7 (n=32064) | 90g %41.1 (n=31609)
+  +%100: 7g % 0.9 (n=33235) | 30g % 6.5 (n=32663) | 60g %13.9 (n=31968) | 90g %20.0 (n=31372)
+  +%50 gorenlerde once dusus: medyan %-15 | %20+ %40 | %40+ %13 | +%50 sure medyan 45g
+    2018: n=185 30g +%50 %9 90g %18
+    2019: n=673 30g +%50 %14 90g %44
+    2020: n=1838 30g +%50 %34 90g %70
+    2021: n=3247 30g +%50 %37 90g %55
+    2022: n=4781 30g +%50 %17 90g %36
+    2023: n=4985 30g +%50 %18 90g %43
+    2024: n=5654 30g +%50 %22 90g %47
+    2025: n=6757 30g +%50 %12 90g %24
+    2026: n=5249 30g +%50 %16 90g %41
+
+=== B SARlar alta donunce | olay n=33319
+  +%50: 7g % 4.7 (n=33143) | 30g %19.9 (n=32577) | 60g %32.8 (n=32016) | 90g %41.4 (n=31518)
+  +%100: 7g % 1.2 (n=33137) | 30g % 6.8 (n=32538) | 60g %14.2 (n=31924) | 90g %20.3 (n=31266)
+  +%50 gorenlerde once dusus: medyan %-15 | %20+ %39 | %40+ %13 | +%50 sure medyan 45g
+  birlesmeden SAR donusune bekleme medyan 3g | donus fiyati birlesmeye gore medyan %+2 (dusuk %38)
+    2018: n=183 30g +%50 %12 90g %22
+    2019: n=655 30g +%50 %16 90g %44
+    2020: n=1835 30g +%50 %32 90g %69
+    2021: n=3162 30g +%50 %36 90g %55
+    2022: n=4847 30g +%50 %19 90g %37
+    2023: n=4979 30g +%50 %18 90g %42
+    2024: n=5644 30g +%50 %21 90g %47
+    2025: n=6727 30g +%50 %13 90g %24
+    2026: n=5278 30g +%50 %17 90g %42
