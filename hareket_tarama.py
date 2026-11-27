@@ -34,13 +34,14 @@ def yaz(S,son_t):
     f=lambda x:f'{x:.6g}'
     dun=pd.Timestamp(son_t).date()
     L=[f'HAREKET BASI TARAMASI (bilgi, emir yok) - {dun} kapanisina kadar',
-       'Kural (27.11 testi): dipten +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); hedef giris +%50, stop yok (testte); coin basi en fazla %10.',
+       'Kural (27.11 testi): dipten +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.',
+       'Cikis (Ozan secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)',
        'KOMBI = haftalik LRC75 kesismeye yakin (testte en iyi grup: 1 yilda +%50 %90-93, 54 olay). Digerleri: ~%80, daha cok derin dusus.']
     yeni=[x for x in S if x['yeni']]; gor=[x for x in S if any(v[1]==dun for v in x['sev'].values())]
     acik=[x for x in S if not x['yeni'] and x not in gor and x['son_gecerli']>dun and any(v[1] is None for v in x['sev'].values())]
     L.append(f'\nOZET: yeni aday {len(yeni)} (kombi {sum(x["kombi"] for x in yeni)}) | bugun giris seviyesi gorulen {len(gor)} | bekleyen {len(acik)}')
     def sat(x):
-        sv=' | '.join(f"%{int(k*100)} {f(v[0])}{' GORULDU '+str(v[1]) if v[1] else ''} (hedef {f(v[0]*1.5)})" for k,v in x['sev'].items())
+        sv=' | '.join(f"%{int(k*100)} {f(v[0])}{' GORULDU '+str(v[1]) if v[1] else ''} (hedef {f(v[0]*1.5)}, koruma +%20 {f(v[0]*1.2)}, stop {f(v[0]*0.5)})" for k,v in x['sev'].items())
         return f"{'*KOMBI* ' if x['kombi'] else ''}{x['coin']}: mum {x['mum']} +%{x['art']*100:.0f} ({f(x['onceki'])}->{f(x['kapanis'])}), simdi {f(x['fiyat'])}, hLRC75 fark {x['fh']*100:+.1f}% | {sv} | gecerli {x['son_gecerli']}"
     for ad,lst in (('YENI ADAY (dunku mum)',yeni),('BUGUN GIRIS SEVIYESI GORULEN',gor),('BEKLEYEN (gecerlilik suruyor, en az bir seviye henuz gorulmedi)',acik)):
         L.append(f'\n--- {ad} ---'); L+= [sat(x) for x in sorted(lst,key=lambda x:(not x['kombi'],x['coin']))] or ['yok']
