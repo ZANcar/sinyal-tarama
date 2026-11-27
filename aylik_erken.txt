@@ -1,0 +1,31 @@
+AYLIK LRC20 ERKEN UYARI (bilgi, emir yok) - 2026-11 ayi | veri 2026-11-26 kapanisi
+Test (27.11): ay basi gereken yukselis <=0 -> o ay kesisme %100, 90 gunde +%50 %59 (ortalama %45) | <=%20 -> kesisme %95-100 | LRC19 turuncu -> LRC20 1-3 ayda %79 (cogu 1 ay sonra), yaniltma %10.
+Gereken tepe = bu ay icinde fiyatin en az gormesi gereken seviye (ay dibi daha asagi inerse daha da kolaylasir).
+
+OZET: kesin 6 | yakin (<=%20) 3 | LRC19 turuncu 11
+
+--- (1) BU AY KESISME KESIN (mevcut fiyat yetiyor) ---
+TNSR: fiyat 0.019 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %205 altinda)
+GPS: fiyat 0.00934 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %117 altinda)
+RARE: fiyat 0.01167 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %93 altinda)
+RED: fiyat 0.1027 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %86 altinda)
+BEL: fiyat 0.0835 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %21 altinda)
+AUCTION: fiyat 2.543 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %15 altinda)
+
+--- (2) KESISMEYE YAKIN (gereken yukselis <= %20) ---
+MANTA: fiyat 0.03576 | gereken tepe 0.0373162 (+%4)
+SSV: fiyat 2.72 | gereken tepe 3.18338 (+%17)
+TKO: fiyat 0.0406 | gereken tepe 0.0479769 (+%18)
+
+--- (3) LRC19 TURUNCU (biten ay), LRC20 henuz yesil -> genelde gelecek ay ---
+TNSR: fiyat 0.019 | bu ay LRC20 kesismesi KESIN
+GPS: fiyat 0.00934 | bu ay LRC20 kesismesi KESIN
+RARE: fiyat 0.01167 | bu ay LRC20 kesismesi KESIN
+RED: fiyat 0.1027 | bu ay LRC20 kesismesi KESIN
+BEL: fiyat 0.0835 | bu ay LRC20 kesismesi KESIN
+AUCTION: fiyat 2.543 | bu ay LRC20 kesismesi KESIN
+MANTA: fiyat 0.03576 | bu ay icin gereken tepe 0.0373162 (+%4)
+IOTA: fiyat 0.0323 | bu ay icin gereken tepe 0.0413 (+%28)
+WAXP: fiyat 0.00353 | bu ay icin gereken tepe 0.00511 (+%45)
+W: fiyat 0.00881 | bu ay icin gereken tepe 0.0163308 (+%85)
+GLMR: fiyat 0.006142 | bu ay icin gereken tepe 0.0120611 (+%96)
