@@ -34,7 +34,7 @@ def yaz(S,son_t):
     f=lambda x:f'{x:.6g}'
     dun=pd.Timestamp(son_t).date()
     L=[f'HAREKET BASI TARAMASI (bilgi, emir yok) - {dun} kapanisina kadar',
-       'Kural (27.11 testi; dibe yakinlik siniri 28.11'de %40): onceki kapanis 180 gun dibinin en fazla %40 ustunde, +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.',
+       'Kural (27.11 testi; dibe yakinlik siniri 28.11 itibariyla %40): onceki kapanis 180 gun dibinin en fazla %40 ustunde, +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.',
        'Cikis (Ozan secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)',
        'KOMBI = haftalik LRC75 kesismeye yakin (testte en iyi grup: 1 yilda +%50 %90-93, 54 olay). Digerleri: ~%80, daha cok derin dusus.']
     yeni=[x for x in S if x['yeni']]; gor=[x for x in S if any(v[1]==dun for v in x['sev'].values())]
