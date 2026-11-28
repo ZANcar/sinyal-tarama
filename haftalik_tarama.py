@@ -21,7 +21,7 @@ def tara(st,D):
             if not len(up): continue
             j=int(up[-1]); di=int(si[j])
             if n-1-di>213 or (dn>j).any(): continue        # son 7 ay icinde ve o zamandan beri yesil yok
-            yesil=((dn<j)&(dn>=j-pen)).any(); sar_ust=(SP[:,j]<pc[j]).sum()==0; har=pc[j]/pl[max(0,j-20):j+1].min()>=1.7
+            yesil=((dn<j)&(dn>=j-pen)).any(); sar_ust=(SP[:,j]<pc[j]).sum()==0; har=pc[j]/pl[max(0,j-20):j+1].min()>=(1.9 if kod=='M' else 1.7)   # hareketini yapmis sinir: haftalik %70, aylik %90 (28.11 testi, Ozan onayi)
             stt=0; gir=None; tet=None
             for k in range(di,n):
                 if stt==0:

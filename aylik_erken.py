@@ -24,7 +24,7 @@ def tara(st,D):
         kh,kl,kc=K.high.values,K.low.values,K.close.values; mi=len(K)
         SM=np.array([x for _,x in st._sar6(kh,kl,kc)])
         ilk_tur=len([x for x in list(u20)+list(d20) if x>=20])==0
-        yesil6=bool(((d20<mi)&(d20>=mi-6)).any()); sar_ust=bool((SM[:,-1]>kc[-1]).all()); hareket=kc[-1]/kl[max(0,mi-21):mi].min()>=1.7
+        yesil6=bool(((d20<mi)&(d20>=mi-6)).any()); sar_ust=bool((SM[:,-1]>kc[-1]).all()); hareket=kc[-1]/kl[max(0,mi-21):mi].min()>=1.9   # aylik sinir %90 (28.11 testi, Ozan onayi)
         if not (h20[-1]<l20[-1]): continue                    # LRC20 su an yesil durumda degilse atla
         a=lin_end(H,20); b=lin_end(L,20); gerek=H[-1]+(b-a)/W20; r=gerek/c-1
         lrc19=(len(kapali)-1) in set(up19.tolist())
@@ -36,7 +36,7 @@ def yaz(S,son_t,yeni_ay):
        'Test (27.11): ay basi gereken yukselis <=0 -> o ay kesisme %100, 90 gunde +%50 %59 (ortalama %45) | <=%20 -> kesisme %95-100 | LRC19 turuncu -> LRC20 1-3 ayda %79 (cogu 1 ay sonra), yaniltma %10.',
        'Gereken tepe = bu ay icinde fiyatin en az gormesi gereken seviye (ay dibi daha asagi inerse daha da kolaylasir).']
     vx=vix_satir(); L.append(vx.split(' | ')[0]+' | VIX>=20 testte en temiz grup (39 olumlu / 2 olumsuz, islem basi +%31)')
-    L.append('Isaretler (27.11 testi, E cikis kurali, islem basi): [HY]=hareketini yapmamis +%25.5 (140/16) | [KOMBI]=6 ayda yesil yok+aylik SAR ustte+HY +%26.4 (44/4) | [ILK]=coinin ilk LRC20 kesismesi +%21.8 (53/7) | filtresiz +%18.3 (208/53)')
+    L.append('Isaretler (27.11 testi, E cikis kurali, islem basi): [HY]=hareketini yapmamis (dipten <%90; 28.11 testi: aylik kombi <%90 islem basi +%27.7, 57/11) | [KOMBI]=6 ayda yesil yok+aylik SAR ustte+HY +%26.4 (44/4) | [ILK]=coinin ilk LRC20 kesismesi +%21.8 (53/7) | filtresiz +%18.3 (208/53)')
     if R.empty: return '\n'.join(L+['aday yok']),0
     R['isaret']=R.apply(lambda x:' '.join(t for t,v in (('[KOMBI]',x.kombi),('[HY]',x.hareket_yok),('[ILK]',x.ilk_tur)) if v),axis=1)
     a=R[R.r<=0].sort_values('r'); b=R[(R.r>0)&(R.r<=0.2)].sort_values('r'); c=R[R.lrc19].sort_values('r')

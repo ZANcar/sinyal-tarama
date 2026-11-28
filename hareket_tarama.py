@@ -1,5 +1,5 @@
 # BILGI AMACLI GUNLUK TARAMA (emir yok): "hareket basi + geri cekilme" (27.11.2026 testi)
-# Aday: kapanmis gunluk mum onceki kapanisa gore >= +%15, onceki kapanis son 180 gunun dibinin en fazla %30 ustunde,
+# Aday: kapanmis gunluk mum onceki kapanisa gore >= +%15, onceki kapanis son 180 gunun dibinin en fazla %40 ustunde (28.11),
 # ayni coinde son 10 gunde baska aday yok. KOMBI = o gun haftalik LRC75 cizgileri arasi fark 0..-%5 (kesismeye yakin, yesil taraf).
 # Giris seviyeleri: mumun %38 / %50 / %61 geri cekilmesi (onceki kapanis -> mum kapanisi). Gecerlilik 10 gun. Hedef: giris +%50.
 import numpy as np, pandas as pd
@@ -14,7 +14,7 @@ def tara(st,D):
         r1=np.r_[0,c[1:]/c[:-1]-1]; dip=pd.Series(l).rolling(180,min_periods=60).min().shift(1).values
         son_aday=-99
         for d in range(max(1,n-60),n):
-            if not (r1[d]>=0.15 and c[d-1]<=1.3*dip[d]): continue
+            if not (r1[d]>=0.15 and c[d-1]<=1.4*dip[d]): continue
             if d-son_aday<=10: son_aday=d; continue
             son_aday=d
             if n-1-d>10: continue
@@ -34,7 +34,7 @@ def yaz(S,son_t):
     f=lambda x:f'{x:.6g}'
     dun=pd.Timestamp(son_t).date()
     L=[f'HAREKET BASI TARAMASI (bilgi, emir yok) - {dun} kapanisina kadar',
-       'Kural (27.11 testi): dipten +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.',
+       'Kural (27.11 testi; dibe yakinlik siniri 28.11'de %40): onceki kapanis 180 gun dibinin en fazla %40 ustunde, +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.',
        'Cikis (Ozan secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)',
        'KOMBI = haftalik LRC75 kesismeye yakin (testte en iyi grup: 1 yilda +%50 %90-93, 54 olay). Digerleri: ~%80, daha cok derin dusus.']
     yeni=[x for x in S if x['yeni']]; gor=[x for x in S if any(v[1]==dun for v in x['sev'].values())]
