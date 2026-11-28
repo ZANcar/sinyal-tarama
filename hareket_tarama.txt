@@ -1,12 +1,14 @@
 HAREKET BASI TARAMASI (bilgi, emir yok) - 2026-11-27 kapanisina kadar
-Kural (27.11 testi): dipten +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.
+Kural (27.11 testi; dibe yakinlik siniri 28.11 itibariyla %40): onceki kapanis 180 gun dibinin en fazla %40 ustunde, +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.
 Cikis (Ozan secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)
 KOMBI = haftalik LRC75 kesismeye yakin (testte en iyi grup: 1 yilda +%50 %90-93, 54 olay). Digerleri: ~%80, daha cok derin dusus.
 
-OZET: yeni aday 2 (kombi 0) | bugun giris seviyesi gorulen 3 | bekleyen 4
+OZET: yeni aday 4 (kombi 0) | bugun giris seviyesi gorulen 3 | bekleyen 4
 
 --- YENI ADAY (dunku mum) ---
+ACE: mum 2026-11-27 +%34 (0.0738->0.0988), simdi 0.0988, hLRC75 fark +21.1% | %38 0.08925 (hedef 0.133875, koruma +%20 0.1071, stop 0.044625) | %50 0.0863 (hedef 0.12945, koruma +%20 0.10356, stop 0.04315) | %61 0.08335 (hedef 0.125025, koruma +%20 0.10002, stop 0.041675) | gecerli 2026-12-07
 HAEDAL: mum 2026-11-27 +%30 (0.01809->0.02357), simdi 0.02357, hLRC75 fark -29.6% | %38 0.0214766 (hedef 0.032215, koruma +%20 0.025772, stop 0.0107383) | %50 0.02083 (hedef 0.031245, koruma +%20 0.024996, stop 0.010415) | %61 0.0201834 (hedef 0.030275, koruma +%20 0.02422, stop 0.0100917) | gecerli 2026-12-07
+PORTAL: mum 2026-11-27 +%231 (0.01248->0.04128), simdi 0.04128, hLRC75 fark +7.9% | %38 0.0302784 (hedef 0.0454176, koruma +%20 0.0363341, stop 0.0151392) | %50 0.02688 (hedef 0.04032, koruma +%20 0.032256, stop 0.01344) | %61 0.0234816 (hedef 0.0352224, koruma +%20 0.0281779, stop 0.0117408) | gecerli 2026-12-07
 THE: mum 2026-11-27 +%19 (0.0254->0.0303), simdi 0.0303, hLRC75 fark -41.3% | %38 0.0284282 (hedef 0.0426423, koruma +%20 0.0341138, stop 0.0142141) | %50 0.02785 (hedef 0.041775, koruma +%20 0.03342, stop 0.013925) | %61 0.0272718 (hedef 0.0409077, koruma +%20 0.0327262, stop 0.0136359) | gecerli 2026-12-07
 
 --- BUGUN GIRIS SEVIYESI GORULEN ---
