@@ -15,7 +15,7 @@
 - **LRC kesişme:** linreg(high, n) ve linreg(low, n). **Mavi** bant = high, **kırmızı** bant = low.
   - **Turuncu** kesişme = crossover (mavi kırmızının üstüne geçer).
   - **Yeşil** kesişme = crossunder.
-  - Ana uzunluk LRC300. Haftalıkta 150/100 da kullanılır.
+  - Ana uzunluk LRC300. Haftalıkta 75/100 da kullanılır (30.11.2026'ya kadar 150/100).
 - **TSI 9/3 + LinReg10:** Renk, LinReg eğimiyle belirlenir. Bu mumun regresyon değeri bir önceki mumdan büyükse yeşil. Kritik sinyal kırmızıdan yeşile dönüş.
 - **SAR ortalaması** = üç SAR'ın ortalaması:
   - PSAR (0.02 / 0.02 / 0.2)
@@ -102,7 +102,7 @@ Taranan coinler: Binance'te işlem gören bütün spot USDT coinleri. Hariç tut
 Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve ETH yüklenir.
 
 **3.1 LRC sinyalleri (`scan_coin`):**
-- Uzunluklar: 4S → LRC300, 1G → LRC300, 1H → LRC150 ve LRC100. Haftalık mesajda LRC uzunluğu parantez içinde yazılır.
+- Uzunluklar: 4S → LRC300, 1G → LRC300, 1H → LRC75 ve LRC100 (30.11.2026 Ozan onayı; önceden LRC150/LRC100. Test: haftalık LONG + E kuralı LRC75 +50,1 / işlem başı +%9,1, LRC100 +37,1 / +%9,8, LRC150 +9,4 / +%3,6 ≈ taban). Haftalık mesajda LRC uzunluğu parantez içinde yazılır.
 - Kesişmenin rengi sınıflandırmada önemsiz. Sınıf (`sinif`, K=2):
   - **LONG:** İki bant da son 2 mumda yukarı yönlü + mavi > kırmızı + kapanış iki bandın da üstünde.
   - **SHORT:** Bunun tersi.

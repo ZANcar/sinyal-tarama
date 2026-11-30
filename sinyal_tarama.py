@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # GUNLUK SINYAL TARAYICI (sadece okur, emir GONDERMEZ, hesaba baglanmaz)
 # Senin elle her gun yaptigin taramayi otomatik yapar: 4S / 1G / 1H'de YENI olusan
-#   - LRC kesisme (YESIL = crossunder, TURUNCU = crossover; LRC 300, haftalikta 150 ve 100)
+#   - LRC kesisme (YESIL = crossunder, TURUNCU = crossover; LRC 300, haftalikta 75 ve 100 (30.11.2026: 150 -> 75, Ozan onayi))
 #   - SAR birlesme (AK SAR kodundaki: Parabolic = Moderate = Fast)
 # Parametreler AK SAR'dan AYNEN: Parabolic 0.02/0.02/0.2, Moderate 0.01/0.02/0.2, Fast 0.01/0.03/0.2, LRC 300.
 # Her sinyalin yanina Uludag'in baktigi kosullar BILGI olarak yazilir (onceki dusus, bant yonu, coklu kesisme,
@@ -25,7 +25,7 @@ except Exception:
 WINDOW_HOURS = 4             # son kac saatte kapanan mumlardaki sinyaller (4 saatte bir calisir: 4)
 TFS = ['4h', '1d', '1w']
 BARS = {'4h': 1500, '1d': 1000, '1w': 400}
-LENS = {'4h': [300], '1d': [300], '1w': [150, 100]}
+LENS = {'4h': [300], '1d': [300], '1w': [75, 100]}   # 30.11.2026 Ozan onayi: E kurali testi LONG LRC75 +50.1 (+%9.1), LRC100 +37.1 (+%9.8), LRC150 +9.4 (+%3.6, taban +%3.4)
 PRIOR_W = {'4h': 1000, '1d': 730, '1w': 208}
 TF_MS = {'4h': 4 * 3600 * 1000, '1d': 86400 * 1000, '1w': 7 * 86400 * 1000}
 TF_NAME = {'4h': '4 SAAT', '1d': 'GUNLUK', '1w': 'HAFTALIK'}
@@ -1058,7 +1058,7 @@ def fp(x):
 def fmt_p(r):
     s = f"[{TF_KISA[r['tf']]}] {r['sym']} {r['yon']}"
     if r['tf'] == '1w':
-        s += f" ({r['ad']})"          # haftalikta LRC150 / LRC100 hangisi oldugu (grafikte 300 gorunur)
+        s += f" ({r['ad']})"          # haftalikta LRC75 / LRC100 hangisi oldugu (grafikte 300 gorunur)
     kes = 'bu mum' if r['bars_ago'] == 0 else f"{r['bars_ago']} mum once"
     kes += f" @{fp(r['kapanis'])}"
     if r['durum'].startswith('TAKIP->'):
