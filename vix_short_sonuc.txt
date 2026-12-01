@@ -1,0 +1,18 @@
+COIN SHORT SINYALI + VIX/coin taze turuncu (son 90 gun, H LRC75 veya AY LRC20) | 578 coin, 4s veri
+Cikis: E aynasi (fiyat -%50 kar, -%20 gorulunce stop giris, +%50 stop). "once +%14/+%20": cikisa kadar fiyatin bu kadar yukselmesi (7x/5x likidasyon)
+4S VIX filtresi VAR  n=   10 | poz    3 neg    2 basabas    5 belirsiz   0 | TOPLAM    +0.5 | islem basi % +5.0 | once +%14 % 50 +%20 % 40
+4S VIX filtresi YOK  n=  242 | poz   40 neg   94 basabas   91 belirsiz  17 | TOPLAM   -27.0 | islem basi %-12.0 | once +%14 % 70 +%20 % 63
+4S HEPSI             n=  252 | poz   43 neg   96 basabas   96 belirsiz  17 | TOPLAM   -26.5 | islem basi %-11.3 | once +%14 % 69 +%20 % 62
+   filtreli yillara gore toplam: {2022: 0.5}
+G  VIX filtresi VAR  n=    6 | poz    2 neg    3 basabas    1 belirsiz   0 | TOPLAM    -0.5 | islem basi % -8.3 | once +%14 %100 +%20 %100
+G  VIX filtresi YOK  n=   52 | poz    5 neg   27 basabas   16 belirsiz   4 | TOPLAM   -11.0 | islem basi %-22.9 | once +%14 % 75 +%20 % 73
+G  HEPSI             n=   58 | poz    7 neg   30 basabas   17 belirsiz   4 | TOPLAM   -11.5 | islem basi %-21.3 | once +%14 % 78 +%20 % 76
+   filtreli yillara gore toplam: {2022: -0.5}
+H  VIX filtresi VAR  n=   15 | poz    1 neg    6 basabas    8 belirsiz   0 | TOPLAM    -2.5 | islem basi %-16.7 | once +%14 % 87 +%20 % 80
+H  VIX filtresi YOK  n=   65 | poz    6 neg   28 basabas   28 belirsiz   3 | TOPLAM   -11.0 | islem basi %-17.7 | once +%14 % 85 +%20 % 78
+H  HEPSI             n=   80 | poz    7 neg   34 basabas   36 belirsiz   3 | TOPLAM   -13.5 | islem basi %-17.5 | once +%14 % 85 +%20 % 79
+   filtreli yillara gore toplam: {2022: -2.5}
+AY VIX filtresi VAR  n=    3 | poz    1 neg    0 basabas    2 belirsiz   0 | TOPLAM    +0.5 | islem basi %+16.7 | once +%14 % 67 +%20 % 33
+AY VIX filtresi YOK  n=   16 | poz    1 neg    8 basabas    6 belirsiz   1 | TOPLAM    -3.5 | islem basi %-23.3 | once +%14 % 75 +%20 % 75
+AY HEPSI             n=   19 | poz    2 neg    8 basabas    8 belirsiz   1 | TOPLAM    -3.0 | islem basi %-16.7 | once +%14 % 74 +%20 % 68
+   filtreli yillara gore toplam: {2022: 0.5}
