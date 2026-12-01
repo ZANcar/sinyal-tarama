@@ -1,33 +1,25 @@
-AYLIK LRC20 ERKEN UYARI (bilgi, emir yok) - 2026-11 ayi | veri 2026-11-27 kapanisi
+AYLIK LRC20 ERKEN UYARI (bilgi, emir yok) - 2026-12 ayi | veri 2026-11-30 kapanisi
 Test (27.11): ay basi gereken yukselis <=0 -> o ay kesisme %100, 90 gunde +%50 %59 (ortalama %45) | <=%20 -> kesisme %95-100 | LRC19 turuncu -> LRC20 1-3 ayda %79 (cogu 1 ay sonra), yaniltma %10.
 Gereken tepe = bu ay icinde fiyatin en az gormesi gereken seviye (ay dibi daha asagi inerse daha da kolaylasir).
-VIX (CBOE): 26.8 (2026-11-26), 20 gun once 17.2 -> yukseliyor | VIX>=20 testte en temiz grup (39 olumlu / 2 olumsuz, islem basi +%31)
+VIX (CBOE): 23.8 (2026-11-27), 20 gun once 19.4 -> yukseliyor | VIX>=20 testte en temiz grup (39 olumlu / 2 olumsuz, islem basi +%31)
 Isaretler (27.11 testi, E cikis kurali, islem basi): [HY]=hareketini yapmamis (dipten <%90; 28.11 testi: aylik kombi <%90 islem basi +%27.7, 57/11) | [KOMBI]=6 ayda yesil yok+aylik SAR ustte+HY +%26.4 (44/4) | [ILK]=coinin ilk LRC20 kesismesi +%21.8 (53/7) | filtresiz +%18.3 (208/53)
 
-OZET: kesin 6 | yakin (<=%20) 3 | LRC19 turuncu 11
+OZET: kesin 3 | yakin (<=%20) 2 | LRC19 turuncu 7
 
 --- (1) BU AY KESISME KESIN (mevcut fiyat yetiyor) ---
-TNSR [HY]: fiyat 0.0195 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %202 altinda)
-GPS [KOMBI] [HY] [ILK]: fiyat 0.00942 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %117 altinda)
-RARE [HY]: fiyat 0.01147 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %93 altinda)
-RED [KOMBI] [HY] [ILK]: fiyat 0.1039 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %87 altinda)
-BEL [HY]: fiyat 0.0845 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %22 altinda)
-AUCTION [HY]: fiyat 2.72 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %21 altinda)
+IQ [HY]: fiyat 0.000601 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %45 altinda)
+WAXP [KOMBI] [HY]: fiyat 0.00333 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %34 altinda)
+STRAX [HY]: fiyat 0.00728 | mevcut fiyat bile yetiyor (gereken tepe fiyatin %26 altinda)
 
 --- (2) KESISMEYE YAKIN (gereken yukselis <= %20) ---
-MANTA [KOMBI] [HY] [ILK]: fiyat 0.03454 | gereken tepe 0.0373162 (+%8)
-TKO [HY]: fiyat 0.0422 | gereken tepe 0.0479769 (+%14)
-SSV [KOMBI] [HY]: fiyat 2.717 | gereken tepe 3.18338 (+%17)
+PUNDIX [HY]: fiyat 0.0743 | gereken tepe 0.0747154 (+%1)
+TRUMP [KOMBI] [HY] [ILK]: fiyat 0.747 | gereken tepe 0.814077 (+%9)
 
 --- (3) LRC19 TURUNCU (biten ay), LRC20 henuz yesil -> genelde gelecek ay ---
-TNSR [HY]: fiyat 0.0195 | bu ay LRC20 kesismesi KESIN
-GPS [KOMBI] [HY] [ILK]: fiyat 0.00942 | bu ay LRC20 kesismesi KESIN
-RARE [HY]: fiyat 0.01147 | bu ay LRC20 kesismesi KESIN
-RED [KOMBI] [HY] [ILK]: fiyat 0.1039 | bu ay LRC20 kesismesi KESIN
-BEL [HY]: fiyat 0.0845 | bu ay LRC20 kesismesi KESIN
-AUCTION [HY]: fiyat 2.72 | bu ay LRC20 kesismesi KESIN
-MANTA [KOMBI] [HY] [ILK]: fiyat 0.03454 | bu ay icin gereken tepe 0.0373162 (+%8)
-IOTA [HY]: fiyat 0.0326 | bu ay icin gereken tepe 0.0413 (+%27)
-WAXP [KOMBI] [HY]: fiyat 0.00351 | bu ay icin gereken tepe 0.00511 (+%46)
-W [HY]: fiyat 0.00922 | bu ay icin gereken tepe 0.0163308 (+%77)
-GLMR [KOMBI] [HY]: fiyat 0.006103 | bu ay icin gereken tepe 0.0120611 (+%98)
+IQ [HY]: fiyat 0.000601 | bu ay LRC20 kesismesi KESIN
+STRAX [HY]: fiyat 0.00728 | bu ay LRC20 kesismesi KESIN
+PUNDIX [HY]: fiyat 0.0743 | bu ay icin gereken tepe 0.0747154 (+%1)
+TRUMP [KOMBI] [HY] [ILK]: fiyat 0.747 | bu ay icin gereken tepe 0.814077 (+%9)
+ACT [ILK]: fiyat 0.007 | bu ay icin gereken tepe 0.0107308 (+%53)
+SUPER [HY]: fiyat 0.1156 | bu ay icin gereken tepe 0.199554 (+%73)
+GUN [KOMBI] [HY] [ILK]: fiyat 0.001463 | bu ay icin gereken tepe 0.005809 (+%297)
