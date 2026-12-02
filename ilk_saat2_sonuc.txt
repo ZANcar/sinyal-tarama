@@ -1,32 +1,32 @@
 GUN ICI: ilk saatte giris (1s kapanisi), hedef/stop/sure. Ayni mumda hedef ve stop varsa stop sayildi. Komisyon dahil degil.
-== TABAN rastgele n=21949 | 24s icinde +%10 gorme %7 +%20 %2 +%30 %1 | -%10 gorme %5
-   hedef%/stop%/saat 10_5_6    poz 10645 neg 10608 | TOPLAM   +10.3 | islem basi %+0.05
-   hedef%/stop%/saat 10_5_12   poz 10679 neg 10834 | TOPLAM   +19.2 | islem basi %+0.09
-   hedef%/stop%/saat 10_5_24   poz 10507 neg 11106 | TOPLAM   +33.1 | islem basi %+0.15
-   hedef%/stop%/saat 10_10_6   poz 10698 neg 10554 | TOPLAM   +10.7 | islem basi %+0.05
-   hedef%/stop%/saat 10_10_12  poz 10838 neg 10668 | TOPLAM   +22.2 | islem basi %+0.10
-   hedef%/stop%/saat 10_10_24  poz 10895 neg 10699 | TOPLAM   +38.5 | islem basi %+0.18
-   hedef%/stop%/saat 10_15_6   poz 10699 neg 10552 | TOPLAM   +10.2 | islem basi %+0.05
-   hedef%/stop%/saat 10_15_12  poz 10848 neg 10656 | TOPLAM   +20.5 | islem basi %+0.09
-   hedef%/stop%/saat 10_15_24  poz 10922 neg 10672 | TOPLAM   +34.3 | islem basi %+0.16
-   hedef%/stop%/saat 20_5_6    poz 10622 neg 10631 | TOPLAM    +7.6 | islem basi %+0.03
-   hedef%/stop%/saat 20_5_12   poz 10619 neg 10893 | TOPLAM   +14.0 | islem basi %+0.06
-   hedef%/stop%/saat 20_5_24   poz 10362 neg 11247 | TOPLAM   +26.2 | islem basi %+0.12
-   hedef%/stop%/saat 20_10_6   poz 10675 neg 10577 | TOPLAM    +7.6 | islem basi %+0.03
-   hedef%/stop%/saat 20_10_12  poz 10775 neg 10728 | TOPLAM   +16.3 | islem basi %+0.07
-   hedef%/stop%/saat 20_10_24  poz 10743 neg 10847 | TOPLAM   +29.8 | islem basi %+0.14
-   hedef%/stop%/saat 20_15_6   poz 10676 neg 10575 | TOPLAM    +7.2 | islem basi %+0.03
-   hedef%/stop%/saat 20_15_12  poz 10785 neg 10716 | TOPLAM   +14.5 | islem basi %+0.07
-   hedef%/stop%/saat 20_15_24  poz 10769 neg 10821 | TOPLAM   +25.1 | islem basi %+0.11
-   hedef%/stop%/saat 30_5_6    poz 10619 neg 10633 | TOPLAM    +4.8 | islem basi %+0.02
-   hedef%/stop%/saat 30_5_12   poz 10609 neg 10902 | TOPLAM   +10.3 | islem basi %+0.05
-   hedef%/stop%/saat 30_5_24   poz 10337 neg 11270 | TOPLAM   +19.6 | islem basi %+0.09
-   hedef%/stop%/saat 30_10_6   poz 10672 neg 10579 | TOPLAM    +4.7 | islem basi %+0.02
-   hedef%/stop%/saat 30_10_12  poz 10763 neg 10737 | TOPLAM   +12.1 | islem basi %+0.05
-   hedef%/stop%/saat 30_10_24  poz 10717 neg 10871 | TOPLAM   +22.7 | islem basi %+0.10
-   hedef%/stop%/saat 30_15_6   poz 10673 neg 10577 | TOPLAM    +4.2 | islem basi %+0.02
-   hedef%/stop%/saat 30_15_12  poz 10773 neg 10725 | TOPLAM   +10.3 | islem basi %+0.05
-   hedef%/stop%/saat 30_15_24  poz 10743 neg 10845 | TOPLAM   +18.3 | islem basi %+0.08
+== TABAN rastgele n=22219 | 24s icinde +%10 gorme %7 +%20 %2 +%30 %1 | -%10 gorme %4
+   hedef%/stop%/saat 10_5_6    poz 10663 neg 10871 | TOPLAM    +6.2 | islem basi %+0.03
+   hedef%/stop%/saat 10_5_12   poz 10720 neg 11021 | TOPLAM   +13.7 | islem basi %+0.06
+   hedef%/stop%/saat 10_5_24   poz 10705 neg 11197 | TOPLAM   +33.0 | islem basi %+0.15
+   hedef%/stop%/saat 10_10_6   poz 10708 neg 10823 | TOPLAM    +8.8 | islem basi %+0.04
+   hedef%/stop%/saat 10_10_12  poz 10868 neg 10871 | TOPLAM   +18.9 | islem basi %+0.09
+   hedef%/stop%/saat 10_10_24  poz 11060 neg 10830 | TOPLAM   +36.3 | islem basi %+0.16
+   hedef%/stop%/saat 10_15_6   poz 10713 neg 10818 | TOPLAM    +9.1 | islem basi %+0.04
+   hedef%/stop%/saat 10_15_12  poz 10885 neg 10854 | TOPLAM   +20.5 | islem basi %+0.09
+   hedef%/stop%/saat 10_15_24  poz 11102 neg 10786 | TOPLAM   +38.4 | islem basi %+0.17
+   hedef%/stop%/saat 20_5_6    poz 10644 neg 10887 | TOPLAM    +5.0 | islem basi %+0.02
+   hedef%/stop%/saat 20_5_12   poz 10669 neg 11067 | TOPLAM   +11.6 | islem basi %+0.05
+   hedef%/stop%/saat 20_5_24   poz 10593 neg 11303 | TOPLAM   +32.8 | islem basi %+0.15
+   hedef%/stop%/saat 20_10_6   poz 10686 neg 10842 | TOPLAM    +7.2 | islem basi %+0.03
+   hedef%/stop%/saat 20_10_12  poz 10815 neg 10919 | TOPLAM   +16.7 | islem basi %+0.07
+   hedef%/stop%/saat 20_10_24  poz 10944 neg 10940 | TOPLAM   +35.9 | islem basi %+0.16
+   hedef%/stop%/saat 20_15_6   poz 10691 neg 10837 | TOPLAM    +7.5 | islem basi %+0.03
+   hedef%/stop%/saat 20_15_12  poz 10831 neg 10903 | TOPLAM   +18.1 | islem basi %+0.08
+   hedef%/stop%/saat 20_15_24  poz 10982 neg 10900 | TOPLAM   +37.5 | islem basi %+0.17
+   hedef%/stop%/saat 30_5_6    poz 10639 neg 10891 | TOPLAM    +1.2 | islem basi %+0.01
+   hedef%/stop%/saat 30_5_12   poz 10660 neg 11075 | TOPLAM    +6.9 | islem basi %+0.03
+   hedef%/stop%/saat 30_5_24   poz 10568 neg 11327 | TOPLAM   +23.3 | islem basi %+0.10
+   hedef%/stop%/saat 30_10_6   poz 10681 neg 10846 | TOPLAM    +3.3 | islem basi %+0.01
+   hedef%/stop%/saat 30_10_12  poz 10805 neg 10928 | TOPLAM   +11.4 | islem basi %+0.05
+   hedef%/stop%/saat 30_10_24  poz 10914 neg 10968 | TOPLAM   +25.5 | islem basi %+0.11
+   hedef%/stop%/saat 30_15_6   poz 10685 neg 10842 | TOPLAM    +3.2 | islem basi %+0.01
+   hedef%/stop%/saat 30_15_12  poz 10820 neg 10913 | TOPLAM   +12.5 | islem basi %+0.06
+   hedef%/stop%/saat 30_15_24  poz 10951 neg 10929 | TOPLAM   +27.2 | islem basi %+0.12
 == OLAY +%5&5x n=6904 | 24s icinde +%10 gorme %32 +%20 %14 +%30 %8 | -%10 gorme %31
    hedef%/stop%/saat 10_5_6    poz  2333 neg  4536 | TOPLAM   -46.9 | islem basi %-0.68
    hedef%/stop%/saat 10_5_12   poz  2168 neg  4705 | TOPLAM   -46.7 | islem basi %-0.68
