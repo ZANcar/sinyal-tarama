@@ -36,7 +36,7 @@ def cikis(h,l,c,k,tp,sl):
     return np.nan, n-k
 def isle(sym):
     a=cek(sym)
-    if a is None: return [],[]
+    if a is None: return [],{}
     t,h,l,c,q=a.T; n=len(c)
     # 1) +%25 hareketleri
     M=[]; lo=l[0]; lo_i=0
@@ -78,7 +78,7 @@ with ThreadPoolExecutor(8) as ex: S=list(ex.map(isle,syms))
 M=pd.DataFrame([m for a,b in S for m in a],columns=['sym','t','saat','devam7g']); M.to_csv('hareket25_hareket.csv.gz',index=False)
 T={}
 for a,b in S:
-    for key,A in b.items():
+    for key,A in (b.items() if isinstance(b,dict) else []):
         B=T.setdefault(key,[0,0,0,0,0.0,[]]); B[0]+=A[0];B[1]+=A[1];B[2]+=A[2];B[3]+=A[3];B[4]+=A[4];B[5]+=A[5]
 out=[f'+%25 HAREKET SURESI (dip mumundan +%25 mumuna), {len(syms)} coin, 15dk, 2022+ | hareket sayisi {len(M)}']
 for s_,ad in ((0.25,'15 dk icinde'),(1,'1 saat'),(4,'4 saat'),(12,'12 saat'),(24,'1 gun'),(72,'3 gun'),(168,'1 hafta'),(720,'30 gun')):
