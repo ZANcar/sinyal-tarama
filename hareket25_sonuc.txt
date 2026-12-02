@@ -1,0 +1,58 @@
++%25 HAREKET SURESI (dip mumundan +%25 mumuna), 594 coin, 15dk, 2022+ | hareket sayisi 56062
+   15 dk icinde: % 10.2
+   1 saat      : % 15.4
+   4 saat      : % 23.6
+   12 saat     : % 34.3
+   1 gun       : % 45.2
+   3 gun       : % 66.0
+   1 hafta     : % 84.4
+   30 gun      : % 99.4
+   medyan 33.0 saat | +%25 sonrasi 7 gunde %25 daha yukselen %30
+   yillara gore medyan saat: {2022: 23.8, 2023: 59.8, 2024: 47.2, 2025: 24.2, 2026: 21.2}
+
+ERKEN YAKALAMA (24s dibinden +X% gecince giris, sure siniri yok; komisyon yok)
+TABAN rastgele         hedef+%15 stop-%5 n=  31222 poz    7995 neg   23088 belirsiz   139 | TOPLAM     +44.8 | islem basi %+0.14 | sure med 49.0s | yil: 2022:+0.2% 2023:+1.3% 2024:+0.3% 2025:-0.7% 2026:-0.3%
+TABAN rastgele         hedef+%15 stop-%10 n=  31222 poz   12827 neg   18152 belirsiz   243 | TOPLAM    +108.8 | islem basi %+0.35 | sure med 113.8s | yil: 2022:+0.6% 2023:+2.5% 2024:+0.8% 2025:-1.5% 2026:-0.3%
+TABAN rastgele         hedef+%15 stop-%15 n=  31222 poz   15705 neg   15168 belirsiz   349 | TOPLAM     +80.5 | islem basi %+0.26 | sure med 172.8s | yil: 2022:+0.7% 2023:+3.1% 2024:+0.8% 2025:-2.8% 2026:-0.1%
+TABAN rastgele         hedef+%20 stop-%5 n=  31222 poz    6528 neg   24543 belirsiz   151 | TOPLAM     +78.4 | islem basi %+0.25 | sure med 54.8s | yil: 2022:+0.2% 2023:+1.7% 2024:+0.5% 2025:-0.8% 2026:-0.2%
+TABAN rastgele         hedef+%20 stop-%10 n=  31222 poz   10888 neg   20071 belirsiz   263 | TOPLAM    +170.5 | islem basi %+0.55 | sure med 138.8s | yil: 2022:+0.6% 2023:+3.5% 2024:+1.2% 2025:-1.9% 2026:-0.1%
+TABAN rastgele         hedef+%20 stop-%15 n=  31222 poz   13642 neg   17202 belirsiz   378 | TOPLAM    +148.1 | islem basi %+0.48 | sure med 214.2s | yil: 2022:+0.7% 2023:+4.3% 2024:+1.3% 2025:-3.5% 2026:+0.1%
+TABAN rastgele         hedef+%25 stop-%5 n=  31222 poz    5512 neg   25551 belirsiz   159 | TOPLAM    +100.4 | islem basi %+0.32 | sure med 58.8s | yil: 2022:+0.2% 2023:+2.1% 2024:+0.7% 2025:-0.9% 2026:-0.2%
+TABAN rastgele         hedef+%25 stop-%10 n=  31222 poz    9454 neg   21488 belirsiz   280 | TOPLAM    +214.7 | islem basi %+0.69 | sure med 157.5s | yil: 2022:+0.5% 2023:+4.3% 2024:+1.4% 2025:-2.2% 2026:-0.1%
+TABAN rastgele         hedef+%25 stop-%15 n=  31222 poz   12050 neg   18769 belirsiz   403 | TOPLAM    +197.2 | islem basi %+0.64 | sure med 248.8s | yil: 2022:+0.5% 2023:+5.1% 2024:+1.8% 2025:-3.8% 2026:+0.2%
++%5 hacim kosulsuz     hedef+%15 stop-%5 n= 280468 poz   71140 neg  208483 belirsiz   845 | TOPLAM    +246.9 | islem basi %+0.09 | sure med 35.5s | yil: 2022:+0.2% 2023:+1.3% 2024:+0.5% 2025:-0.8% 2026:-0.4%
++%5 hacim kosulsuz     hedef+%15 stop-%10 n= 280468 poz  113031 neg  165882 belirsiz  1555 | TOPLAM    +366.5 | islem basi %+0.13 | sure med 87.2s | yil: 2022:+0.3% 2023:+2.6% 2024:+1.1% 2025:-2.0% 2026:-0.6%
++%5 hacim kosulsuz     hedef+%15 stop-%15 n= 280468 poz  139949 neg  138397 belirsiz  2122 | TOPLAM    +232.8 | islem basi %+0.08 | sure med 134.2s | yil: 2022:+0.4% 2023:+3.8% 2024:+1.3% 2025:-3.3% 2026:-0.6%
++%5 hacim kosulsuz     hedef+%20 stop-%5 n= 280468 poz   56932 neg  222594 belirsiz   942 | TOPLAM    +256.7 | islem basi %+0.09 | sure med 40.5s | yil: 2022:+0.1% 2023:+1.7% 2024:+0.6% 2025:-1.0% 2026:-0.5%
++%5 hacim kosulsuz     hedef+%20 stop-%10 n= 280468 poz   94255 neg  184485 belirsiz  1728 | TOPLAM    +402.5 | islem basi %+0.14 | sure med 107.5s | yil: 2022:+0.3% 2023:+3.4% 2024:+1.2% 2025:-2.5% 2026:-0.6%
++%5 hacim kosulsuz     hedef+%20 stop-%15 n= 280468 poz  120153 neg  157954 belirsiz  2361 | TOPLAM    +337.5 | islem basi %+0.12 | sure med 174.0s | yil: 2022:+0.5% 2023:+4.8% 2024:+1.6% 2025:-4.1% 2026:-0.6%
++%5 hacim kosulsuz     hedef+%25 stop-%5 n= 280468 poz   47505 neg  231956 belirsiz  1007 | TOPLAM    +278.5 | islem basi %+0.10 | sure med 43.5s | yil: 2022:+0.1% 2023:+2.0% 2024:+0.7% 2025:-1.2% 2026:-0.5%
++%5 hacim kosulsuz     hedef+%25 stop-%10 n= 280468 poz   80876 neg  197754 belirsiz  1838 | TOPLAM    +443.6 | islem basi %+0.16 | sure med 124.0s | yil: 2022:+0.2% 2023:+4.0% 2024:+1.3% 2025:-2.9% 2026:-0.7%
++%5 hacim kosulsuz     hedef+%25 stop-%15 n= 280468 poz  105372 neg  172551 belirsiz  2545 | TOPLAM    +460.4 | islem basi %+0.17 | sure med 208.0s | yil: 2022:+0.5% 2023:+5.6% 2024:+1.8% 2025:-4.7% 2026:-0.6%
++%5 hacim>=3x          hedef+%15 stop-%5 n= 161329 poz   42049 neg  118765 belirsiz   515 | TOPLAM    +369.1 | islem basi %+0.23 | sure med 34.5s | yil: 2022:+0.2% 2023:+1.5% 2024:+0.6% 2025:-0.7% 2026:-0.3%
++%5 hacim>=3x          hedef+%15 stop-%10 n= 161329 poz   66635 neg   93764 belirsiz   930 | TOPLAM    +618.9 | islem basi %+0.39 | sure med 90.8s | yil: 2022:+0.4% 2023:+2.9% 2024:+1.0% 2025:-1.7% 2026:-0.4%
++%5 hacim>=3x          hedef+%15 stop-%15 n= 161329 poz   82145 neg   77857 belirsiz  1327 | TOPLAM    +643.2 | islem basi %+0.40 | sure med 143.2s | yil: 2022:+0.4% 2023:+4.1% 2024:+1.4% 2025:-2.9% 2026:-0.3%
++%5 hacim>=3x          hedef+%20 stop-%5 n= 161329 poz   33923 neg  126824 belirsiz   582 | TOPLAM    +443.4 | islem basi %+0.28 | sure med 40.0s | yil: 2022:+0.2% 2023:+1.9% 2024:+0.7% 2025:-0.8% 2026:-0.4%
++%5 hacim>=3x          hedef+%20 stop-%10 n= 161329 poz   56009 neg  104282 belirsiz  1038 | TOPLAM    +773.6 | islem basi %+0.48 | sure med 111.5s | yil: 2022:+0.4% 2023:+3.8% 2024:+1.3% 2025:-2.1% 2026:-0.4%
++%5 hacim>=3x          hedef+%20 stop-%15 n= 161329 poz   71014 neg   88837 belirsiz  1478 | TOPLAM    +877.2 | islem basi %+0.55 | sure med 185.0s | yil: 2022:+0.5% 2023:+5.2% 2024:+1.8% 2025:-3.6% 2026:-0.3%
++%5 hacim>=3x          hedef+%25 stop-%5 n= 161329 poz   28476 neg  132236 belirsiz   617 | TOPLAM    +507.2 | islem basi %+0.32 | sure med 43.5s | yil: 2022:+0.2% 2023:+2.3% 2024:+0.8% 2025:-0.9% 2026:-0.4%
++%5 hacim>=3x          hedef+%25 stop-%10 n= 161329 poz   48393 neg  111833 belirsiz  1103 | TOPLAM    +915.0 | islem basi %+0.57 | sure med 128.2s | yil: 2022:+0.4% 2023:+4.5% 2024:+1.4% 2025:-2.4% 2026:-0.4%
++%5 hacim>=3x          hedef+%25 stop-%15 n= 161329 poz   62704 neg   97039 belirsiz  1586 | TOPLAM   +1120.1 | islem basi %+0.70 | sure med 219.8s | yil: 2022:+0.5% 2023:+6.1% 2024:+2.2% 2025:-4.1% 2026:-0.2%
++%10 hacim kosulsuz    hedef+%15 stop-%5 n= 103872 poz   25452 neg   78327 belirsiz    93 | TOPLAM     -98.6 | islem basi %-0.09 | sure med 16.8s | yil: 2022:-0.4% 2023:+0.1% 2024:+0.4% 2025:-0.3% 2026:-0.4%
++%10 hacim kosulsuz    hedef+%15 stop-%10 n= 103872 poz   42280 neg   61291 belirsiz   301 | TOPLAM    +212.9 | islem basi %+0.21 | sure med 56.2s | yil: 2022:-0.1% 2023:+1.6% 2024:+1.3% 2025:-1.0% 2026:-0.7%
++%10 hacim kosulsuz    hedef+%15 stop-%15 n= 103872 poz   52897 neg   50513 belirsiz   462 | TOPLAM    +357.6 | islem basi %+0.35 | sure med 98.2s | yil: 2022:+0.2% 2023:+3.1% 2024:+1.7% 2025:-2.1% 2026:-0.6%
++%10 hacim kosulsuz    hedef+%20 stop-%5 n= 103872 poz   20215 neg   83542 belirsiz   115 | TOPLAM    -134.1 | islem basi %-0.13 | sure med 19.0s | yil: 2022:-0.4% 2023:+0.2% 2024:+0.5% 2025:-0.5% 2026:-0.5%
++%10 hacim kosulsuz    hedef+%20 stop-%10 n= 103872 poz   35106 neg   68417 belirsiz   349 | TOPLAM    +179.5 | islem basi %+0.17 | sure med 71.2s | yil: 2022:-0.1% 2023:+2.1% 2024:+1.3% 2025:-1.4% 2026:-0.8%
++%10 hacim kosulsuz    hedef+%20 stop-%15 n= 103872 poz   45277 neg   58062 belirsiz   533 | TOPLAM    +346.1 | islem basi %+0.33 | sure med 128.2s | yil: 2022:+0.4% 2023:+3.9% 2024:+1.8% 2025:-2.8% 2026:-0.9%
++%10 hacim kosulsuz    hedef+%25 stop-%5 n= 103872 poz   16566 neg   87171 belirsiz   135 | TOPLAM    -217.1 | islem basi %-0.21 | sure med 20.5s | yil: 2022:-0.5% 2023:+0.3% 2024:+0.4% 2025:-0.7% 2026:-0.6%
++%10 hacim kosulsuz    hedef+%25 stop-%10 n= 103872 poz   29834 neg   73649 belirsiz   389 | TOPLAM     +93.6 | islem basi %+0.09 | sure med 82.5s | yil: 2022:-0.2% 2023:+2.5% 2024:+1.2% 2025:-1.8% 2026:-0.9%
++%10 hacim kosulsuz    hedef+%25 stop-%15 n= 103872 poz   39339 neg   63932 belirsiz   601 | TOPLAM    +244.9 | islem basi %+0.24 | sure med 153.0s | yil: 2022:+0.4% 2023:+4.3% 2024:+1.8% 2025:-3.4% 2026:-1.0%
++%10 hacim>=3x         hedef+%15 stop-%5 n=  78112 poz   18877 neg   59164 belirsiz    71 | TOPLAM    -126.7 | islem basi %-0.16 | sure med 14.2s | yil: 2022:-0.5% 2023:-0.0% 2024:+0.3% 2025:-0.3% 2026:-0.3%
++%10 hacim>=3x         hedef+%15 stop-%10 n=  78112 poz   31544 neg   46357 belirsiz   211 | TOPLAM     +95.9 | islem basi %+0.12 | sure med 52.5s | yil: 2022:-0.4% 2023:+1.5% 2024:+1.1% 2025:-0.8% 2026:-0.6%
++%10 hacim>=3x         hedef+%15 stop-%15 n=  78112 poz   39687 neg   38085 belirsiz   340 | TOPLAM    +240.3 | islem basi %+0.31 | sure med 97.0s | yil: 2022:-0.2% 2023:+2.9% 2024:+1.6% 2025:-1.8% 2026:-0.6%
++%10 hacim>=3x         hedef+%20 stop-%5 n=  78112 poz   14976 neg   63051 belirsiz    85 | TOPLAM    -157.4 | islem basi %-0.20 | sure med 16.2s | yil: 2022:-0.6% 2023:+0.1% 2024:+0.3% 2025:-0.4% 2026:-0.4%
++%10 hacim>=3x         hedef+%20 stop-%10 n=  78112 poz   26336 neg   51532 belirsiz   244 | TOPLAM    +114.0 | islem basi %+0.15 | sure med 66.8s | yil: 2022:-0.5% 2023:+2.0% 2024:+1.3% 2025:-1.2% 2026:-0.7%
++%10 hacim>=3x         hedef+%20 stop-%15 n=  78112 poz   34133 neg   43588 belirsiz   391 | TOPLAM    +288.4 | islem basi %+0.37 | sure med 126.5s | yil: 2022:-0.1% 2023:+3.7% 2024:+1.8% 2025:-2.4% 2026:-0.7%
++%10 hacim>=3x         hedef+%25 stop-%5 n=  78112 poz   12292 neg   65717 belirsiz   103 | TOPLAM    -212.9 | islem basi %-0.27 | sure med 17.5s | yil: 2022:-0.7% 2023:+0.2% 2024:+0.3% 2025:-0.6% 2026:-0.5%
++%10 hacim>=3x         hedef+%25 stop-%10 n=  78112 poz   22478 neg   55362 belirsiz   272 | TOPLAM     +83.3 | islem basi %+0.11 | sure med 77.5s | yil: 2022:-0.7% 2023:+2.4% 2024:+1.4% 2025:-1.5% 2026:-0.7%
++%10 hacim>=3x         hedef+%25 stop-%15 n=  78112 poz   29731 neg   47939 belirsiz   442 | TOPLAM    +241.9 | islem basi %+0.31 | sure med 151.8s | yil: 2022:-0.2% 2023:+4.2% 2024:+1.9% 2025:-2.9% 2026:-0.7%
