@@ -1,0 +1,8 @@
+TABAN (uyuyan rastgele saat)             n= 22330 | poz  7680 neg  4017 basabas  9280 belirsiz 1353 | TOPLAM  +1831.5 | islem basi % +8.7
+OLAY 1s>=+%5 & hacim>=5x                 n=  6918 | poz  2053 neg  1554 basabas  3083 belirsiz  228 | TOPLAM   +249.5 | islem basi % +3.7
+  1s>=+%8 & hacim>=10x                   n=  2334 | poz   651 neg   574 basabas  1019 belirsiz   90 | TOPLAM    +38.5 | islem basi % +1.7
+  1s>=+%8 & hacim>=20x                   n=  2055 | poz   560 neg   510 basabas   901 belirsiz   84 | TOPLAM    +25.0 | islem basi % +1.3
+  1s>=+%12 & hacim>=10x                  n=  1117 | poz   300 neg   299 basabas   471 belirsiz   47 | TOPLAM     +0.5 | islem basi % +0.0
+  1s>=+%12 & hacim>=20x                  n=  1060 | poz   281 neg   283 basabas   450 belirsiz   46 | TOPLAM     -1.0 | islem basi % -0.1
+  1s>=+%20 & hacim>=10x                  n=   427 | poz   100 neg   134 basabas   176 belirsiz   17 | TOPLAM    -17.0 | islem basi % -4.1
+  1s>=+%20 & hacim>=20x                  n=   423 | poz    98 neg   133 basabas   175 belirsiz   17 | TOPLAM    -17.5 | islem basi % -4.3
