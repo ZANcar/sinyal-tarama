@@ -1,0 +1,101 @@
+YAPISAL PENCERELERDE (kombi 135, erken uyari 392; 90 gun) HAREKET TETIGI | 15dk | komisyon yok
+kombi +%5 kosulsuz       E      n= 4021 poz  1976 neg   242 basabas 1709 belirsiz   94 | TOPLAM  +867.0 | islem basi %+22.08
+kombi +%5 kosulsuz       15_5   n= 4021 poz  1259 neg  2753 basabas    0 belirsiz    9 | TOPLAM   +51.2 | islem basi %+1.28
+kombi +%5 kosulsuz       15_10  n= 4021 poz  2029 neg  1975 basabas    0 belirsiz   17 | TOPLAM  +106.9 | islem basi %+2.67
+kombi +%5 kosulsuz       15_15  n= 4021 poz  2589 neg  1407 basabas    0 belirsiz   25 | TOPLAM  +177.3 | islem basi %+4.44
+kombi +%5 kosulsuz       20_5   n= 4021 poz  1083 neg  2929 basabas    0 belirsiz    9 | TOPLAM   +70.2 | islem basi %+1.75
+kombi +%5 kosulsuz       20_10  n= 4021 poz  1825 neg  2179 basabas    0 belirsiz   17 | TOPLAM  +147.1 | islem basi %+3.67
+kombi +%5 kosulsuz       20_15  n= 4021 poz  2400 neg  1596 basabas    0 belirsiz   25 | TOPLAM  +240.6 | islem basi %+6.02
+kombi +%5 kosulsuz       25_5   n= 4021 poz   963 neg  3049 basabas    0 belirsiz    9 | TOPLAM   +88.3 | islem basi %+2.20
+kombi +%5 kosulsuz       25_10  n= 4021 poz  1685 neg  2319 basabas    0 belirsiz   17 | TOPLAM  +189.3 | islem basi %+4.73
+kombi +%5 kosulsuz       25_15  n= 4021 poz  2273 neg  1723 basabas    0 belirsiz   25 | TOPLAM  +309.8 | islem basi %+7.75
+kombi +%5 hacim>=3x      E      n= 2522 poz  1266 neg   147 basabas 1040 belirsiz   69 | TOPLAM  +559.5 | islem basi %+22.81
+kombi +%5 hacim>=3x      15_5   n= 2522 poz   795 neg  1719 basabas    0 belirsiz    8 | TOPLAM   +33.3 | islem basi %+1.32
+kombi +%5 hacim>=3x      15_10  n= 2522 poz  1277 neg  1234 basabas    0 belirsiz   11 | TOPLAM   +68.1 | islem basi %+2.71
+kombi +%5 hacim>=3x      15_15  n= 2522 poz  1623 neg   882 basabas    0 belirsiz   17 | TOPLAM  +111.1 | islem basi %+4.44
+kombi +%5 hacim>=3x      20_5   n= 2522 poz   689 neg  1825 basabas    0 belirsiz    8 | TOPLAM   +46.6 | islem basi %+1.85
+kombi +%5 hacim>=3x      20_10  n= 2522 poz  1167 neg  1344 basabas    0 belirsiz   11 | TOPLAM   +99.0 | islem basi %+3.94
+kombi +%5 hacim>=3x      20_15  n= 2522 poz  1520 neg   985 basabas    0 belirsiz   17 | TOPLAM  +156.2 | islem basi %+6.24
+kombi +%5 hacim>=3x      25_5   n= 2522 poz   601 neg  1913 basabas    0 belirsiz    8 | TOPLAM   +54.6 | islem basi %+2.17
+kombi +%5 hacim>=3x      25_10  n= 2522 poz  1067 neg  1444 basabas    0 belirsiz   11 | TOPLAM  +122.3 | islem basi %+4.87
+kombi +%5 hacim>=3x      25_15  n= 2522 poz  1434 neg  1071 basabas    0 belirsiz   17 | TOPLAM  +197.8 | islem basi %+7.90
+kombi +%10 kosulsuz      E      n= 1573 poz   666 neg   121 basabas  759 belirsiz   27 | TOPLAM  +272.5 | islem basi %+17.63
+kombi +%10 kosulsuz      15_5   n= 1573 poz   437 neg  1135 basabas    0 belirsiz    1 | TOPLAM    +8.8 | islem basi %+0.56
+kombi +%10 kosulsuz      15_10  n= 1573 poz   735 neg   836 basabas    0 belirsiz    2 | TOPLAM   +26.7 | islem basi %+1.70
+kombi +%10 kosulsuz      15_15  n= 1573 poz   961 neg   609 basabas    0 belirsiz    3 | TOPLAM   +52.8 | islem basi %+3.36
+kombi +%10 kosulsuz      20_5   n= 1573 poz   360 neg  1212 basabas    0 belirsiz    1 | TOPLAM   +11.4 | islem basi %+0.73
+kombi +%10 kosulsuz      20_10  n= 1573 poz   655 neg   916 basabas    0 belirsiz    2 | TOPLAM   +39.4 | islem basi %+2.51
+kombi +%10 kosulsuz      20_15  n= 1573 poz   881 neg   689 basabas    0 belirsiz    3 | TOPLAM   +72.9 | islem basi %+4.64
+kombi +%10 kosulsuz      25_5   n= 1573 poz   307 neg  1265 basabas    0 belirsiz    1 | TOPLAM   +13.5 | islem basi %+0.86
+kombi +%10 kosulsuz      25_10  n= 1573 poz   582 neg   989 basabas    0 belirsiz    2 | TOPLAM   +46.6 | islem basi %+2.97
+kombi +%10 kosulsuz      25_15  n= 1573 poz   823 neg   747 basabas    0 belirsiz    3 | TOPLAM   +93.7 | islem basi %+5.97
+kombi +%10 hacim>=3x     E      n= 1228 poz   511 neg    99 basabas  596 belirsiz   22 | TOPLAM  +206.0 | islem basi %+17.08
+kombi +%10 hacim>=3x     15_5   n= 1228 poz   329 neg   898 basabas    0 belirsiz    1 | TOPLAM    +4.4 | islem basi %+0.36
+kombi +%10 hacim>=3x     15_10  n= 1228 poz   558 neg   668 basabas    0 belirsiz    2 | TOPLAM   +16.9 | islem basi %+1.38
+kombi +%10 hacim>=3x     15_15  n= 1228 poz   737 neg   488 basabas    0 belirsiz    3 | TOPLAM   +37.3 | islem basi %+3.05
+kombi +%10 hacim>=3x     20_5   n= 1228 poz   265 neg   962 basabas    0 belirsiz    1 | TOPLAM    +4.9 | islem basi %+0.40
+kombi +%10 hacim>=3x     20_10  n= 1228 poz   499 neg   727 basabas    0 belirsiz    2 | TOPLAM   +27.1 | islem basi %+2.21
+kombi +%10 hacim>=3x     20_15  n= 1228 poz   675 neg   550 basabas    0 belirsiz    3 | TOPLAM   +52.5 | islem basi %+4.29
+kombi +%10 hacim>=3x     25_5   n= 1228 poz   226 neg  1001 basabas    0 belirsiz    1 | TOPLAM    +6.5 | islem basi %+0.53
+kombi +%10 hacim>=3x     25_10  n= 1228 poz   437 neg   789 basabas    0 belirsiz    2 | TOPLAM   +30.4 | islem basi %+2.48
+kombi +%10 hacim>=3x     25_15  n= 1228 poz   628 neg   597 basabas    0 belirsiz    3 | TOPLAM   +67.4 | islem basi %+5.51
+kombi TABAN rastgele     E      n=10494 poz  5932 neg   489 basabas 3879 belirsiz  194 | TOPLAM +2721.5 | islem basi %+26.42
+kombi TABAN rastgele     15_5   n=10494 poz  3265 neg  7215 basabas    0 belirsiz   14 | TOPLAM  +129.0 | islem basi %+1.23
+kombi TABAN rastgele     15_10  n=10494 poz  5330 neg  5136 basabas    0 belirsiz   28 | TOPLAM  +285.9 | islem basi %+2.73
+kombi TABAN rastgele     15_15  n=10494 poz  6788 neg  3671 basabas    0 belirsiz   35 | TOPLAM  +467.5 | islem basi %+4.47
+kombi TABAN rastgele     20_5   n=10494 poz  2815 neg  7665 basabas    0 belirsiz   14 | TOPLAM  +179.8 | islem basi %+1.72
+kombi TABAN rastgele     20_10  n=10494 poz  4868 neg  5597 basabas    0 belirsiz   29 | TOPLAM  +413.9 | islem basi %+3.96
+kombi TABAN rastgele     20_15  n=10494 poz  6338 neg  4120 basabas    0 belirsiz   36 | TOPLAM  +649.6 | islem basi %+6.21
+kombi TABAN rastgele     25_5   n=10494 poz  2581 neg  7899 basabas    0 belirsiz   14 | TOPLAM  +250.3 | islem basi %+2.39
+kombi TABAN rastgele     25_10  n=10494 poz  4559 neg  5906 basabas    0 belirsiz   29 | TOPLAM  +549.2 | islem basi %+5.25
+kombi TABAN rastgele     25_15  n=10494 poz  6044 neg  4414 basabas    0 belirsiz   36 | TOPLAM  +848.9 | islem basi %+8.12
+erken +%5 kosulsuz       E      n=13572 poz  5336 neg  2111 basabas 5725 belirsiz  400 | TOPLAM +1612.5 | islem basi %+12.24
+erken +%5 kosulsuz       15_5   n=13572 poz  4297 neg  9275 basabas    0 belirsiz    0 | TOPLAM  +180.8 | islem basi %+1.33
+erken +%5 kosulsuz       15_10  n=13572 poz  6872 neg  6700 basabas    0 belirsiz    0 | TOPLAM  +360.8 | islem basi %+2.66
+erken +%5 kosulsuz       15_15  n=13572 poz  8534 neg  5038 basabas    0 belirsiz    0 | TOPLAM  +524.4 | islem basi %+3.86
+erken +%5 kosulsuz       20_5   n=13572 poz  3684 neg  9888 basabas    0 belirsiz    0 | TOPLAM  +242.4 | islem basi %+1.79
+erken +%5 kosulsuz       20_10  n=13572 poz  6148 neg  7424 basabas    0 belirsiz    0 | TOPLAM  +487.2 | islem basi %+3.59
+erken +%5 kosulsuz       20_15  n=13572 poz  7795 neg  5777 basabas    0 belirsiz    0 | TOPLAM  +692.5 | islem basi %+5.10
+erken +%5 kosulsuz       25_5   n=13572 poz  3276 neg 10296 basabas    0 belirsiz    0 | TOPLAM  +304.2 | islem basi %+2.24
+erken +%5 kosulsuz       25_10  n=13572 poz  5609 neg  7963 basabas    0 belirsiz    0 | TOPLAM  +606.0 | islem basi %+4.46
+erken +%5 kosulsuz       25_15  n=13572 poz  7212 neg  6360 basabas    0 belirsiz    0 | TOPLAM  +849.0 | islem basi %+6.26
+erken +%5 hacim>=3x      E      n= 8303 poz  3349 neg  1205 basabas 3518 belirsiz  231 | TOPLAM +1072.0 | islem basi %+13.28
+erken +%5 hacim>=3x      15_5   n= 8303 poz  2678 neg  5625 basabas    0 belirsiz    0 | TOPLAM  +120.4 | islem basi %+1.45
+erken +%5 hacim>=3x      15_10  n= 8303 poz  4331 neg  3972 basabas    0 belirsiz    0 | TOPLAM  +252.4 | islem basi %+3.04
+erken +%5 hacim>=3x      15_15  n= 8303 poz  5393 neg  2910 basabas    0 belirsiz    0 | TOPLAM  +372.4 | islem basi %+4.49
+erken +%5 hacim>=3x      20_5   n= 8303 poz  2329 neg  5974 basabas    0 belirsiz    0 | TOPLAM  +167.1 | islem basi %+2.01
+erken +%5 hacim>=3x      20_10  n= 8303 poz  3917 neg  4386 basabas    0 belirsiz    0 | TOPLAM  +344.8 | islem basi %+4.15
+erken +%5 hacim>=3x      20_15  n= 8303 poz  4971 neg  3332 basabas    0 belirsiz    0 | TOPLAM  +494.4 | islem basi %+5.95
+erken +%5 hacim>=3x      25_5   n= 8303 poz  2077 neg  6226 basabas    0 belirsiz    0 | TOPLAM  +207.9 | islem basi %+2.50
+erken +%5 hacim>=3x      25_10  n= 8303 poz  3596 neg  4707 basabas    0 belirsiz    0 | TOPLAM  +428.3 | islem basi %+5.16
+erken +%5 hacim>=3x      25_15  n= 8303 poz  4622 neg  3681 basabas    0 belirsiz    0 | TOPLAM  +603.4 | islem basi %+7.27
+erken +%10 kosulsuz      E      n= 4932 poz  1716 neg   859 basabas 2263 belirsiz   94 | TOPLAM  +428.5 | islem basi %+8.86
+erken +%10 kosulsuz      15_5   n= 4932 poz  1306 neg  3626 basabas    0 belirsiz    0 | TOPLAM   +14.6 | islem basi %+0.30
+erken +%10 kosulsuz      15_10  n= 4932 poz  2290 neg  2642 basabas    0 belirsiz    0 | TOPLAM   +79.3 | islem basi %+1.61
+erken +%10 kosulsuz      15_15  n= 4932 poz  2950 neg  1982 basabas    0 belirsiz    0 | TOPLAM  +145.2 | islem basi %+2.94
+erken +%10 kosulsuz      20_5   n= 4932 poz  1051 neg  3881 basabas    0 belirsiz    0 | TOPLAM   +16.2 | islem basi %+0.33
+erken +%10 kosulsuz      20_10  n= 4932 poz  1983 neg  2949 basabas    0 belirsiz    0 | TOPLAM  +101.7 | islem basi %+2.06
+erken +%10 kosulsuz      20_15  n= 4932 poz  2638 neg  2294 basabas    0 belirsiz    0 | TOPLAM  +183.5 | islem basi %+3.72
+erken +%10 kosulsuz      25_5   n= 4932 poz   873 neg  4059 basabas    0 belirsiz    0 | TOPLAM   +15.3 | islem basi %+0.31
+erken +%10 kosulsuz      25_10  n= 4932 poz  1754 neg  3178 basabas    0 belirsiz    0 | TOPLAM  +120.7 | islem basi %+2.45
+erken +%10 kosulsuz      25_15  n= 4932 poz  2384 neg  2548 basabas    0 belirsiz    0 | TOPLAM  +213.8 | islem basi %+4.33
+erken +%10 hacim>=3x     E      n= 3805 poz  1356 neg   640 basabas 1728 belirsiz   81 | TOPLAM  +358.0 | islem basi %+9.61
+erken +%10 hacim>=3x     15_5   n= 3805 poz   977 neg  2828 basabas    0 belirsiz    0 | TOPLAM    +5.1 | islem basi %+0.14
+erken +%10 hacim>=3x     15_10  n= 3805 poz  1742 neg  2063 basabas    0 belirsiz    0 | TOPLAM   +55.0 | islem basi %+1.45
+erken +%10 hacim>=3x     15_15  n= 3805 poz  2270 neg  1535 basabas    0 belirsiz    0 | TOPLAM  +110.2 | islem basi %+2.90
+erken +%10 hacim>=3x     20_5   n= 3805 poz   793 neg  3012 basabas    0 belirsiz    0 | TOPLAM    +8.0 | islem basi %+0.21
+erken +%10 hacim>=3x     20_10  n= 3805 poz  1523 neg  2282 basabas    0 belirsiz    0 | TOPLAM   +76.4 | islem basi %+2.01
+erken +%10 hacim>=3x     20_15  n= 3805 poz  2038 neg  1767 basabas    0 belirsiz    0 | TOPLAM  +142.6 | islem basi %+3.75
+erken +%10 hacim>=3x     25_5   n= 3805 poz   666 neg  3139 basabas    0 belirsiz    0 | TOPLAM    +9.6 | islem basi %+0.25
+erken +%10 hacim>=3x     25_10  n= 3805 poz  1365 neg  2440 basabas    0 belirsiz    0 | TOPLAM   +97.2 | islem basi %+2.56
+erken +%10 hacim>=3x     25_15  n= 3805 poz  1863 neg  1942 basabas    0 belirsiz    0 | TOPLAM  +174.4 | islem basi %+4.58
+erken TABAN rastgele     E      n=31783 poz 14168 neg  4191 basabas 12463 belirsiz  961 | TOPLAM +4988.5 | islem basi %+16.18
+erken TABAN rastgele     15_5   n=31783 poz 10579 neg 21204 basabas    0 belirsiz    0 | TOPLAM  +526.6 | islem basi %+1.66
+erken TABAN rastgele     15_10  n=31783 poz 16846 neg 14937 basabas    0 belirsiz    0 | TOPLAM +1033.2 | islem basi %+3.25
+erken TABAN rastgele     15_15  n=31783 poz 20672 neg 11111 basabas    0 belirsiz    0 | TOPLAM +1434.1 | islem basi %+4.51
+erken TABAN rastgele     20_5   n=31783 poz  9256 neg 22527 basabas    0 belirsiz    0 | TOPLAM  +724.8 | islem basi %+2.28
+erken TABAN rastgele     20_10  n=31783 poz 15383 neg 16400 basabas    0 belirsiz    0 | TOPLAM +1436.6 | islem basi %+4.52
+erken TABAN rastgele     20_15  n=31783 poz 19180 neg 12603 basabas    0 belirsiz    0 | TOPLAM +1945.6 | islem basi %+6.12
+erken TABAN rastgele     25_5   n=31783 poz  8459 neg 23324 basabas    0 belirsiz    0 | TOPLAM  +948.5 | islem basi %+2.98
+erken TABAN rastgele     25_10  n=31783 poz 14267 neg 17516 basabas    0 belirsiz    0 | TOPLAM +1815.1 | islem basi %+5.71
+erken TABAN rastgele     25_15  n=31783 poz 17949 neg 13834 basabas    0 belirsiz    0 | TOPLAM +2412.2 | islem basi %+7.59
