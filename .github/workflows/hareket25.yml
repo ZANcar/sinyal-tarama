@@ -1,0 +1,28 @@
+name: Hareket25 (tek seferlik)
+on:
+  push:
+    branches: [analiz]
+    paths: ['h25_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          git fetch origin main veri
+          git show origin/main:sinyal_tarama.py > st_main.py
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz
+      - run: python hareket25.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp hareket25_sonuc.txt hareket25_hareket.csv.gz /tmp/
+          for i in 1 2 3 4 5; do
+            git fetch origin veri && git checkout -f -B veri origin/veri && cp /tmp/hareket25_sonuc.txt /tmp/hareket25_hareket.csv.gz . && git add hareket25_sonuc.txt hareket25_hareket.csv.gz && git commit -m "hareket25 $(date -u +%F)" && git push origin veri && break
+            sleep 10
+          done
