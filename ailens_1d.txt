@@ -1,0 +1,19 @@
+=====AILENS 1d=====
+AI AGENT LENS varsayilan ayarlar - 1d - 559 coin (Binance spot, tum gecmis)
+durum: + = karla kapandi, - = zararla kapandi, ? = hala acik (belirsiz). R = stop mesafesi (1.5 ATR).
+HEPSI          n= 16598 | +  4275  - 11901  ? 422 | kazanma %26.4 | toplam R brut   +1022.0  komisyonlu    +871.1 | islem basi R +0.062 / net +0.052 | toplam %(kaldiracsiz, tek pozisyon toplami) +3554
+LONG           n=  6789 | +  1880  -  4892  ?  17 | kazanma %27.8 | toplam R brut    +785.0  komisyonlu    +715.8 | islem basi R +0.116 / net +0.105 | toplam %(kaldiracsiz, tek pozisyon toplami) +6155
+SHORT          n=  9809 | +  2395  -  7009  ? 405 | kazanma %25.5 | toplam R brut    +236.9  komisyonlu    +155.3 | islem basi R +0.024 / net +0.016 | toplam %(kaldiracsiz, tek pozisyon toplami) -2601
+cikis turu: stop=9508, T1 sonrasi stop=1925, T2 (+3R)=3987, ters sinyal=756, acik=422
+T1 (+1.5R) goren islemlerin orani: %39.4  | ortalama stop mesafesi %16.77
+YIL bazinda (giris yili):
+2018           n=    47 | +    14  -    32  ?   1 | kazanma %30.4 | toplam R brut     +12.8  komisyonlu     +12.4 | islem basi R +0.272 / net +0.264 | toplam %(kaldiracsiz, tek pozisyon toplami) +27
+2019           n=   201 | +    47  -   153  ?   1 | kazanma %23.5 | toplam R brut     -21.0  komisyonlu     -22.8 | islem basi R -0.104 / net -0.113 | toplam %(kaldiracsiz, tek pozisyon toplami) -547
+2020           n=   913 | +   250  -   660  ?   3 | kazanma %27.5 | toplam R brut     +87.0  komisyonlu     +79.6 | islem basi R +0.095 / net +0.087 | toplam %(kaldiracsiz, tek pozisyon toplami) -904
+2021           n=  1892 | +   586  -  1305  ?   1 | kazanma %31.0 | toplam R brut    +450.5  komisyonlu    +436.8 | islem basi R +0.238 / net +0.231 | toplam %(kaldiracsiz, tek pozisyon toplami) +4438
+2022           n=  1897 | +   433  -  1452  ?  12 | kazanma %23.0 | toplam R brut    -263.9  komisyonlu    -277.8 | islem basi R -0.139 / net -0.146 | toplam %(kaldiracsiz, tek pozisyon toplami) -8239
+2023           n=  2751 | +   639  -  2108  ?   4 | kazanma %23.3 | toplam R brut    -217.8  komisyonlu    -246.6 | islem basi R -0.079 / net -0.090 | toplam %(kaldiracsiz, tek pozisyon toplami) -3997
+2024           n=  3670 | +   964  -  2684  ?  22 | kazanma %26.4 | toplam R brut    +226.5  komisyonlu    +195.2 | islem basi R +0.062 / net +0.053 | toplam %(kaldiracsiz, tek pozisyon toplami) -1306
+2025           n=  2934 | +   832  -  2057  ?  45 | kazanma %28.8 | toplam R brut    +340.4  komisyonlu    +317.7 | islem basi R +0.116 / net +0.108 | toplam %(kaldiracsiz, tek pozisyon toplami) +9417
+2026           n=  2293 | +   510  -  1450  ? 333 | kazanma %26.0 | toplam R brut    +407.4  komisyonlu    +376.7 | islem basi R +0.178 / net +0.164 | toplam %(kaldiracsiz, tek pozisyon toplami) +4666
+=====SON 1d=====
