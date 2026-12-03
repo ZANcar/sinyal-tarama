@@ -15,3 +15,12 @@ SEI: mum 2026-11-26 +%16 (0.03328->0.03872), simdi 0.03521, hLRC75 fark -25.0% |
 --- BEKLEYEN (gecerlilik suruyor, en az bir seviye henuz gorulmedi) ---
 *KOMBI* SSV: mum 2026-11-25 +%50 (1.542->2.318), simdi 2.156, hLRC75 fark -3.3% | %38 2.02157 (hedef 3.03235, koruma +%20 2.42588, stop 1.01078) | %50 1.93 (hedef 2.895, koruma +%20 2.316, stop 0.965) | %61 1.83843 (hedef 2.75765, koruma +%20 2.20612, stop 0.919216) | gecerli 2026-12-05
 EUL: mum 2026-11-30 +%92 (0.687->1.32), simdi 1.016, hLRC75 fark -37.7% | %38 1.07819 GORULDU 2026-12-01 (hedef 1.61729, koruma +%20 1.29383, stop 0.539097) | %50 1.0035 GORULDU 2026-12-01 (hedef 1.50525, koruma +%20 1.2042, stop 0.50175) | %61 0.928806 (hedef 1.39321, koruma +%20 1.11457, stop 0.464403) | gecerli 2026-12-10
+
+##### 2G LRC300 TURUNCU + HAREKETINI YAPMAMIS (bilgi, emir yok) #####
+Test (03.12, tum gecmis, E kurali): 896 sinyal, 367 poz / 109 neg / 345 basabas, islem basi +%15.7. Giris: kesisme mumunun kapanisi. 2G mum hizasi TradingView ile farkli olabilir (dogrulamadim).
+--- YENI (son kapanan 2G mum) (0) ---
+yok
+--- Son 10 gun (3) ---
+HIVE: kesisme 2026-11-28 kapanis 0.034, simdi 0.0335 (-1%), dipten x1.05 | hedef 0.051 · koruma 0.0408 · stop 0.017 | acik
+PORTAL: kesisme 2026-11-28 kapanis 0.01493, simdi 0.01259 (-16%), dipten x1.33 | hedef 0.022395 · koruma 0.017916 · stop 0.007465 | acik
+RARE: kesisme 2026-11-24 kapanis 0.01226, simdi 0.01124 (-8%), dipten x1.49 | hedef 0.01839 · koruma 0.014712 · stop 0.00613 | acik
