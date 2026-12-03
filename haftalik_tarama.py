@@ -68,9 +68,52 @@ def yaz(R,son_t):
             durum=(f'GIRIS OLUSTU {r.giris} @{f(r.g_fiyat)}' if r.giris else ('tetik var, geri cekilme bekleniyor' if r.tetik else 'tetik yok (gunluk SAR\'lar henuz alta donmedi)'))
             L.append(f"{'*' if r.kombi else ' '} {r.coin:10s} kesisme {r.kesisme} @{f(r.k_fiyat)} | simdi {f(r.fiyat)} ({r.degisim*100:+.0f}%) | {durum} | mum yarisi {f(r.mum_yarisi)} | h.SAR {f(r.h_sar)} | pencere {r.pencere_sonu}"+f" | {r.ref_tip}e gore +%30 {f(r.h30)}{'[OK]' if r.ok30 else ''} +%50 {f(r.h50)}{'[OK]' if r.ok50 else ''} tepeden-%35 {f(r.cik35)}"+(f" | eksik: {', '.join(eksik)}" if eksik else ''))
     return '\n'.join(L)
+
+# ALTTAN YANA ATAN SAR + TSI YESIL (haftalik) - bilgi satiri, 03.12.2026 Ozan onayi.
+# Kural: kapanan haftada 6 haftalik SAR'dan biri yatay kaldi (yana atti) ve fiyatin altinda; haftalik TSI(9,3) LinReg10 yukselen (yesil).
+# Giris tetigi: SONRAKI hafta bu haftanin tepesi kirilirsa. Test (03.12, tum gecmis, E kurali): 973 islem, 369 poz / 207 neg, islem basi +%8,7;
+# son 2 yil +%4,7 (ayni donem rastgele -%2,5); 2019-2021'de rastgeleden zayif. Yardimci sinyal, kombi kadar guclu degil.
+def yana_tsi(st,D):
+    son_t=D.tarih.max(); bar=pd.Timedelta(days=1); A=[]; T=[]
+    ema=lambda a,n: pd.Series(a).ewm(span=n,adjust=False).mean().values
+    for s,g in D.groupby('sym'):
+        if s in BAD: continue
+        B=g.set_index('tarih').sort_index()[['high','low','close']]
+        if B.index[-1]<son_t-pd.Timedelta(days=3) or len(B)<200: continue
+        P=donem(B,'W-SUN',bar); ph,pl,pc=(P[x].values.astype(float) for x in ('high','low','close')); n=len(pc)
+        if n<30: continue
+        pcd=np.diff(pc,prepend=pc[0])
+        with np.errstate(all='ignore'): tsi=ema(ema(pcd,9),3)/ema(ema(np.abs(pcd),9),3)
+        L=pd.Series(tsi).rolling(10).apply(lambda y:np.polyval(np.polyfit(np.arange(10),y,1),9),raw=True).values
+        SW=np.array([v for _,v in st._sar6(ph,pl,pc)])
+        def kosul(j):
+            lv=[x[j] for x in SW if x[j]==x[j-1] and x[j]<pl[j]]
+            return (max(lv) if lv and L[j]>L[j-1] else None)
+        fiyat=B.close.iloc[-1]
+        lv=kosul(n-1)
+        if lv is not None: A.append(dict(coin=s[:-4],hafta=P.index[-1].end_time.date(),tetik=ph[-1],sar=lv,fiyat=fiyat))
+        lv2=kosul(n-2)
+        if lv2 is not None: T.append(dict(coin=s[:-4],tetik=ph[-2],kirildi=bool(ph[-1]>ph[-2]),sar=lv2,fiyat=fiyat))
+    return A,T
+def yaz_yana(A,T):
+    f=lambda x:f'{x:.6g}'
+    L=['\n##### ALTTAN YANA ATAN SAR + TSI YESIL (haftalik, bilgi, emir yok) #####',
+       'Giris: SONRAKI hafta bu haftanin tepesi (tetik) kirilirsa. Cikis E: tetik x1.5 hedef, x1.2 gorulunce stop girise, x0.5 stop (alternatif stop: yana atan SAR altı).',
+       'Test 03.12: 973 islem 369 poz/207 neg, islem basi +%8,7; son 2 yil +%4,7 (rastgele -%2,5). Yardimci sinyal; haftalik kombi kadar guclu degil.',
+       f'--- Bu hafta olusan ({len(A)}): gelecek hafta tetik bekleniyor ---']
+    L+=[f"{a['coin']}: tetik {f(a['tetik'])} (simdi {f(a['fiyat'])}, {(a['tetik']/a['fiyat']-1)*100:+.0f}%) | yana atan SAR {f(a['sar'])} | hedef {f(a['tetik']*1.5)} · koruma {f(a['tetik']*1.2)} · stop {f(a['tetik']*0.5)}" for a in sorted(A,key=lambda a:a['tetik']/a['fiyat'])][:25] or ['yok']
+    if len(A)>25: L.append(f'... ve {len(A)-25} coin daha')
+    k=[t for t in T if t['kirildi']]
+    L.append(f'--- Gecen hafta olusan, bu hafta TETIK KIRILAN ({len(k)}) ---')
+    L+=[f"{t['coin']}: tetik {f(t['tetik'])} kirildi, simdi {f(t['fiyat'])} | yana atan SAR {f(t['sar'])}" for t in k][:25] or ['yok']
+    return '\n'.join(L)
 if __name__=='__main__':
     import st_main as st
     D=pd.read_csv('gunluk.csv.gz',parse_dates=['tarih']); Y=pd.read_csv('gunluk_son.csv.gz',parse_dates=['tarih']); Y=Y[~Y.acik]
     D=pd.concat([D[['sym','tarih','high','low','close']],Y[['sym','tarih','high','low','close']]]).drop_duplicates(['sym','tarih'],keep='last')
     D=D[D.sym.isin(Y.sym.unique())]
-    R,t=tara(st,D); R.to_csv('haftalik_tarama.csv',index=False); open('haftalik_tarama.txt','w').write(yaz(R,t)); print(len(R))
+    R,t=tara(st,D); R.to_csv('haftalik_tarama.csv',index=False); txt=yaz(R,t)
+    try:
+        A,T=yana_tsi(st,D); txt+='\n'+yaz_yana(A,T)
+    except Exception as e: txt+=f'\nYana atan bolumu hata: {e}'
+    open('haftalik_tarama.txt','w').write(txt); print(len(R))
