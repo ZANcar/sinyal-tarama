@@ -46,9 +46,47 @@ def yaz(S,son_t):
     for ad,lst in (('YENI ADAY (dunku mum)',yeni),('BUGUN GIRIS SEVIYESI GORULEN',gor),('BEKLEYEN (gecerlilik suruyor, en az bir seviye henuz gorulmedi)',acik)):
         L.append(f'\n--- {ad} ---'); L+= [sat(x) for x in sorted(lst,key=lambda x:(not x['kombi'],x['coin']))] or ['yok']
     return '\n'.join(L), len(yeni)+len(gor)
+
+# 2G LRC300 TURUNCU + HAREKETINI YAPMAMIS (03.12.2026 testi, Ozan onayi): 2 gunluk mum (epoch hizali), LRC300 turuncu kesisme,
+# kesisme mumunda kapanis / son 21 mumun dibi < 1.7. Testte (tum gecmis, E kurali): 896 sinyal, 367 poz / 109 neg / 345 basabas, toplam +129, islem basi +%15.7.
+def tara2g(st,D):
+    son_t=D.tarih.max(); S=[]
+    for s,g in D.groupby('sym'):
+        if s in BAD: continue
+        g=g.set_index('tarih').sort_index()[['high','low','close']]
+        if len(g)<620 or g.index[-1]<son_t-pd.Timedelta(days=2): continue
+        P=g.resample('2D',origin='epoch').agg({'high':'max','low':'min','close':'last'}).dropna()
+        P=P[P.index+pd.Timedelta(days=1)<=g.index[-1]]
+        if len(P)<320: continue
+        ph,pl,pc=P.high.values,P.low.values,P.close.values; n=len(pc)
+        hi,lo,up,dn=st.lrc(ph,pl,300)
+        for j in up:
+            if j<n-5: continue                         # son 5 mum (10 gun)
+            if (dn>j).any(): continue                  # sonra yesil olduysa gecersiz
+            har=pc[j]/pl[max(0,j-20):j+1].min()
+            if har>=1.7: continue
+            fy=pc[j]; sonra=g[g.index>P.index[j]+pd.Timedelta(days=1)]
+            S.append(dict(coin=s[:-4],tarih=(P.index[j]+pd.Timedelta(days=1)).date(),fy=fy,fiyat=g.close.iloc[-1],har=har,yeni=(j==n-1),
+                          hedef_gor=bool((sonra.high>=fy*1.5).any()),kor_gor=bool((sonra.high>=fy*1.2).any()),stop_gor=bool((sonra.low<=fy*0.5).any())))
+    return S
+def yaz2g(S):
+    f=lambda x:f'{x:.6g}'
+    L=['\n##### 2G LRC300 TURUNCU + HAREKETINI YAPMAMIS (bilgi, emir yok) #####',
+       'Test (03.12, tum gecmis, E kurali): 896 sinyal, 367 poz / 109 neg / 345 basabas, islem basi +%15.7. Giris: kesisme mumunun kapanisi. 2G mum hizasi TradingView ile farkli olabilir (dogrulamadim).']
+    yeni=[x for x in S if x['yeni']]; eski=[x for x in S if not x['yeni']]
+    def sat(x):
+        dur='HEDEF GORULDU' if x['hedef_gor'] else ('koruma gorudu: stop giriste' if x['kor_gor'] else ('STOP' if x['stop_gor'] else 'acik'))
+        return f"{x['coin']}: kesisme {x['tarih']} kapanis {f(x['fy'])}, simdi {f(x['fiyat'])} ({(x['fiyat']/x['fy']-1)*100:+.0f}%), dipten x{x['har']:.2f} | hedef {f(x['fy']*1.5)} · koruma {f(x['fy']*1.2)} · stop {f(x['fy']*0.5)} | {dur}"
+    L.append(f'--- YENI (son kapanan 2G mum) ({len(yeni)}) ---'); L+=[sat(x) for x in sorted(yeni,key=lambda x:x['coin'])] or ['yok']
+    L.append(f'--- Son 10 gun ({len(eski)}) ---'); L+=[sat(x) for x in sorted(eski,key=lambda x:x['tarih'],reverse=True)] or ['yok']
+    return '\n'.join(L), len(yeni)
 if __name__=='__main__':
     import st_main as st
     D=pd.read_csv('gunluk.csv.gz',parse_dates=['tarih']); Y=pd.read_csv('gunluk_son.csv.gz',parse_dates=['tarih']); Y=Y[~Y.acik]
     D=pd.concat([D[['sym','tarih','high','low','close']],Y[['sym','tarih','high','low','close']]]).drop_duplicates(['sym','tarih'],keep='last')
     D=D[D.sym.isin(Y.sym.unique())]
-    S,t=tara(st,D); txt,k=yaz(S,t); open('hareket_tarama.txt','w').write(txt); print(txt)
+    S,t=tara(st,D); txt,k=yaz(S,t)
+    try:
+        txt2,k2=yaz2g(tara2g(st,D)); txt+='\n'+txt2
+    except Exception as e: txt+=f'\n2G bolumu hata: {e}'
+    open('hareket_tarama.txt','w').write(txt); print(txt)
