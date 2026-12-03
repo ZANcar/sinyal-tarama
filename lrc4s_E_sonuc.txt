@@ -1,0 +1,32 @@
+4 SAAT LRC300 LONG sinyali (saatlik tarama kosulu) -> E kurali. 578 coin, Binance spot 4s, tum gecmis. Sure siniri yok.
+A = +%50 hedef (+%20 gorulunce stop girise), stop -%50 | B = +%20 hedef, stop -%50 | belirsiz = hala acik
+
+SINYAL (tumu) A +%50         n=  593 | poz   219 neg   117 basabas  229 belirsiz   28 | TOPLAM    +53.5 | islem basi % +9.5
+SINYAL (tumu) B +%20         n=  593 | poz   454 neg   111 basabas    0 belirsiz   28 | TOPLAM    +35.3 | islem basi % +6.2
+                             sure medyan gun: A 29  B 22
+  turuncu kesisme A +%50     n=  593 | poz   219 neg   117 basabas  229 belirsiz   28 | TOPLAM    +53.5 | islem basi % +9.5
+  turuncu kesisme B +%20     n=  593 | poz   454 neg   111 basabas    0 belirsiz   28 | TOPLAM    +35.3 | islem basi % +6.2
+                             sure medyan gun: A 29  B 22
+  yesil kesisme A +%50       n=    0 | poz     0 neg     0 basabas    0 belirsiz    0 | TOPLAM     +0.0 | islem basi % +nan
+  yesil kesisme B +%20       n=    0 | poz     0 neg     0 basabas    0 belirsiz    0 | TOPLAM     +0.0 | islem basi % +nan
+                             sure medyan gun: A nan  B nan
+RASTGELE A +%50              n=17340 | poz  4953 neg  4345 basabas 6936 belirsiz 1106 | TOPLAM   +358.0 | islem basi % +2.2
+RASTGELE B +%20              n=17340 | poz 12054 neg  4205 basabas    0 belirsiz 1081 | TOPLAM   +308.3 | islem basi % +1.9
+                             sure medyan gun: A 31  B 22
+
+Son 2 yil (2025-2026):
+SINYAL A +%50                n=  254 | poz    48 neg    81 basabas   98 belirsiz   27 | TOPLAM    -14.9 | islem basi % -6.6
+SINYAL B +%20                n=  254 | poz   150 neg    77 basabas    0 belirsiz   27 | TOPLAM     -8.5 | islem basi % -3.7
+RASTGELE A +%50              n= 8062 | poz  1681 neg  2378 basabas 3100 belirsiz  903 | TOPLAM   -316.8 | islem basi % -4.4
+RASTGELE B +%20              n= 8062 | poz  4876 neg  2296 basabas    0 belirsiz  890 | TOPLAM   -172.8 | islem basi % -2.4
+
+Yillara gore SINYAL (poz/neg toplam) A | B:
+2018: A 1/0 +0.5 | B 2/0 +0.4   rastgele A islem basi %-15.3 B %-9.4
+2019: A 1/1 +0.0 | B 5/1 +0.5   rastgele A islem basi %+6.7 B %+4.0
+2020: A 32/1 +16.0 | B 53/0 +10.6   rastgele A islem basi %+15.7 B %+12.5
+2021: A 53/3 +25.0 | B 79/3 +14.3   rastgele A islem basi %+7.4 B %+3.1
+2022: A 33/18 +8.0 | B 53/17 +2.1   rastgele A islem basi %-0.2 B %+0.4
+2023: A 35/7 +14.0 | B 74/7 +11.3   rastgele A islem basi %+15.2 B %+12.3
+2024: A 16/6 +5.0 | B 38/6 +4.6   rastgele A islem basi %+5.7 B %+3.2
+2025: A 19/48 -13.7 | B 58/46 -11.4   rastgele A islem basi %-13.7 B %-10.7
+2026: A 29/33 -1.2 | B 92/31 +2.9   rastgele A islem basi %+3.3 B %+4.5
