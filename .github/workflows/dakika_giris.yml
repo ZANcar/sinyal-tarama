@@ -1,0 +1,28 @@
+name: Dakika giris (tek seferlik)
+on:
+  push:
+    branches: [analiz]
+    paths: ['dk_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          git fetch origin main veri
+          git show origin/main:sinyal_tarama.py > st_main.py
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz
+      - run: python dakika_giris.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp dakika_giris_sonuc.txt dakika_giris.csv.gz /tmp/
+          for i in 1 2 3 4 5; do
+            git fetch origin veri && git checkout -f -B veri origin/veri && cp /tmp/dakika_giris_sonuc.txt /tmp/dakika_giris.csv.gz . && git add dakika_giris_sonuc.txt dakika_giris.csv.gz && git commit -m "dakika giris $(date -u +%F)" && git push origin veri && break
+            sleep 10
+          done
