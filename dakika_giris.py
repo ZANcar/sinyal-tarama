@@ -45,7 +45,7 @@ def isle(row):
         P=M.resample(f'{n}min').agg({'high':'max','low':'min','close':'last'}).dropna()
         hi,lo,up,dn=st.lrc(P.high.values,P.low.values,300)
         bas=P.index.searchsorted(t0)
-        cand=[j for j in up if j>=bas and j>=300]
+        cand=[int(j) for j in np.sort(np.r_[up,dn]) if j>=bas and j>=300]
         if cand:
             j=cand[0]; tg=P.index[j]+pd.Timedelta(minutes=n); fy=P.close.iloc[j]
             d[f'E_{n}dk']=yol(tg,fy); d[f'bekle_{n}dk_saat']=(tg-t0).total_seconds()/3600; d[f'fark_{n}dk']=fy/fy0-1
@@ -55,12 +55,12 @@ with ThreadPoolExecutor(8) as ex: R=pd.DataFrame([x for x in ex.map(isle,S.itert
 R.to_csv('dakika_giris.csv.gz',index=False)
 def sat(p,ad,n_tum):
     return f"{ad:22s} islem {p.notna().sum():4d}/{n_tum} | poz {(p>0).sum():4d} neg {(p<0).sum():4d} basabas {(p==0).sum():4d} | TOPLAM {p.sum():+7.1f} | islem basi %{p.mean()*100:+5.1f}"
-out=['DAKIKA LRC300 TURUNCU ILE GIRIS ZAMANLAMASI (sinyalden sonra 3 gun icinde ilk turuncu kesisme). Ayni sinyaller, E kurali, komisyon yok.',
+out=['DAKIKA LRC300 KESISME (RENK AYRIMI YOK) ILE GIRIS ZAMANLAMASI (sinyalden sonra 3 gun icinde ilk kesisme, turuncu veya yesil). Ayni sinyaller, E kurali, komisyon yok.',
      'Not: kesisme olmayan sinyalde islem yok (sayilmaz). "fark" = giris fiyati / sinyal anindaki fiyat.']
 for s_ in ('kombi','erken','2G'):
     x=R[R.set==s_]; out.append(f'\n== {s_} ({len(x)} sinyal) ==')
     out.append(sat(x.E_sinyal,'Sinyal aninda giris',len(x)))
     for n in (2,3,4,5):
-        c=f'E_{n}dk'; out.append(sat(x[c],f'{n}dk turuncu bekle',len(x))+f" | bekleme med {x[f'bekle_{n}dk_saat'].median():.1f}s | fiyat farki med %{x[f'fark_{n}dk'].median()*100:+.1f}")
+        c=f'E_{n}dk'; out.append(sat(x[c],f'{n}dk kesisme bekle',len(x))+f" | bekleme med {x[f'bekle_{n}dk_saat'].median():.1f}s | fiyat farki med %{x[f'fark_{n}dk'].median()*100:+.1f}")
         y=x[x[c].notna()]; out.append(sat(y.E_sinyal,f'  ayni sinyaller, aninda',len(y)))
 open('dakika_giris_sonuc.txt','w').write('\n'.join(out)+'\n'); print('\n'.join(out))
