@@ -55,7 +55,7 @@ def tara2g(st,D):
         if s in BAD: continue
         g=g.set_index('tarih').sort_index()[['high','low','close']]
         if len(g)<620 or g.index[-1]<son_t-pd.Timedelta(days=2): continue
-        P=g.resample('2D',origin='epoch').agg({'high':'max','low':'min','close':'last'}).dropna()
+        P=g.resample('48h',origin='epoch').agg({'high':'max','low':'min','close':'last'}).dropna()
         P=P[P.index+pd.Timedelta(days=1)<=g.index[-1]]
         if len(P)<320: continue
         ph,pl,pc=P.high.values,P.low.values,P.close.values; n=len(pc)
