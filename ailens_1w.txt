@@ -1,0 +1,16 @@
+=====AILENS 1w=====
+AI AGENT LENS varsayilan ayarlar - 1w - 196 coin (Binance spot, tum gecmis)
+durum: + = karla kapandi, - = zararla kapandi, ? = hala acik (belirsiz). R = stop mesafesi (1.5 ATR).
+HEPSI          n=   561 | +    51  -   337  ? 173 | kazanma %13.1 | toplam R brut     +34.1  komisyonlu     +32.4 | islem basi R +0.061 / net +0.058 | toplam %(kaldiracsiz, tek pozisyon toplami) +2316
+LONG           n=   211 | +    49  -   159  ?   3 | kazanma %23.6 | toplam R brut      -9.7  komisyonlu     -10.7 | islem basi R -0.046 / net -0.051 | toplam %(kaldiracsiz, tek pozisyon toplami) -733
+SHORT          n=   350 | +     2  -   178  ? 170 | kazanma % 1.1 | toplam R brut     +43.9  komisyonlu     +43.1 | islem basi R +0.125 / net +0.123 | toplam %(kaldiracsiz, tek pozisyon toplami) +3049
+cikis turu: stop=291, T1 sonrasi stop=34, T2 (+3R)=49, ters sinyal=14, acik=173
+T1 (+1.5R) goren islemlerin orani: %28.3  | ortalama stop mesafesi %43.49
+YIL bazinda (giris yili):
+2021           n=     1 | +     0  -     1  ?   0 | kazanma % 0.0 | toplam R brut      -1.0  komisyonlu      -1.0 | islem basi R -1.000 / net -1.005 | toplam %(kaldiracsiz, tek pozisyon toplami) -22
+2022           n=    21 | +     2  -    18  ?   1 | kazanma %10.0 | toplam R brut     -14.3  komisyonlu     -14.3 | islem basi R -0.679 / net -0.682 | toplam %(kaldiracsiz, tek pozisyon toplami) -747
+2023           n=    61 | +    17  -    43  ?   1 | kazanma %28.3 | toplam R brut     +10.2  komisyonlu      +9.9 | islem basi R +0.167 / net +0.163 | toplam %(kaldiracsiz, tek pozisyon toplami) -145
+2024           n=   188 | +    22  -   153  ?  13 | kazanma %12.6 | toplam R brut     -63.2  komisyonlu     -63.9 | islem basi R -0.336 / net -0.340 | toplam %(kaldiracsiz, tek pozisyon toplami) -2642
+2025           n=   215 | +     5  -    89  ? 121 | kazanma % 5.3 | toplam R brut     +90.7  komisyonlu     +90.2 | islem basi R +0.422 / net +0.420 | toplam %(kaldiracsiz, tek pozisyon toplami) +5295
+2026           n=    75 | +     5  -    33  ?  37 | kazanma %13.2 | toplam R brut     +11.8  komisyonlu     +11.5 | islem basi R +0.157 / net +0.154 | toplam %(kaldiracsiz, tek pozisyon toplami) +576
+=====SON 1w=====
