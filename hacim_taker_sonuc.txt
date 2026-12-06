@@ -1,0 +1,18 @@
+1DK HACIM >= MCAP %5 OLAYLARI: AGRESIF ALIM PAYINA GORE SONRAKI FIYAT (06.12.2026). 193 olay. Kural yok; olay dakikasi kapanisindan itibaren fiyat degisimi.
+Olay dakikasinda agresif alim payi: ortalama %44 (%50 = alim ve satim esit)
+
+== OLAY DAKIKASI agresif alim payi ==
+alim %0-40:  63 olay | 5dk 23/32 ort %-1.6 | 1sa 23/39 ort %-1.9 | 1gun 25/38 ort %+3.6 | 7gun 11/52 ort %-7.9 | 30gun 13/50 ort %-16.9
+alim %40-50:  41 olay | 5dk 15/20 ort %-1.0 | 1sa 12/29 ort %-3.3 | 1gun 15/26 ort %-6.7 | 7gun 14/27 ort %-10.7 | 30gun 11/30 ort %-18.4
+alim %50-60:  53 olay | 5dk 25/27 ort %-0.3 | 1sa 18/35 ort %-2.0 | 1gun 15/37 ort %-3.7 | 7gun 10/42 ort %-8.9 | 30gun 14/38 ort %-13.7
+alim %60-70:  22 olay | 5dk 7/15 ort %-0.9 | 1sa 6/15 ort %-5.5 | 1gun 3/19 ort %-13.4 | 7gun 7/15 ort %-11.2 | 30gun 3/19 ort %-17.8
+alim %70-100:  14 olay | 5dk 8/4 ort %+2.5 | 1sa 5/9 ort %-3.0 | 1gun 4/10 ort %-10.6 | 7gun 3/10 ort %-13.4 | 30gun 3/10 ort %-18.8
+
+== OLAYDAN ONCEKI 60 DK agresif alim payi ==
+alim %0-40:  37 olay | 5dk 11/20 ort %-3.4 | 1sa 12/25 ort %-3.3 | 1gun 15/22 ort %-1.3 | 7gun 7/30 ort %-8.8 | 30gun 11/26 ort %-14.2
+alim %40-50:  67 olay | 5dk 25/34 ort %-0.1 | 1sa 19/48 ort %-1.9 | 1gun 24/43 ort %+2.7 | 7gun 17/50 ort %-6.2 | 30gun 12/55 ort %-13.8
+alim %50-60:  67 olay | 5dk 32/33 ort %+0.2 | 1sa 27/38 ort %-2.2 | 1gun 18/48 ort %-9.8 | 7gun 16/50 ort %-13.3 | 30gun 16/50 ort %-20.2
+alim %60-70:  16 olay | 5dk 7/9 ort %-1.9 | 1sa 5/11 ort %-5.9 | 1gun 5/11 ort %-2.1 | 7gun 4/11 ort %-4.0 | 30gun 5/10 ort %-10.9
+alim %70-100:   6 olay | 5dk 3/2 ort %+2.0 | 1sa 1/5 ort %-6.2 | 1gun 0/6 ort %-21.6 | 7gun 1/5 ort %-23.0 | 30gun 0/6 ort %-37.4
+
+(x/y = yukari/asagi sayisi)
