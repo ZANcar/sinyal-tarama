@@ -1,0 +1,29 @@
+name: Taker alim payi testi (tek seferlik, Ozan 06.12.2026)
+on:
+  push:
+    branches: [analiz]
+    paths: ['htak_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.ref == 'refs/heads/analiz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          git fetch origin main veri
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz; git show origin/veri:hacim_mcap_dk.csv.gz > hacim_mcap_dk.csv.gz
+      - run: python hacim_taker.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp hacim_taker_sonuc.txt hacim_taker.csv.gz /tmp/
+          git checkout -f -B veri origin/veri
+          cp /tmp/hacim_taker_sonuc.txt /tmp/hacim_taker.csv.gz .
+          git add hacim_taker_sonuc.txt hacim_taker.csv.gz; git commit -m "hacim taker test $(date -u +%F)"; git push origin veri
