@@ -1,0 +1,17 @@
+ANLIK AL-SAT (06.12.2026): giris = 1dk hacim >= mcap %5 + agresif alim >= %60. 36 olay (26 coin), Binance spot 1 saniyelik veri.
+Cikis = giristen sonraki tepeden %2 / %3 geri gelince. Sure siniri yok. Komisyon DAHIL DEGIL (vadeli taker gidis-donus ~%0,1).
+
+== A) olay dakikasinin kapanisinda gir ==
+  tepeden %2: poz 12 neg 24 basabas 0 | TOPLAM %-18.8 | islem basi %-0.52 | komisyon sonrasi islem basi %-0.62 | sure medyan 10 sn | gorulen tepe medyan %+0.9
+     en iyi %+4.2, en kotu %-2.0
+  tepeden %3: poz 9 neg 27 basabas 0 | TOPLAM %-22.7 | islem basi %-0.63 | komisyon sonrasi islem basi %-0.73 | sure medyan 20 sn | gorulen tepe medyan %+1.4
+     en iyi %+8.3, en kotu %-3.0
+
+== B) 1 saniyede esik asildigi anda gir ==
+   esik asilan saniye: dakikanin medyan 46. saniyesi; o anki fiyat onceki dakika kapanisina gore medyan %+6.0
+  tepeden %2: poz 19 neg 17 basabas 0 | TOPLAM %+20.6 | islem basi %+0.57 | komisyon sonrasi islem basi %+0.47 | sure medyan 8 sn | gorulen tepe medyan %+2.2
+     en iyi %+9.0, en kotu %-2.1
+  tepeden %3: poz 17 neg 19 basabas 0 | TOPLAM %+23.1 | islem basi %+0.64 | komisyon sonrasi islem basi %+0.54 | sure medyan 14 sn | gorulen tepe medyan %+2.7
+     en iyi %+19.5, en kotu %-3.0
+
+Olay bazinda (B, %2): AI 2026-10-29 %-1.0, ALLO 2026-08-14 %+0.1, ALPINE 2025-05-06 %+0.3, ALPINE 2025-08-15 %+3.9, ALPINE 2025-08-17 %-1.6, ALPINE 2025-11-04 %-1.2, ASR 2022-11-25 %-2.0, ASR 2025-05-06 %-0.6, BMT 2026-08-30 %-1.2, DODO 2026-10-08 %-1.7, GTC 2026-10-12 %+1.2, HAEDAL 2026-10-27 %-1.4, HAEDAL 2026-11-27 %+2.2, HEI 2025-10-15 %-2.0, HOLO 2026-09-12 %-1.4, HOME 2026-08-04 %+0.8, JUV 2025-02-14 %+5.5, KERNEL 2025-10-28 %-0.8, MMT 2026-08-10 %-1.4, MUBARAK 2025-04-14 %+2.2, NOM 2026-10-29 %+1.1, OG 2022-03-13 %-2.0, OG 2025-05-12 %+5.5, OPG 2026-08-28 %+1.7, OPN 2026-07-13 %+1.7, RIF 2022-11-28 %+9.0, SCR 2026-09-01 %-2.1, THE 2026-09-16 %-1.2, THE 2026-09-17 %+1.9, TOWNS 2026-10-29 %+0.2, TRB 2022-11-29 %+1.5, TREE 2025-08-28 %+4.1, TREE 2026-07-17 %+0.4, TREE 2026-09-12 %-0.5, TREE 2026-10-24 %+1.1, ZKP 2026-09-04 %-1.7
