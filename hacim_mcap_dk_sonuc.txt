@@ -1,0 +1,32 @@
+1 DAKIKADA HACIM >= MCAP %5 (06.12.2026). 377 coin, Binance spot, tum gecmis (gunluk hacim verisi 2026-11-28 e kadar).
+Aday gun 65481 -> 1dk olayi olan coin-gun 193 (79 coin). mcap = onceki dakika kapanisi x 22.11 arzi (yaklasik).
+
+Olay dakikasinin kendi mumu: ort %+6.2 (yesil %47) | olaydan onceki 60 dk: ort %+10.5, +%5 ustu olan %31
+
+== HEPSI (193 olay, 79 coin) ==
+5dk: yukari 78 asagi 98 ort %-0.7 | 15dk: yukari 75 asagi 110 ort %-1.2 | 60dk: yukari 64 asagi 127 ort %-2.7 | 240dk: yukari 62 asagi 129 ort %-3.6
+1gun: yukari 62 asagi 130 ort %-3.6 | 7gun: yukari 45 asagi 146 ort %-9.5 | 30gun: yukari 44 asagi 147 ort %-16.6 | 30 gunde +%50 goren %13
+
+== <20M (86 olay, 28 coin) ==
+5dk: yukari 41 asagi 37 ort %+0.5 | 15dk: yukari 34 asagi 46 ort %-0.1 | 60dk: yukari 28 asagi 57 ort %-2.1 | 240dk: yukari 26 asagi 59 ort %-1.9
+1gun: yukari 21 asagi 64 ort %-3.6 | 7gun: yukari 20 asagi 64 ort %-5.8 | 30gun: yukari 25 asagi 59 ort %-12.8 | 30 gunde +%50 goren %12
+
+== 20-50M (69 olay, 37 coin) ==
+5dk: yukari 23 asagi 40 ort %-2.1 | 15dk: yukari 25 asagi 42 ort %-2.3 | 60dk: yukari 26 asagi 42 ort %-3.2 | 240dk: yukari 22 asagi 46 ort %-5.5
+1gun: yukari 25 asagi 44 ort %-7.7 | 7gun: yukari 14 asagi 55 ort %-15.7 | 30gun: yukari 11 asagi 58 ort %-19.8 | 30 gunde +%50 goren %14
+
+== 50-100M (27 olay, 19 coin) ==
+5dk: yukari 9 asagi 15 ort %-1.9 | 15dk: yukari 10 asagi 17 ort %-3.2 | 60dk: yukari 5 asagi 22 ort %-6.4 | 240dk: yukari 8 asagi 19 ort %-6.1
+1gun: yukari 12 asagi 15 ort %+7.0 | 7gun: yukari 10 asagi 17 ort %-2.2 | 30gun: yukari 8 asagi 19 ort %-14.4 | 30 gunde +%50 goren %22
+
+== >100M (11 olay, 10 coin) ==
+5dk: yukari 5 asagi 6 ort %+1.6 | 15dk: yukari 6 asagi 5 ort %+2.9 | 60dk: yukari 5 asagi 6 ort %+4.2 | 240dk: yukari 6 asagi 5 ort %+0.4
+1gun: yukari 4 asagi 7 ort %-3.3 | 7gun: yukari 1 asagi 10 ort %-17.1 | 30gun: yukari 0 asagi 11 ort %-31.0 | 30 gunde +%50 goren %0
+
+##### 1 SANIYELIK #####
+1s verisi gelen olay 193 / 193 (eski tarihlerde 1s verisi olmayabilir). 1 saniyede hacim >= mcap %5 olan: 1
+10sn: yukari 1 asagi 0 ort %+6.1 | 60sn: yukari 1 asagi 0 ort %+15.3 | 300sn: yukari 1 asagi 0 ort %+8.1 | 900sn: yukari 1 asagi 0 ort %+1.3
+60dk: yukari 0 asagi 1 ort %-10.7 | 240dk: yukari 0 asagi 1 ort %-27.3 | 1gun: yukari 0 asagi 1 ort %-44.2 | 7gun: yukari 0 asagi 1 ort %-49.1 | 30gun: yukari 0 asagi 1 ort %-58.2
+Karsilastirma (1s verisi olup 1s olayi OLMAYAN 1dk olaylari): 1gun: yukari 62 asagi 129 ort %-3.3 | 7gun: yukari 45 asagi 145 ort %-9.3 | 30gun: yukari 44 asagi 146 ort %-16.4
+
+Son 30 gunun olaylari: AI 2026-10-29 x0.05, NOM 2026-10-29 x0.07, PARTI 2026-10-29 x0.06, TLM 2026-10-29 x0.05, TOWNS 2026-10-29 x0.05, ACE 2026-11-22 x0.06, HAEDAL 2026-11-27 x0.05
