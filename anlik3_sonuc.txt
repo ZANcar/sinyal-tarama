@@ -1,0 +1,36 @@
+ANLIK AL-SAT, ESIK %3 (06.12.2026): 1dk hacim >= mcap %3 + o dakikada agresif alim >= %60. 171 olay (65 coin), 2021-10-05 - 2026-11-27.
+Yilda ortalama ~33 olay. Cikis tepeden %2/%3. Komisyon DAHIL DEGIL (vadeli gidis-donus ~%0,1).
+
+== HEPSI ==
+  A) dakika kapanisinda gir
+    tepeden %2: poz 57 neg 114 | TOPLAM %-19.5 | islem basi %-0.11 (komisyon sonrasi %-0.21) | sure medyan 61 sn | en iyi %+9.3 en kotu %-2.0
+    tepeden %3: poz 62 neg 108 | TOPLAM %-0.4 | islem basi %-0.00 (komisyon sonrasi %-0.10) | sure medyan 303 sn | en iyi %+10.3 en kotu %-3.0
+  B) esigin asildigi saniyede gir  [esik medyan 45. saniye, fiyat onceki dakikaya gore %+2.2]
+    tepeden %2: poz 71 neg 100 | TOPLAM %+51.9 | islem basi %+0.30 (komisyon sonrasi %+0.20) | sure medyan 59 sn | en iyi %+12.1 en kotu %-2.0
+    tepeden %3: poz 74 neg 96 | TOPLAM %+96.9 | islem basi %+0.57 (komisyon sonrasi %+0.47) | sure medyan 262 sn | en iyi %+15.2 en kotu %-3.0
+
+== mcap <10M (44 olay) ==
+  A) dakika kapanisinda gir
+    tepeden %2: poz 8 neg 36 | TOPLAM %-26.3 | islem basi %-0.60 (komisyon sonrasi %-0.70) | sure medyan 50 sn | en iyi %+5.1 en kotu %-2.0
+    tepeden %3: poz 15 neg 29 | TOPLAM %-37.0 | islem basi %-0.84 (komisyon sonrasi %-0.94) | sure medyan 144 sn | en iyi %+5.8 en kotu %-3.0
+  B) esigin asildigi saniyede gir  [esik medyan 46. saniye, fiyat onceki dakikaya gore %+2.6]
+    tepeden %2: poz 15 neg 29 | TOPLAM %-7.5 | islem basi %-0.17 (komisyon sonrasi %-0.27) | sure medyan 55 sn | en iyi %+5.3 en kotu %-2.0
+    tepeden %3: poz 18 neg 26 | TOPLAM %-10.7 | islem basi %-0.24 (komisyon sonrasi %-0.34) | sure medyan 133 sn | en iyi %+5.8 en kotu %-3.0
+
+== mcap 10-50M (110 olay) ==
+  A) dakika kapanisinda gir
+    tepeden %2: poz 43 neg 67 | TOPLAM %+1.1 | islem basi %+0.01 (komisyon sonrasi %-0.09) | sure medyan 84 sn | en iyi %+9.0 en kotu %-2.0
+    tepeden %3: poz 41 neg 68 | TOPLAM %+28.8 | islem basi %+0.26 (komisyon sonrasi %+0.16) | sure medyan 434 sn | en iyi %+10.3 en kotu %-3.0
+  B) esigin asildigi saniyede gir  [esik medyan 46. saniye, fiyat onceki dakikaya gore %+1.0]
+    tepeden %2: poz 48 neg 62 | TOPLAM %+51.8 | islem basi %+0.47 (komisyon sonrasi %+0.37) | sure medyan 66 sn | en iyi %+12.1 en kotu %-2.0
+    tepeden %3: poz 50 neg 59 | TOPLAM %+100.0 | islem basi %+0.91 (komisyon sonrasi %+0.81) | sure medyan 414 sn | en iyi %+15.2 en kotu %-3.0
+
+== mcap 50M+ (17 olay) ==
+  A) dakika kapanisinda gir
+    tepeden %2: poz 6 neg 11 | TOPLAM %+5.7 | islem basi %+0.33 (komisyon sonrasi %+0.23) | sure medyan 22 sn | en iyi %+9.3 en kotu %-2.0
+    tepeden %3: poz 6 neg 11 | TOPLAM %+7.7 | islem basi %+0.45 (komisyon sonrasi %+0.35) | sure medyan 168 sn | en iyi %+8.1 en kotu %-2.9
+  B) esigin asildigi saniyede gir  [esik medyan 42. saniye, fiyat onceki dakikaya gore %+3.9]
+    tepeden %2: poz 8 neg 9 | TOPLAM %+7.6 | islem basi %+0.45 (komisyon sonrasi %+0.35) | sure medyan 18 sn | en iyi %+8.2 en kotu %-2.0
+    tepeden %3: poz 6 neg 11 | TOPLAM %+7.6 | islem basi %+0.45 (komisyon sonrasi %+0.35) | sure medyan 181 sn | en iyi %+7.1 en kotu %-3.0
+
+Yillara gore (B, tepeden %2): 2021: 1/2 %-2 | 2022: 8/6 %+30 | 2023: 2/2 %+11 | 2024: 5/5 %+6 | 2025: 16/14 %+32 | 2026: 39/71 %-25
