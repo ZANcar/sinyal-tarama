@@ -1,0 +1,36 @@
+ROKET ONCESI 1 DAKIKALIK HACIM (06.12.2026). Roket 2639, kontrol 9367. Olcumler hareket baslamadan ONCE (h0 = +%5 asildigi dakika).
+Hacim kat = dakikalik hacim / (h0 oncesi 1000..120 dk arasi dakikalik medyan). Taban: bir coin-gununun roket olma ihtimali %0,40 (saatlik testten).
+
+Ozellik                                roket  kontrol  oran  o gun roket ihtimali
+son   5 dk'da bir dakika >= x5              76.8%    45.7%   1.7                 0.67%
+son   5 dk'da bir dakika >= x10             63.8%    29.8%   2.1                 0.85%
+son   5 dk'da bir dakika >= x20             49.6%    18.2%   2.7                 1.08%
+son   5 dk'da bir dakika >= x50             33.6%     8.7%   3.9                 1.52%
+son  15 dk'da bir dakika >= x5              86.3%    68.7%   1.3                 0.50%
+son  15 dk'da bir dakika >= x10             74.1%    50.0%   1.5                 0.59%
+son  15 dk'da bir dakika >= x20             58.5%    33.0%   1.8                 0.71%
+son  15 dk'da bir dakika >= x50             40.5%    17.2%   2.4                 0.94%
+son  30 dk'da bir dakika >= x10             80.0%    63.0%   1.3                 0.51%
+son  30 dk'da bir dakika >= x20             64.5%    43.9%   1.5                 0.59%
+son  30 dk'da bir dakika >= x50             45.4%    23.9%   1.9                 0.76%
+son  60 dk'da bir dakika >= x10             85.7%    74.2%   1.2                 0.46%
+son  60 dk'da bir dakika >= x20             70.7%    55.5%   1.3                 0.51%
+son  60 dk'da bir dakika >= x50             50.7%    32.3%   1.6                 0.63%
+son 120 dk'da bir dakika >= x20             77.2%    66.8%   1.2                 0.46%
+son 120 dk'da bir dakika >= x50             55.5%    42.1%   1.3                 0.53%
+son   5 dk ortalama >= x3                 70.9%    34.1%   2.1                 0.83%
+son   5 dk ortalama >= x5                 60.0%    23.1%   2.6                 1.03%
+son   5 dk ortalama >= x10                45.3%    13.2%   3.4                 1.36%
+son  15 dk ortalama >= x2                 80.3%    52.3%   1.5                 0.61%
+son  15 dk ortalama >= x3                 69.8%    39.9%   1.8                 0.70%
+son  15 dk ortalama >= x5                 58.3%    26.8%   2.2                 0.87%
+son  60 dk ortalama >= x1.5               86.0%    70.4%   1.2                 0.49%
+son  60 dk ortalama >= x2                 78.2%    59.2%   1.3                 0.53%
+son  60 dk ortalama >= x3                 67.4%    44.0%   1.5                 0.61%
+
+h0 oncesi 60 dk fiyat %-100..%-1: roket %4 kontrol %14
+h0 oncesi 60 dk fiyat %-1..%1: roket %14 kontrol %71
+h0 oncesi 60 dk fiyat %1..%3: roket %42 kontrol %13
+h0 oncesi 60 dk fiyat %3..%900: roket %41 kontrol %2
+
+BIRLESIK: son 15 dk ort x3 hacim + son 60 dk fiyat +%1 ustu: roket %60.3 kontrol %7.0 oran 8.6 -> o gun roket ihtimali %3.35
