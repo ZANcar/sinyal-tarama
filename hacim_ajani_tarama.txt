@@ -1,0 +1,87 @@
+HACIM AJANI 07.12.2026 19:59 UTC - 396 coin tarandi. Bilgi amacli, emir yok.
+
+## BOGA HACMI (78): 2y dip<=1.3x + 5 gunde gunluk hacim>=3x + o gun dusus yok. Test 2025-26: 30g +%20 once %49, -%30 once %15.
+  ANIME     0.001931 dip x1.17 | hacim x28.0 02.12 fiyat +1% taker %48 ardisik 1 | 4s x1.3 | 24s hacim/mcap %2
+  SAHARA    0.00365 dip x1.17 | hacim x17.8 02.12 fiyat +13% taker %49 ardisik 1 | 4s x1.0 | 24s hacim/mcap %3
+  QTUM      0.573 dip x1.12 | hacim x17.3 02.12 fiyat -2% taker %54 ardisik 3 | 4s x1.6 | 24s hacim/mcap %0
+  BIGTIME   0.0042 dip x1.10 | hacim x14.8 04.12 fiyat +13% taker %48 ardisik 10 | 4s x1.2 | 24s hacim/mcap %7
+  MOVE      0.003746 dip x1.14 | hacim x10.5 04.12 fiyat -9% taker %49 ardisik 4 | 4s x1.9 | 24s hacim/mcap %2
+  RARE      0.01043 dip x1.29 | hacim x10.4 02.12 fiyat +8% taker %50 ardisik 1 | 4s x1.0 | 24s hacim/mcap %8
+  RESOLV    0.00968 dip x1.13 | hacim x9.7 02.12 fiyat -2% taker %47 ardisik 2 | 4s x0.6 | 24s hacim/mcap %4
+  JASMY     0.0028 dip x1.27 | hacim x8.9 06.12 fiyat +17% taker %52 ardisik 4 | 4s x3.4 | 24s hacim/mcap %1
+  CVC       0.01252 dip x1.14 | hacim x7.2 03.12 fiyat -5% taker %47 ardisik 1 | 4s x0.4 | 24s hacim/mcap %1
+  KGST      0.011252 dip x1.10 | hacim x7.0 04.12 fiyat -0% taker %50 ardisik 2 | 4s x34.2 | 24s hacim/mcap %3
+  FOGO      0.00118 dip x1.18 | hacim x6.9 03.12 fiyat +1% taker %47 ardisik 2 | 4s x1.1 | 24s hacim/mcap %5
+  BARD      0.0586 dip x1.17 | hacim x6.3 02.12 fiyat +4% taker %51 ardisik 1 | 4s x0.4 | 24s hacim/mcap %2
+  SPELL     5.11e-05 dip x1.18 | hacim x6.2 02.12 fiyat -2% taker %55 ardisik 1 | 4s x2.5 | 24s hacim/mcap %1
+  SXT       0.00675 dip x1.08 | hacim x6.2 02.12 fiyat +0% taker %53 ardisik 1 | 4s x1.4 | 24s hacim/mcap %2
+  1000CAT   0.001172 dip x1.21 | hacim x6.0 02.12 fiyat -0% taker %50 ardisik 1 | 4s x1.9 | 24s hacim/mcap %1
+  PNUT      0.0239 dip x1.18 | hacim x5.8 02.12 fiyat +7% taker %50 ardisik 1 | 4s x0.9 | 24s hacim/mcap %2
+  IOTA      0.0268 dip x1.18 | hacim x5.8 05.12 fiyat +10% taker %51 ardisik 3 | 4s x2.7 | 24s hacim/mcap %1
+  RAD       0.135 dip x1.15 | hacim x5.7 06.12 fiyat +13% taker %52 ardisik 3 | 4s x2.7 | 24s hacim/mcap %21
+  AI        0.0098 dip x1.13 | hacim x5.7 06.12 fiyat +9% taker %51 ardisik 1 | 4s x2.1 | 24s hacim/mcap %4
+  HBAR      0.04968 dip x1.26 | hacim x5.3 06.12 fiyat -6% taker %52 ardisik 4 | 4s x1.9 | 24s hacim/mcap %1
+  GSB       804.8 dip x1.04 | hacim x5.3 02.12 fiyat -0% taker %37 ardisik 1 | 4s x6.0 | mcap yok
+  MANTA     0.02758 dip x1.17 | hacim x5.0 03.12 fiyat -4% taker %53 ardisik 2 | 4s x0.6 | 24s hacim/mcap %1
+  BREV      0.0474 dip x1.20 | hacim x4.9 03.12 fiyat -3% taker %53 ardisik 1 | 4s x0.3 | 24s hacim/mcap %3
+  ROBO      0.00226 dip x1.20 | hacim x4.7 02.12 fiyat +2% taker %46 ardisik 5 | 4s x0.8 | 24s hacim/mcap %6
+  AT        0.0449 dip x1.17 | hacim x4.7 02.12 fiyat +7% taker %49 ardisik 2 | 4s x0.5 | 24s hacim/mcap %5
+  AERO      0.3162 dip x1.14 | hacim x4.6 05.12 fiyat +0% taker %50 ardisik 3 | 4s x1.2 | 24s hacim/mcap %1
+  KNC       0.0796 dip x1.09 | hacim x4.6 03.12 fiyat +1% taker %58 ardisik 1 | 4s x0.9 | 24s hacim/mcap %1
+  MIRA      0.02436 dip x1.15 | hacim x4.5 02.12 fiyat -1% taker %53 ardisik 1 | 4s x3.1 | 24s hacim/mcap %4
+  OPEN      0.062 dip x1.09 | hacim x4.4 03.12 fiyat -0% taker %54 ardisik 1 | 4s x1.3 | 24s hacim/mcap %2
+  AXS       0.519 dip x1.16 | hacim x4.3 03.12 fiyat -6% taker %45 ardisik 1 | 4s x1.0 | 24s hacim/mcap %0
+  XLM       0.1224 dip x1.28 | hacim x4.3 05.12 fiyat +14% taker %48 ardisik 3 | 4s x3.6 | 24s hacim/mcap %0
+  POLYX     0.0215 dip x1.17 | hacim x4.3 06.12 fiyat +9% taker %52 ardisik 1 | 4s x1.3 | 24s hacim/mcap %1
+  PENDLE    0.944 dip x1.09 | hacim x4.2 05.12 fiyat -4% taker %49 ardisik 3 | 4s x1.1 | 24s hacim/mcap %1
+  ETH       1455.75 dip x1.17 | hacim x4.2 05.12 fiyat -6% taker %46 ardisik 3 | 4s x2.0 | 24s hacim/mcap %0
+  ACH       0.00309 dip x1.14 | hacim x4.2 05.12 fiyat +0% taker %47 ardisik 3 | 4s x0.8 | mcap yok
+  DOGE      0.04889 dip x1.18 | hacim x4.1 05.12 fiyat -5% taker %48 ardisik 3 | 4s x2.6 | 24s hacim/mcap %0
+  BOME      0.00042 dip x1.26 | hacim x4.1 05.12 fiyat +1% taker %49 ardisik 4 | 4s x1.9 | 24s hacim/mcap %4
+  CAKE      1.322 dip x1.18 | hacim x4.1 05.12 fiyat +1% taker %51 ardisik 3 | 4s x1.6 | 24s hacim/mcap %1
+  CRV       0.1286 dip x1.13 | hacim x4.0 03.12 fiyat -5% taker %51 ardisik 1 | 4s x1.9 | 24s hacim/mcap %1
+  TNSR      0.0147 dip x1.14 | hacim x4.0 06.12 fiyat +5% taker %50 ardisik 3 | 4s x3.7 | 24s hacim/mcap %6
+  1000SATS  6.06e-06 dip x1.21 | hacim x3.9 03.12 fiyat -6% taker %50 ardisik 2 | 4s x0.9 | 24s hacim/mcap %2
+  MITO      0.00319 dip x1.11 | hacim x3.8 04.12 fiyat -5% taker %46 ardisik 1 | 4s x0.8 | 24s hacim/mcap %31
+  ARK       0.1013 dip x1.19 | hacim x3.8 06.12 fiyat +8% taker %53 ardisik 1 | 4s x0.6 | 24s hacim/mcap %1
+  COW       0.0856 dip x1.14 | hacim x3.7 03.12 fiyat -1% taker %49 ardisik 1 | 4s x1.1 | 24s hacim/mcap %0
+  HAEDAL    0.01377 dip x1.21 | hacim x3.7 02.12 fiyat +2% taker %53 ardisik 6 | 4s x0.9 | 24s hacim/mcap %20
+  TRUMP     0.761 dip x1.22 | hacim x3.7 03.12 fiyat +5% taker %50 ardisik 3 | 4s x1.5 | 24s hacim/mcap %3
+  RIF       0.0325 dip x1.25 | hacim x3.6 05.12 fiyat +5% taker %50 ardisik 3 | 4s x0.9 | 24s hacim/mcap %1
+  HOT       0.00029 dip x1.14 | hacim x3.6 06.12 fiyat +7% taker %52 ardisik 1 | 4s x0.6 | 24s hacim/mcap %1
+  TREE      0.0203 dip x1.15 | hacim x3.6 02.12 fiyat -7% taker %47 ardisik 1 | 4s x1.1 | 24s hacim/mcap %8
+  REZ       0.002276 dip x1.13 | hacim x3.6 02.12 fiyat +4% taker %51 ardisik 1 | 4s x0.9 | 24s hacim/mcap %1
+  NEIRO     4.014e-05 dip x1.22 | hacim x3.5 02.12 fiyat +3% taker %51 ardisik 1 | 4s x1.9 | 24s hacim/mcap %4
+  TURBO     0.0005 dip x1.22 | hacim x3.5 05.12 fiyat +3% taker %56 ardisik 4 | 4s x1.2 | 24s hacim/mcap %1
+  SPK       0.011658 dip x1.17 | hacim x3.5 02.12 fiyat +2% taker %52 ardisik 1 | 4s x2.7 | 24s hacim/mcap %2
+  GRT       0.01483 dip x1.22 | hacim x3.5 05.12 fiyat +5% taker %51 ardisik 3 | 4s x0.8 | 24s hacim/mcap %0
+  XRP       0.7914 dip x1.22 | hacim x3.5 03.12 fiyat -8% taker %40 ardisik 1 | 4s x2.0 | 24s hacim/mcap %0
+  AGLD      0.0963 dip x1.06 | hacim x3.5 05.12 fiyat -8% taker %48 ardisik 3 | 4s x3.2 | 24s hacim/mcap %2
+  C98       0.007 dip x1.12 | hacim x3.4 05.12 fiyat -4% taker %48 ardisik 3 | 4s x1.0 | 24s hacim/mcap %2
+  SUPER     0.1002 dip x1.26 | hacim x3.4 03.12 fiyat -4% taker %52 ardisik 1 | 4s x1.5 | 24s hacim/mcap %1
+  LAYER     0.0327 dip x1.17 | hacim x3.4 03.12 fiyat -5% taker %44 ardisik 1 | 4s x1.6 | 24s hacim/mcap %2
+  AWE       0.03995 dip x1.20 | hacim x3.4 03.12 fiyat -8% taker %57 ardisik 1 | 4s x3.5 | 24s hacim/mcap %0
+  CTK       0.0594 dip x1.20 | hacim x3.3 03.12 fiyat -1% taker %47 ardisik 3 | 4s x1.3 | 24s hacim/mcap %1
+  SFP       0.137 dip x1.17 | hacim x3.3 03.12 fiyat -3% taker %54 ardisik 1 | 4s x0.7 | 24s hacim/mcap %0
+  CETUS     0.01285 dip x1.11 | hacim x3.3 03.12 fiyat +1% taker %49 ardisik 1 | 4s x2.4 | 24s hacim/mcap %4
+  BNT       0.1891 dip x1.15 | hacim x3.3 05.12 fiyat -3% taker %58 ardisik 3 | 4s x1.3 | 24s hacim/mcap %0
+  TAO       152.7 dip x1.16 | hacim x3.2 03.12 fiyat -3% taker %49 ardisik 1 | 4s x2.2 | 24s hacim/mcap %1
+  JUV       0.194 dip x1.12 | hacim x3.2 02.12 fiyat -0% taker %50 ardisik 2 | 4s x0.8 | 24s hacim/mcap %12
+  XVS       2.024 dip x1.15 | hacim x3.2 03.12 fiyat -3% taker %42 ardisik 1 | 4s x1.5 | 24s hacim/mcap %0
+  BERA      0.0639 dip x1.15 | hacim x3.2 02.12 fiyat -6% taker %48 ardisik 3 | 4s x1.2 | 24s hacim/mcap %3
+  SUN       0.01286 dip x1.03 | hacim x3.1 04.12 fiyat -6% taker %40 ardisik 2 | 4s x0.9 | 24s hacim/mcap %0
+  HYPE      58.28 dip x1.07 | hacim x3.1 03.12 fiyat +2% taker %47 ardisik 1 | 4s x2.4 | 24s hacim/mcap %0
+  PLUME     0.00892 dip x1.18 | hacim x3.0 05.12 fiyat +1% taker %50 ardisik 3 | 4s x1.0 | 24s hacim/mcap %2
+  XEC       4.74e-06 dip x1.25 | hacim x39.4 06.12 fiyat +24% taker %47 ardisik 3 | 4s x7.9 | 24s hacim/mcap %2 [ZAYIF: hacim>=30x ]
+  AEVO      0.01437 dip x1.25 | hacim x7.7 06.12 fiyat +15% taker %63 ardisik 4 | 4s x3.6 | 24s hacim/mcap %3 [ZAYIF: taker>%60]
+  ID        0.0177 dip x1.20 | hacim x5.3 02.12 fiyat +4% taker %71 ardisik 1 | 4s x1.0 | 24s hacim/mcap %1 [ZAYIF: taker>%60]
+  FLOW      0.01207 dip x1.22 | hacim x4.0 03.12 fiyat -6% taker %70 ardisik 1 | 4s x4.0 | 24s hacim/mcap %1 [ZAYIF: taker>%60]
+  VTHO      0.000333 dip x1.10 | hacim x3.9 06.12 fiyat +5% taker %66 ardisik 4 | 4s x1.5 | 24s hacim/mcap %1 [ZAYIF: taker>%60]
+  GENIUS    0.2712 dip x1.22 | hacim x3.7 03.12 fiyat +2% taker %62 ardisik 1 | 4s x1.6 | 24s hacim/mcap %0 [ZAYIF: taker>%60]
+  DOLO      0.01409 dip x1.07 | hacim x3.0 03.12 fiyat -1% taker %67 ardisik 1 | 4s x0.9 | 24s hacim/mcap %1 [ZAYIF: taker>%60]
+
+## TEPE RISKI (4): dipten >2x uzak + 24s hacim/mcap>=%20 veya 24s hacim>=30x veya 24s fiyat>+%40. Test 2025-26: 5 gunde -%7 once %69 (taban %54).
+  STRK      0.05386 dip x2.4 | 24s fiyat -16% | 24s hacim x43.1 | hacim/mcap %23 | mcap 434M
+  ESP       0.11145 dip x4.0 | 24s fiyat +20% | 24s hacim x55.8 | hacim/mcap %22 | mcap 82M
+  CKB       0.001629 dip x2.2 | 24s fiyat +8% | 24s hacim x57.2 | hacim/mcap %22 | mcap 81M
+  MUBARAK   0.02707 dip x8.4 | 24s fiyat +14% | 24s hacim x4.4 | hacim/mcap %21 | mcap 27M
