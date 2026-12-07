@@ -1,0 +1,27 @@
+name: Hacim ajani taramasi (prototip, elle tetik, zamanlama YOK)
+on:
+  push:
+    branches: [analiz]
+    paths: ['hacim_ajani_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  tara:
+    if: github.ref == 'refs/heads/analiz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python hacim_ajani_tarama.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp hacim_ajani_tarama.txt hacim_ajani_tarama.csv /tmp/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/hacim_ajani_tarama.txt /tmp/hacim_ajani_tarama.csv .
+          git add hacim_ajani_tarama.txt hacim_ajani_tarama.csv; git commit -m "hacim ajani tarama $(date -u +%F)"; git push origin veri
