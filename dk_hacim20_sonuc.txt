@@ -1,0 +1,18 @@
+2 YIL DIBINE YAKIN COINLERDE 1 DAKIKALIK HACIM ARTISI (07.12.2026). 542 coin-gunu (2025-2026, rastgele), Binance spot. Gun icindeki ILK tetik.
+Getiri tetik dakikasi kapanisindan. "+5 once" = gun bitmeden fiyat once +%5 gordu; "-5 once" = once -%5 gordu.
+
+onceki dk +%20               n=1499 medyan tetik    1. dk | 5: ort %+0.01 yukari %37 | 15: ort %-0.01 yukari %40 | 60: ort %-0.09 yukari %42 | gun sonu: ort %-1.07 yukari %41 | +5 once %18 / -5 once %24
+onceki dk +%20 + yesil dk    n=1496 medyan tetik    8. dk | 5: ort %-0.07 yukari %29 | 15: ort %-0.10 yukari %34 | 60: ort %-0.15 yukari %38 | gun sonu: ort %-1.13 yukari %40 | +5 once %16 / -5 once %25
+onceki dk 2x                 n=1499 medyan tetik    2. dk | 5: ort %+0.02 yukari %39 | 15: ort %+0.01 yukari %41 | 60: ort %-0.08 yukari %42 | gun sonu: ort %-1.07 yukari %41 | +5 once %17 / -5 once %24
+onceki dk 2x + yesil dk      n=1496 medyan tetik   12. dk | 5: ort %-0.05 yukari %30 | 15: ort %-0.09 yukari %34 | 60: ort %-0.14 yukari %37 | gun sonu: ort %-1.11 yukari %40 | +5 once %16 / -5 once %24
+onceki dk 5x                 n=1499 medyan tetik    5. dk | 5: ort %+0.01 yukari %37 | 15: ort %-0.02 yukari %40 | 60: ort %-0.06 yukari %43 | gun sonu: ort %-1.04 yukari %41 | +5 once %17 / -5 once %24
+onceki dk 5x + yesil dk      n=1495 medyan tetik   24. dk | 5: ort %-0.07 yukari %29 | 15: ort %-0.12 yukari %33 | 60: ort %-0.13 yukari %39 | gun sonu: ort %-1.08 yukari %40 | +5 once %16 / -5 once %23
+60dk ort 1.2x                n=1499 medyan tetik    2. dk | 5: ort %+0.01 yukari %38 | 15: ort %+0.00 yukari %41 | 60: ort %-0.09 yukari %41 | gun sonu: ort %-1.09 yukari %41 | +5 once %17 / -5 once %24
+60dk ort 1.2x + yesil dk     n=1498 medyan tetik   11. dk | 5: ort %-0.06 yukari %31 | 15: ort %-0.10 yukari %34 | 60: ort %-0.16 yukari %38 | gun sonu: ort %-1.12 yukari %40 | +5 once %17 / -5 once %24
+60dk ort 2x                  n=1499 medyan tetik    3. dk | 5: ort %+0.00 yukari %37 | 15: ort %-0.02 yukari %40 | 60: ort %-0.09 yukari %42 | gun sonu: ort %-1.08 yukari %41 | +5 once %18 / -5 once %24
+60dk ort 2x + yesil dk       n=1498 medyan tetik   19. dk | 5: ort %-0.07 yukari %30 | 15: ort %-0.10 yukari %34 | 60: ort %-0.16 yukari %39 | gun sonu: ort %-1.11 yukari %40 | +5 once %17 / -5 once %24
+60dk ort 5x                  n=1499 medyan tetik   15. dk | 5: ort %-0.00 yukari %37 | 15: ort %-0.03 yukari %41 | 60: ort %-0.10 yukari %41 | gun sonu: ort %-1.07 yukari %40 | +5 once %17 / -5 once %25
+60dk ort 5x + yesil dk       n=1494 medyan tetik   60. dk | 5: ort %-0.07 yukari %29 | 15: ort %-0.12 yukari %34 | 60: ort %-0.13 yukari %40 | gun sonu: ort %-1.07 yukari %41 | +5 once %16 / -5 once %24
+60dk ort 10x                 n=1498 medyan tetik   44. dk | 5: ort %-0.02 yukari %36 | 15: ort %-0.06 yukari %38 | 60: ort %-0.13 yukari %41 | gun sonu: ort %-0.99 yukari %41 | +5 once %16 / -5 once %24
+60dk ort 10x + yesil dk      n=1478 medyan tetik  156. dk | 5: ort %+0.00 yukari %31 | 15: ort %-0.04 yukari %35 | 60: ort %-0.16 yukari %38 | gun sonu: ort %-1.03 yukari %39 | +5 once %15 / -5 once %21
+RASTGELE dakika              n=1499 medyan tetik  706. dk | 5: ort %+0.05 yukari %33 | 15: ort %+0.01 yukari %39 | 60: ort %-0.04 yukari %42 | gun sonu: ort %-0.46 yukari %43 | +5 once %10 / -5 once %13
