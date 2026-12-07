@@ -1,0 +1,29 @@
+name: Anlik hacim taramasi (tek seferlik, Ozan 06.12.2026)
+on:
+  push:
+    branches: [analiz]
+    paths: ['ahs_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.ref == 'refs/heads/analiz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          git fetch origin main veri
+          git show origin/veri:gunluk.csv.gz > gunluk.csv.gz; true
+      - run: python anlik_hacim_tarama.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp anlik_hacim_tarama.txt anlik_hacim_tarama.csv /tmp/
+          git checkout -f -B veri origin/veri
+          cp /tmp/anlik_hacim_tarama.txt /tmp/anlik_hacim_tarama.csv .
+          git add anlik_hacim_tarama.txt anlik_hacim_tarama.csv; git commit -m "anlik hacim tarama $(date -u +%F)"; git push origin veri
