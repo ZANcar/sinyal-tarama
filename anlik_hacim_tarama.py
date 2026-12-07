@@ -43,8 +43,9 @@ def main():
     A=pd.read_csv('arz_2211.csv'); ARZ.update(dict(zip(A.sym,A.arz)))
     ex=requests.get(HOST+'/api/v3/exchangeInfo',timeout=60).json()
     S=[s['symbol'] for s in ex['symbols'] if s['quoteAsset']=='USDT' and s['status']=='TRADING' and s['symbol'] not in BAD
-       and s['baseAsset'] not in ('USDC','FDUSD','TUSD','USDP','EUR','BUSD','USDE','XUSD','USD1','RLUSD','BFUSD','AEUR','EURI','PAXG','WBTC','WBETH','BNSOL')]
+       and not s.get('isTokenizedStock',False) and not (s['baseAsset'].endswith('B') and s['baseAsset'][:-1].isupper() and s['baseAsset'] in __import__('builtins').globals().get('_HISSE',set())) and s['baseAsset'] not in ('USDC','FDUSD','TUSD','USDP','EUR','BUSD','USDE','XUSD','USD1','RLUSD','BFUSD','AEUR','EURI','PAXG','WBTC','WBETH','BNSOL')]
     with ThreadPoolExecutor(12) as e: R=pd.DataFrame([x for x in e.map(isle,S) if x])
+    R=R[~(R.sym.str.endswith('B')&R.mcap_M.isna()&(R.sym.str.len()>=4))]   # tokenize hisse senetleri (ASMLB, AMZNB vb.) cikar
     R.to_csv('anlik_hacim_tarama.csv',index=False)
     zaman=pd.Timestamp.now('UTC').strftime('%d.%m.%Y %H:%M UTC')
     L=[f'ANLIK HACIM TARAMASI {zaman} - {len(R)} coin. Bilgi amacli, emir yok.',
