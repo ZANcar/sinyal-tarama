@@ -1,4 +1,4 @@
-##### DIP + 6 SAR ALTTA + HAFTALIK ALTTAN YANA ATAN SAR (2026-12-12 kapanisi, bilgi, emir yok) #####
+##### DIP + 6 SAR ALTTA + HAFTALIK ALTTAN YANA ATAN SAR (2026-12-13 kapanisi, bilgi, emir yok) #####
 Test 07.12 (2025-26): +%20 hedef / -%15 stop -> once hedef 87, once stop 23, 30 gunde ikisi de yok 26. 5x: hedef = marjin +%100, stop = -%75.
 YENI SINYAL: yok
 IZLEME (dip + haftalik yana atan var, gunluk SARlarin hepsi henuz altta degil) (1):
