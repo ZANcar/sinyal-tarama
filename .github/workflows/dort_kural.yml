@@ -1,0 +1,31 @@
+name: 4 kural testi (Roan gonderisi, tek seferlik, Ozan 16.12.2026)
+# Ozan'in sistemlerinden bagimsiz. Emir GONDERMEZ. Sonuc 'veri' dalina.
+on:
+  push:
+    branches: [analiz]
+    paths: ['dk4_tetik.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.ref == 'refs/heads/analiz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python dort_kural.py --exit trail --btc 15m 2>&1 | tee dort_kural_sonuc.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp dort_kural_sonuc.txt /tmp/; cp dort_kural_islemler.csv.gz /tmp/ || true
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/dort_kural_sonuc.txt .; cp /tmp/dort_kural_islemler.csv.gz . || true
+          git add dort_kural_sonuc.txt dort_kural_islemler.csv.gz 2>/dev/null || git add dort_kural_sonuc.txt
+          git commit -m "4 kural testi $(date -u +%F)"; git push origin veri
