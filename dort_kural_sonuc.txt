@@ -1,0 +1,53 @@
+AVAXUSDT: 3,274,140 mum, 82,692 sinyal
+LINKUSDT: 3,634,080 mum, 102,164 sinyal
+SUIUSDT: 1,902,720 mum, 53,769 sinyal
+
+===== Çıkış=trail  BTC=15m  Giriş=next_open  20x bileşik =====
+Dönem       : 2020-01-17 10:08:00 → 2026-12-14 23:59:00
+İşlem       : 22704   Artı: 7839   Eksi: 14864   Kararsız (açık): 1
+Kazanma oranı: 34.5%
+Ortalama işlem (teminata göre): -2.1%
+Başlangıç   : $42.18   Son bakiye: $4.05
+Hesap sıfırlanma sayısı: 348  (her sıfırlanmada yeniden $42.18 ile devam edildi)
+Toplam yatırılan: $14,720.82   Net K/Z: $-14,716.77
+   sıfırlandı: 2020-01-23 20:19:00  (62. işlem)
+   sıfırlandı: 2020-01-28 23:37:00  (95. işlem)
+   sıfırlandı: 2020-02-05 20:41:00  (144. işlem)
+   sıfırlandı: 2020-02-07 22:01:00  (170. işlem)
+   sıfırlandı: 2020-02-13 07:50:00  (232. işlem)
+   sıfırlandı: 2020-02-17 03:14:00  (305. işlem)
+   sıfırlandı: 2020-02-19 04:50:00  (353. işlem)
+   sıfırlandı: 2020-02-26 03:58:00  (440. işlem)
+   sıfırlandı: 2020-02-28 08:03:00  (482. işlem)
+   sıfırlandı: 2020-03-03 07:33:00  (534. işlem)
+   sıfırlandı: 2020-03-06 05:10:00  (574. işlem)
+   sıfırlandı: 2020-03-11 08:17:00  (643. işlem)
+   sıfırlandı: 2020-03-12 23:13:00  (684. işlem)
+   sıfırlandı: 2020-03-14 01:11:00  (704. işlem)
+   sıfırlandı: 2020-03-18 15:39:00  (806. işlem)
+   sıfırlandı: 2020-03-22 00:33:00  (884. işlem)
+   sıfırlandı: 2020-03-27 13:31:00  (960. işlem)
+   sıfırlandı: 2020-03-30 02:06:00  (987. işlem)
+   sıfırlandı: 2020-04-08 00:37:00  (1059. işlem)
+   sıfırlandı: 2020-04-12 01:33:00  (1132. işlem)
+Ödenen ücret: $9,943.93
+
+Yıllara göre (işlem / artı / eksi / ortalama teminat getirisi):
+      islem  arti  eksi    ort
+yil                           
+2020   3939  1298  2641  -3.2%
+2021   5254  1832  3422  -2.3%
+2022   3496  1232  2264  -2.5%
+2023   2201   763  1438  -1.7%
+2024   3092  1106  1986  -0.8%
+2025   2864   976  1888  -2.0%
+2026   1858   632  1226  -1.6%
+          islem  artı
+coin                 
+AVAXUSDT   8866  3135
+LINKUSDT  11105  3743
+SUIUSDT    2733   961
+
+Tüm işlemler: dort_kural_islemler.csv.gz
+
+12.12.2026 04:40–04:55 UTC AVAX işlemi: YOK
