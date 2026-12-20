@@ -1,19 +1,26 @@
-##### DIP + ILK IVME (2026-12-18 kapanisi, bilgi, emir yok) #####
+##### DIP + ILK IVME (2026-12-19 kapanisi, bilgi, emir yok) #####
 Kural: dipte (2y dibin <=1,3 kati) + son 3 gun >= +%10 + haftalik TSI yesil (kapanmis hafta). Test 2026: kazanma %56, islem basi +%7.1. Giris kapanis, hedef +%20, stop -%15, 30 gun.
-YENI SINYAL (1):
-  COW giris 0.0936 | hedef 0.11232 | stop 0.07956 | son 3 gun %+18 | dip 1.25x | haftalik TSI -0.60 yesil | hacim 1.9x
-ELENEN (ivme var ama haftalik TSI kirmizi; test 2026: %41, +%1.9) (35):
-  EIGEN 0.0767 | son 3 gun %+22 | haftalik TSI -0.74 kirmizi | hacim 1.9x
-  BIO 0.01325 | son 3 gun %+20 | haftalik TSI -0.71 kirmizi | hacim 1.0x
-  PROVE 0.1114 | son 3 gun %+17 | haftalik TSI -0.65 kirmizi | hacim 1.2x
-  COOKIE 0.00624 | son 3 gun %+17 | haftalik TSI -0.61 kirmizi | hacim 0.7x
-  WAL 0.02024 | son 3 gun %+16 | haftalik TSI -0.62 kirmizi | hacim 0.6x
-  BAT 0.0642 | son 3 gun %+14 | haftalik TSI -0.51 kirmizi | hacim 0.5x
-  FLOKI 1.568e-05 | son 3 gun %+14 | haftalik TSI -0.69 kirmizi | hacim 12.7x HACIM 2x+
-  COTI 0.00614 | son 3 gun %+14 | haftalik TSI -0.67 kirmizi | hacim 1.3x
-  BB 0.00403 | son 3 gun %+14 | haftalik TSI -0.70 kirmizi | hacim 0.4x
-  TAO 164.2 | son 3 gun %+13 | haftalik TSI -0.67 kirmizi | hacim 0.6x
-KAGIT PORTFOY: acik 3 | kapanan 0 (hedef 0 / stop 0 / sure doldu 0) | kapananlarin toplami %+0
-  acik: BIGTIME 2026-12-17 @0.00419 | simdi %-2.9 | 1. gun
-  acik: MEME 2026-12-17 @0.000346 | simdi %+2.6 | 1. gun
-  acik: COW 2026-12-18 @0.0936 | simdi %+0.0 | 0. gun
+YENI SINYAL (4):
+  BANANA giris 2.46 | hedef 2.952 | stop 2.091 | son 3 gun %+12 | dip 1.23x | haftalik TSI -0.74 yesil | hacim 2.4x HACIM 2x+
+  MINA giris 0.03835 | hedef 0.04602 | stop 0.0325975 | son 3 gun %+12 | dip 1.23x | haftalik TSI -0.50 yesil | hacim 1.3x
+  SSV giris 1.817 | hedef 2.1804 | stop 1.54445 | son 3 gun %+13 | dip 1.23x | haftalik TSI -0.23 yesil | hacim 0.3x
+  ROBO giris 0.00243 | hedef 0.002916 | stop 0.0020655 | son 3 gun %+10 | dip 1.29x | haftalik TSI -0.64 yesil | hacim 0.2x
+ELENEN (ivme var ama haftalik TSI kirmizi; test 2026: %41, +%1.9) (38):
+  WAL 0.02167 | son 3 gun %+21 | haftalik TSI -0.62 kirmizi | hacim 0.8x
+  GLMR 0.00218 | son 3 gun %+21 | haftalik TSI -0.68 kirmizi | hacim 0.2x
+  PENDLE 0.958 | son 3 gun %+17 | haftalik TSI -0.73 kirmizi | hacim 0.8x
+  BAT 0.0677 | son 3 gun %+16 | haftalik TSI -0.51 kirmizi | hacim 1.4x
+  PLUME 0.0087 | son 3 gun %+16 | haftalik TSI -0.57 kirmizi | hacim 0.6x
+  SUI 0.6104 | son 3 gun %+16 | haftalik TSI -0.57 kirmizi | hacim 0.9x
+  COOKIE 0.0062 | son 3 gun %+15 | haftalik TSI -0.61 kirmizi | hacim 0.3x
+  ETH 1564.01 | son 3 gun %+15 | haftalik TSI -0.76 kirmizi | hacim 0.6x
+  COTI 0.00621 | son 3 gun %+15 | haftalik TSI -0.67 kirmizi | hacim 0.9x
+  PROVE 0.111 | son 3 gun %+14 | haftalik TSI -0.65 kirmizi | hacim 1.2x
+KAGIT PORTFOY: acik 7 | kapanan 0 (hedef 0 / stop 0 / sure doldu 0) | kapananlarin toplami %+0
+  acik: BIGTIME 2026-12-17 @0.00419 | simdi %-2.6 | 2. gun
+  acik: MEME 2026-12-17 @0.000346 | simdi %+2.3 | 2. gun
+  acik: COW 2026-12-18 @0.0936 | simdi %+4.8 | 1. gun
+  acik: BANANA 2026-12-19 @2.46 | simdi %+0.0 | 0. gun
+  acik: MINA 2026-12-19 @0.03835 | simdi %+0.0 | 0. gun
+  acik: ROBO 2026-12-19 @0.00243 | simdi %+0.0 | 0. gun
+  acik: SSV 2026-12-19 @1.817 | simdi %+0.0 | 0. gun
