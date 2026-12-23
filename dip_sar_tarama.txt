@@ -1,7 +1,9 @@
-##### DIP + 6 SAR ALTTA + HAFTALIK ALTTAN YANA ATAN SAR (2026-12-20 kapanisi, bilgi, emir yok) #####
+##### DIP + 6 SAR ALTTA + HAFTALIK ALTTAN YANA ATAN SAR (2026-12-22 kapanisi, bilgi, emir yok) #####
 Test 07.12 (2025-26): +%20 hedef / -%15 stop -> once hedef 87, once stop 23, 30 gunde ikisi de yok 26. 5x: hedef = marjin +%100, stop = -%75.
 YENI SINYAL: yok
-IZLEME (dip + haftalik yana atan var, gunluk SARlarin hepsi henuz altta degil) (2):
-  MEME 0.000342 | gunluk SAR altta 0/6 | dip 1.27x | haftalik yana atan SAR 0.00027
-  VANA 0.604 | gunluk SAR altta 0/6 | dip 1.23x | haftalik yana atan SAR 0.491
+IZLEME (dip + haftalik yana atan var, gunluk SARlarin hepsi henuz altta degil) (4):
+  MEGA 0.0391 | gunluk SAR altta 5/6 | dip 1.30x | haftalik yana atan SAR 0.03179
+  CITY 0.186 | gunluk SAR altta 3/6 | dip 1.16x | haftalik yana atan SAR 0.161
+  AT 0.0442 | gunluk SAR altta 0/6 | dip 1.15x | haftalik yana atan SAR 0.0385
+  VANA 0.621 | gunluk SAR altta 0/6 | dip 1.26x | haftalik yana atan SAR 0.491
 KAGIT PORTFOY: acik 0 | kapanan 0 (hedef 0 / stop 0 / sure doldu 0) | kapananlarin toplami %+0
