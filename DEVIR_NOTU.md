@@ -1,15 +1,13 @@
-# DEVİR NOTU: Ozan'ın LRC Kesişme Tarama ve Araştırma Sistemi
-(Hazırlanma: 21.11.2026, son güncelleme 22.11.2026. Not sadece bu deponun main dalında güncellenir. Bu metni okuyan Claude, sistemi devralıyor. Ozan'a tekrar soru sormadan çalışabilmen için gereken her şey burada. Bir bilgi burada yoksa önce depoya (koda) bak, sonra sor.)
+# DEVİR NOTU: LRC Kesişme Tarama ve Araştırma Sistemi
+(Hazırlanma: 21.11.2026, son güncelleme 22.11.2026. Not sadece bu deponun main dalında güncellenir. Bu metni okuyan Claude, sistemi devralıyor. Kullanıcıya tekrar soru sormadan çalışabilmen için gereken her şey burada. Bir bilgi burada yoksa önce depoya (koda) bak, sonra sor.)
 
 ---
 
 ## 0. KİM, NE, NASIL: ÖNCE BUNLARI OKU
 
-**Kullanıcı:** Ozan. Türkçe konuşur, Türkçe cevap ver. Kısa ve net cevap ister.
+**Dil:** Türkçe cevap ver, kısa ve net.
 
-**Ne yapıyor:**
-- Binance USDT-M vadelide işlem yapıyor: cross marjin, 5x. Hedef birkaç gün ile birkaç hafta süren swing hareketleri.
-- Uzun vadeli "100x tipi" coin avında ise **kaldıraçsız spot alım** yapıyor. Kaldıraç sadece kısa swing işlemleri için.
+**Bu depo herkese açık: hiçbir dosyaya ya da commit mesajına kişisel bilgi yazma.**
 
 **Metodoloji:** Uludağ metodolojisi (@emrah_ulu_dag). Kullandığı araçlar:
 - **LRC kesişme:** linreg(high, n) ve linreg(low, n). **Mavi** bant = high, **kırmızı** bant = low.
@@ -22,44 +20,42 @@
   - "Linear" SAR (0.02 / 0.01 / 0.1)
   - Lucid SAR (0.02 / 0.02 / 0.2)
 - **SAR birleşme:** Parabolic (0.02/0.02/0.2), Moderate (0.01/0.02/0.2) ve Fast (0.01/0.03/0.2) aynı mumda aynı değerde.
-- **Yana atan SAR:** SAR noktalarının ardışık mumlarda aynı seviyede yatay kalması. Bu birleşmeden farklı bir şey. Ozan'ın gözlemi: alttan yana atma yükseliş, üstten yana atma düşüş habercisi. Bu gözlem doğrulanmadı.
+- **Yana atan SAR:** SAR noktalarının ardışık mumlarda aynı seviyede yatay kalması. Bu birleşmeden farklı bir şey. Kullanıcının gözlemi: alttan yana atma yükseliş, üstten yana atma düşüş habercisi. Bu gözlem doğrulanmadı.
 
 **TradingView kısaltmaları (Türkçe arayüz):** 4S = 4 saat, 1G = günlük, **1H = HAFTALIK** (saatlik değil!), 1A/AY = aylık, 3A = 3 aylık, 6A = 6 aylık, 1S = 1 saat.
 
-**Ozan'ın sistem mantığı:** TESPİT → TAKİP → GİRİŞ → ÇIKIŞ. Kesişme sadece tespittir, takibi başlatır. Giriş daha sonra gelebilir. Ozan'ın örneği: 1200'de kesişme, 600'e düşüş, 600'den giriş, 1500'de çıkış.
+**Kullanıcının sistem mantığı:** TESPİT → TAKİP → GİRİŞ → ÇIKIŞ. Kesişme sadece tespittir, takibi başlatır. Giriş daha sonra gelebilir. Kullanıcının örneği: 1200'de kesişme, 600'e düşüş, 600'den giriş, 1500'de çıkış.
 
-Ozan'a göre kesişmenin zaman dilimi büyüdükçe yükselişin gelme süresi de uzar: 4S'te günler, haftalıkta aylar, bazen 1 yıl. Haftalık kesişmeyi "sonunda yükseliş geldi mi" diye değerlendirir, aradaki düşüşe bakmaz.
-
-**Ozan'ın piyasa görüşü (Kasım 2026):** Boğa öncesi dibe yaklaşıyoruz. BTC belki ~45.000'e iner, sonra ~1,5 yıl yukarı yönlü yatay seyir, ardından boğa gelir. Bu yüzden boğa öncesi (haftalık) kesişmesi olan coinleri önemsiyor. Bu Ozan'ın tahmini. Veride bunu destekleyen ya da çürüten bir kanıt yok.
+Kullanıcıya göre kesişmenin zaman dilimi büyüdükçe yükselişin gelme süresi de uzar: 4S'te günler, haftalıkta aylar, bazen 1 yıl. Haftalık kesişmeyi "sonunda yükseliş geldi mi" diye değerlendirir, aradaki düşüşe bakmaz.
 
 ---
 
 ## 1. KESİN KURALLAR (ihlal etme)
 
 1. **Gerçek emir yok.** Sistem sadece okur, Telegram'a bildirim gönderir. Borsa hesabına bağlanmaz. "KAĞIT TAKİP" bölümleri sanal işlemdir.
-2. **Ozan'ın indikatör ve bot parametreleri sormadan değiştirilmez.** SAR ayarları, LRC uzunlukları, periyotlar, eşikler bunlara dahil.
+2. **Kullanıcının indikatör ve bot parametreleri sormadan değiştirilmez.** SAR ayarları, LRC uzunlukları, periyotlar, eşikler bunlara dahil.
 3. **Onaysız yeni bot, indikatör ya da tarama bölümü eklenmez.** Pusucu, v5 gibi eski projeler de buna dahil.
-4. **Her değişiklik gerekçesiyle önerilir, onay beklenir.** Onaydan sonra uygulanır. Commit mesajına "Ozan onayı + tarih" yaz.
+4. **Her değişiklik gerekçesiyle önerilir, onay beklenir.** Onaydan sonra uygulanır. Commit mesajına "Kullanıcı onayı + tarih" yaz.
 5. **Analizler sadece `analiz` dalında yapılır.** `main` dalına (canlı tarama) sadece onaylı değişiklik gider.
-6. **Doğrulanmamış kritik bilgi "doğrulamadım" diye işaretlenir.** Ozan'ın gönderdiği ekran görüntüleri ya da metinler başka bir yapay zekânın yorumu olabilir. Körü körüne kabul etme, kontrol et.
-7. **Doğrudan itiraz et.** Gereksiz onaylama ve övgü yapma. Veri Ozan'ın görüşüne aykırıysa açıkça söyle. Ozan haklıysa da kabul et.
+6. **Doğrulanmamış kritik bilgi "doğrulamadım" diye işaretlenir.** Kullanıcının gönderdiği ekran görüntüleri ya da metinler başka bir yapay zekânın yorumu olabilir. Körü körüne kabul etme, kontrol et.
+7. **Doğrudan itiraz et.** Gereksiz onaylama ve övgü yapma. Veri Kullanıcının görüşüne aykırıysa açıkça söyle. Kullanıcı haklıysa da kabul et.
 8. **Araştırmada kolaycılık yapma:**
-   - Sadece Ozan'ın getirdiği örnekleri test etme. Bütün zaman dilimlerine, bütün geçmişe ve bütün değişkenlere kendin bak.
+   - Sadece Kullanıcının getirdiği örnekleri test etme. Bütün zaman dilimlerine, bütün geçmişe ve bütün değişkenlere kendin bak.
    - Son 2–3 yılla sınırlama.
    - Her olayı nedeni ve sonucuyla birlikte incele.
-   - **Dönem seçimine dikkat et:** 2023 sonrasında altcoin boğası yaşanmadı. "Boğa öncesi kesişme, boğada ne yaptı" sorusunu 2023 sonrası veriyle test etmek yanlış. Bu hata bir kez yapıldı, Ozan sert tepki verdi.
+   - **Dönem seçimine dikkat et:** 2023 sonrasında altcoin boğası yaşanmadı. "Boğa öncesi kesişme, boğada ne yaptı" sorusunu 2023 sonrası veriyle test etmek yanlış. Bu hata bir kez yapıldı, Kullanıcı sert tepki verdi.
 9. Değerlendirmede her zaman **rastgele taban** ile karşılaştır (aynı filtre, rastgele mumlar). Sonuçları dönemlere ayır, ama dönemleri anlamlı seç (boğa ve ayı döngüleri).
 
 ---
 
 ## 2. ALTYAPI
 
-- **Depo:** `https://github.com/ZANcar/sinyal-tarama` (özel). Ozan'ın GitHub kullanıcı adı ZANcar.
+- **Depo:** bu depo (herkese açık).
 - **Dallar:**
   - `main`: Canlı tarama. Sadece onaylı değişiklik.
   - `analiz`: Bütün analiz betikleri. Push edilince `analiz.yml` iş akışını tetikler.
   - `veri`: Analiz çıktıları (büyük csv.gz dosyaları). Artifact indirme bazı ortamlarda engelli olduğu için veri git dalına konuyor.
-- **Ozan'ın bilgisayarı yok**, iPhone kullanıyor. Hetzner VPS Kasım 2026'da iptal edildi. Kaggle bırakıldı. Her şey **GitHub Actions** üzerinde çalışıyor.
+- Her şey **GitHub Actions** üzerinde çalışıyor.
 - **Telegram:** GitHub Secrets'ta `TG_TOKEN` ve `TG_CHAT` tanımlı. Bu ikisi yoksa tarama sadece ekrana yazar (kuru çalışma).
 - **Veri kaynağı:**
   - Binance spot herkese açık API. Sırayla denenen adresler: `data-api.binance.vision`, `api.binance.com`, `api1`, `api2`.
@@ -102,7 +98,7 @@ Taranan coinler: Binance'te işlem gören bütün spot USDT coinleri. Hariç tut
 Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve ETH yüklenir.
 
 **3.1 LRC sinyalleri (`scan_coin`):**
-- Uzunluklar: 4S → LRC300, 1G → LRC300, 1H → LRC75 ve LRC100 (30.11.2026 Ozan onayı; önceden LRC150/LRC100. Test: haftalık LONG + E kuralı LRC75 +50,1 / işlem başı +%9,1, LRC100 +37,1 / +%9,8, LRC150 +9,4 / +%3,6 ≈ taban). Haftalık mesajda LRC uzunluğu parantez içinde yazılır.
+- Uzunluklar: 4S → LRC300, 1G → LRC300, 1H → LRC75 ve LRC100 (30.11.2026 Kullanıcı onayı; önceden LRC150/LRC100. Test: haftalık LONG + E kuralı LRC75 +50,1 / işlem başı +%9,1, LRC100 +37,1 / +%9,8, LRC150 +9,4 / +%3,6 ≈ taban). Haftalık mesajda LRC uzunluğu parantez içinde yazılır.
 - Kesişmenin rengi sınıflandırmada önemsiz. Sınıf (`sinif`, K=2):
   - **LONG:** İki bant da son 2 mumda yukarı yönlü + mavi > kırmızı + kapanış iki bandın da üstünde.
   - **SHORT:** Bunun tersi.
@@ -113,25 +109,25 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 - **SAR birleşme:** Parabolic = Moderate = Fast aynı mumda. Son 20 mumda birleşme olmadıysa bildirilir.
 - Geçmiş ölçüm: sinyallerden 1/3/7 gün sonraki getiri, aynı koşullardaki rastgele mumlarla karşılaştırılır. Sadece bilgi amaçlı.
 
-**3.2 KAĞIT TAKİP (sanal işlem, kaldıraçsız, Ozan onayı 16.11.2026):**
+**3.2 KAĞIT TAKİP (sanal işlem, kaldıraçsız, Kullanıcı onayı 16.11.2026):**
 - Giriş: Günlük LRC300 LONG koşulu (kesişmeden sonra en fazla 10 gün içinde) + o gün HEPSİ UYUMLU. Giriş günlük kapanıştan.
 - +%30'a kadar stop: girişteki günlük SAR ortalaması.
 - +%30 görüldükten sonra 4S'e geçilir. Çıkış: 4S TSI kırmızı **ve** 4S kapanış 4S SAR ortalamasının altında.
 - En fazla 120 gün. Durum dosyası yok, her çalışmada geçmişten yeniden hesaplanır.
 - **Bu bölüm S3b'dir. Buradan gelen girişler 5x ile açılmaz** (2022'de tasfiye, bkz. 5. bölüm).
 
-**3.3 DİP uyarıları (4S, sanal, Ozan onayı 20.11.2026):** Stop −%10, hedef +%20, en fazla 24 mum (4 gün).
+**3.3 DİP uyarıları (4S, sanal, Kullanıcı onayı 20.11.2026):** Stop −%10, hedef +%20, en fazla 24 mum (4 gün).
 - **DİP DÖNÜŞ:** 4S TSI kırmızıdan yeşile döner + TSI < −0,5 + son 4 mumdaki en düşük TSI < −0,8 + kapanış 4S SAR ortalamasının üstünde + son 3 mumda turuncu kesişme yok. Testte n=58, PF 2,18.
 - **DİP KESİŞME:** LRC300 turuncu kesişme + son 4 mumdaki en düşük TSI < −0,8. Testte n=7, çok az örnek.
 
-**3.4 OLAY KURALLARI (sanal, kaldıraçsız, Ozan onayı 21.11.2026):** Kod `olay_takip` ve `ok_satirlari`, sabitler `OK_KURAL` içinde.
+**3.4 OLAY KURALLARI (sanal, kaldıraçsız, Kullanıcı onayı 21.11.2026):** Kod `olay_takip` ve `ok_satirlari`, sabitler `OK_KURAL` içinde.
 - **GÜNLÜK OLAY:**
   - Koşullar: Günlük LRC 20/50/100/300 turuncu kesişme mumu + hacim oranı < 0,7 + BTC günlükte UYUMSUZ + kapanış günlük SAR ortalamasının en fazla %5 altında.
   - Hacim oranı = son 5 mumun ortalama USDT hacmi ÷ ondan önceki 60 mumun medyanı.
   - BTC uyumsuz = BTC günlük TSI kırmızı ya da kapanış SAR ortalamasının altında.
   - Sanal işlem: −%30 / +%30 / 90 gün.
   - Testte önce +%30 %64, önce −%30 %31.
-  - LRC20, 2023 sonrasında negatif çıkmıştı (net −0,10), Ozan'ın isteğiyle dahil edildi.
+  - LRC20, 2023 sonrasında negatif çıkmıştı (net −0,10), Kullanıcının isteğiyle dahil edildi.
 - **HAFTALIK OLAY:**
   - Koşullar: Haftalık LRC 10/20/50/100 turuncu kesişme + haftalık TSI son 3 mumda yeşile dönmüş + coin en az 64 haftalık + son 20 haftada en yüksek kapanış ÷ en düşük kapanış ≤ 2.
   - Sanal işlem: −%50 / +%50 / 52 hafta.
@@ -139,7 +135,7 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 - Aynı mumda hem stop hem hedef görülürse STOP sayılır.
 - Kod, veri tabanındaki olaylarla birebir eşleşecek şekilde doğrulandı: günlükte son 3 ayda 9/9.
 
-**3.5 BOĞA ÖNCESİ KESİŞME (haftalık, spot için bilgi, Ozan onayı 22.11.2026):** Kod `bo_takip` ve `bo_satirlari`, sabitler `BO_LENS`, `BO_HAFTA`.
+**3.5 BOĞA ÖNCESİ KESİŞME (haftalık, spot için bilgi, Kullanıcı onayı 22.11.2026):** Kod `bo_takip` ve `bo_satirlari`, sabitler `BO_LENS`, `BO_HAFTA`.
 - **YENİ:** Haftalık LRC 50/75/100/150/200/250/300 turuncu kesişme mumu bu pencerede kapandı.
 - **TSI YEŞİL:** Son 26 haftada bu uzunluklardan turuncu kesişmesi olan (sonrasında aynı uzunlukta yeşil kesişme olmayan) coinde haftalık TSI bu pencerede kırmızıdan yeşile döndü.
 - Her satırda: aktif LRC uzunlukları, kesişmeden bu yana değişim, fiyatın son 2 yılın en düşüğüne oranı. Günlük özette aktif liste sayısı (22.11.2026 itibarıyla ~374 coin).
@@ -149,24 +145,24 @@ Zaman dilimleri ve mum sayıları: 4S (1500), 1G (1000), 1H (400). Önce BTC ve 
 - Zamanlanmış çalışmada mesaj sadece yeni sinyal veya olay varsa gider: `if not sig and not kt_olay and not dip_ev and not ok_olay and not bo_ev and not DAILY`.
 - UTC gününün ilk çalışmasında (DAILY) "çalışıyorum" mesajı, ölçüm sonuçları ve açık sanal işlem listeleri gönderilir.
 
-**Uludağ haftalık LRC kanalı + ilk SAR (Ozan onayı 23.11.2026, sadece BİLGİ):**
+**Uludağ haftalık LRC kanalı + ilk SAR (Kullanıcı onayı 23.11.2026, sadece BİLGİ):**
 - Kanal: haftalık kapanış, uzunluk 300, ±2 standart sapma doğrusal regresyon kanalı (Uludağ göstergesindeki `2, 2 … 300, 300` girdileri). Kalibrasyon: ons altın orta 4200 / alt ≈3257 = Uludağ'ın 4200 / 3250'si. 300 haftadan kısa geçmişte Uludağ'ın göstergesi bant çizmiyor (SUI örneği), taramada "veri yetersiz".
 - Her sinyal satırına kanal konumu Uludağ'ın yorumuyla eklenir: ÜSTTE "çok düşer", ALTTA "çok çıkar", İÇİNDE "oyalama". Altına ilk SAR satırı gelir: G/H/AY/3A/6A için 6 SAR'ın (AK SAR ayarları) şu anki mum değerlerinden fiyatın hemen altındaki (destek) ve üstündeki (direnç); (y) = yana atıyor.
 - Yeni bölüm "ULUDAG HAFTALIK LRC KANALI": hafta kapanışında banda üstten çıkış, alta iniş, medyan kesişmesi ve SAR-kanal birleşmesi (haftalık SAR çizgisinin alt bant / medyan / üst bant çizgisini SAR yön değiştirmeden kesmesi).
 - Bizim test (analiz, kanal300.py, günlük 300): bant üstü sonraki aylarda daha zayıf; bant altı 6 ayda tepki verdi (2023-26 1,07x, bant içi 0,75x) ama 2022 ayısında çalışmadı (0,47x) ve 1 yılda avantaj yok. Mesajlara bu yorum yazılmaz, sadece Uludağ'ınki.
 - Doğrulanmadı: Uludağ tablosundaki AY ve 6A SAR değerleri (SUI) bizim hesapla tutmadı, 3A birebir tuttu. 6A mumları Ocak/Temmuz başlangıçlı.
 
-**Turuncu yakın / LRC298 (Ozan onayı 23.11.2026, BİLGİ):** Uludağ: "298'de kesişme varsa büyük ihtimalle 300'de de olur." 4S ve G'de LRC298 turuncu kesişti ama LRC300 henüz kesişmediyse "TURUNCU YAKIN" satırı gelir (bantlar yukarı mı bilgisiyle). Test (analiz, lrc298.py, G): %88'inde 300 geldi, ortalama 2 gün sonra, arada fiyat ~1,00x. "%20 düzeltme sonrası iki bant yukarı dönünce" uyarısı ortalama 39 gün önce geliyor (%94 doğru) ama o andan kesişmeye fiyat ortalama 1,01x.
+**Turuncu yakın / LRC298 (Kullanıcı onayı 23.11.2026, BİLGİ):** Uludağ: "298'de kesişme varsa büyük ihtimalle 300'de de olur." 4S ve G'de LRC298 turuncu kesişti ama LRC300 henüz kesişmediyse "TURUNCU YAKIN" satırı gelir (bantlar yukarı mı bilgisiyle). Test (analiz, lrc298.py, G): %88'inde 300 geldi, ortalama 2 gün sonra, arada fiyat ~1,00x. "%20 düzeltme sonrası iki bant yukarı dönünce" uyarısı ortalama 39 gün önce geliyor (%94 doğru) ama o andan kesişmeye fiyat ortalama 1,01x.
 
-**Boğa öncesi kesişme uzunlukları (Ozan onayı 23.11.2026):** 50/75/100/150 (200/250/300 çıkarıldı). Uludağ: haftalık/aylık kesişmede 200 altı, günlükte 300 ve yakını. Test (analiz, hafta_ay_lrc.py): haftalık LRC200 kesişmeleri 52 haftada 0,34x (taban 0,66x); 200-300'ün kısa uzunluklarla örtüşmeyen kesişmeleri (n=138) 0,36x / 104 haftada 0,24x. 2021 boğası öncesinde bu uzunluklarda kesişme yok (veri yetmiyor).
+**Boğa öncesi kesişme uzunlukları (Kullanıcı onayı 23.11.2026):** 50/75/100/150 (200/250/300 çıkarıldı). Uludağ: haftalık/aylık kesişmede 200 altı, günlükte 300 ve yakını. Test (analiz, hafta_ay_lrc.py): haftalık LRC200 kesişmeleri 52 haftada 0,34x (taban 0,66x); 200-300'ün kısa uzunluklarla örtüşmeyen kesişmeleri (n=138) 0,36x / 104 haftada 0,24x. 2021 boğası öncesinde bu uzunluklarda kesişme yok (veri yetmiyor).
 
-**Aylık kesişme (Ozan onayı 23.11.2026, BİLGİ, spot):** Aylık LRC 10/20/50/75 turuncu kesişmesi; aylık mum kapanınca YENİ satırı, günlük mesajda son 6 ayın aktif listesi. Test: AY LRC20 12 ay ortanca her dönemde tabandan iyi; 2019-20 boğa öncesi AY LRC10 kesişmesi olanların %23'ü 100x (tüm coinler %15, az örnek). Ekim 2026 kapanışında 91 coinde aylık kesişme oldu.
+**Aylık kesişme (Kullanıcı onayı 23.11.2026, BİLGİ, spot):** Aylık LRC 10/20/50/75 turuncu kesişmesi; aylık mum kapanınca YENİ satırı, günlük mesajda son 6 ayın aktif listesi. Test: AY LRC20 12 ay ortanca her dönemde tabandan iyi; 2019-20 boğa öncesi AY LRC10 kesişmesi olanların %23'ü 100x (tüm coinler %15, az örnek). Ekim 2026 kapanışında 91 coinde aylık kesişme oldu.
 
 **Teknik not (Pine `ta.sar` uyumu):** `pine_sar`, Pine'ın davranışını birebir kopyalıyor. Yön değiştirme kontrolü, SAR son 2 mumun tepesine ya da dibine itilmeden önceki ham değer üzerinden yapılıyor. Bu yüzden canlı (kapanmamış) mumda görülen bir "yana atma" mum kapanınca kaybolabiliyor. Tarama sadece kapanmış mumlara bakar.
 
 **Taramayı kendin çalıştırmak (yerelde ya da Actions'ta):**
 ```
-git clone https://github.com/ZANcar/sinyal-tarama && cd sinyal-tarama
+git clone <depo adresi> && cd sinyal-tarama
 pip install -r requirements.txt
 python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
 ```
@@ -210,7 +206,7 @@ python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
   - **5x ile S3b ve S1+S3b: 8 pozisyonda 20.11.2022'de TASFİYE** (S1+S3b 100 → 1,2$). 6 pozisyonda tasfiye yok ama en büyük düşüş S3b %97, S1+S3b %80. S3b sadece kaldıraçsız kullanılır.
   - Eski "2025 sonrası 100 → 339$, tasfiye yok" sonucu kuralın seçildiği döneme bağlıydı, silindi.
 - **Pozisyon büyüklüğü, 2018–2026 (analiz_s1filtre.py, 22.11.2026):**
-  - S1 tek başına: sabit teminatla kâr ve düşüş doğrusal büyüyor, hiçbirinde tasfiye yok (5$: 179$/%8, 10$: 257$/%17, 15$: 336$/%25, 20$: 414$/%33). Risk modu %3: 249$/%10, yani 10$ ile aynı kâr, yarı düşüş. Pozisyon küçültmek kârı azaltıyor (Ozan haklıydı), ama "sabit 10$ en iyisi" genel olarak doğru değil; risk modu düşüşü belirgin azaltıyor.
+  - S1 tek başına: sabit teminatla kâr ve düşüş doğrusal büyüyor, hiçbirinde tasfiye yok (5$: 179$/%8, 10$: 257$/%17, 15$: 336$/%25, 20$: 414$/%33). Risk modu %3: 249$/%10, yani 10$ ile aynı kâr, yarı düşüş. Pozisyon küçültmek kârı azaltıyor, ama "sabit 10$ en iyisi" genel olarak doğru değil; risk modu düşüşü belirgin azaltıyor.
   - S3b veya S1+S3b 5x ile: sabit 10$ ve üstü 2022'de tasfiye ya da sıfıra yakın. Sadece risk modu ayakta kalıyor (S1+S3b, 8 poz, risk %3: 396$/%42; risk %2: 272$/%30). S3b yine de kaldıraçla önerilmez.
 - **S1'de filtre gerekli mi (2018–2026, aynı çıkış, aynı ay rastgele tabanı):**
   - S1 tam (LONG + SAR ort üstü + 4S/G TSI yeşil + BTC uyumlu): n=59, işlem başı +%5,4, %59 kazanan.
@@ -247,7 +243,7 @@ python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
 ## 6. AÇIK İŞLER VE BEKLEYENLER
 
 1. **Yapıldı (22.11.2026):** "Boğa öncesi kesişme" bölümü taramaya eklendi (bkz. 3.5).
-2. **Ozan "bekletelim, tekrar konuşalım" dedi:** Günlük olay işlemlerinde erken çıkış testi ("10. günde −%15'in altındaysa çık"). Veriye göre 10–30 günde −%15/−%25'e düşen işlemlerin %70–80'i stopla bitiyor. Ozan açmadan başlama.
+2. **Kullanıcı "bekletelim, tekrar konuşalım" dedi:** Günlük olay işlemlerinde erken çıkış testi ("10. günde −%15'in altındaysa çık"). Veriye göre 10–30 günde −%15/−%25'e düşen işlemlerin %70–80'i stopla bitiyor. Kullanıcı açmadan başlama.
 3. **Kapandı:** ARK kağıt kontrolü STOP (20.11.2026, −%5,8). Kayda göre BTC 4S uyumsuzdu; tek örnek.
 6. **Yapıldı (22.11.2026):** S1 filtre testi ve pozisyon büyüklüğü testi, sonuçlar 5. bölümde.
 4. Ertelenmiş fikirler:
@@ -256,17 +252,17 @@ python sinyal_tarama.py          # TG_TOKEN/TG_CHAT yoksa sadece ekrana yazar
    - Haftalık LRC100 takip sistemini taramaya eklemek (sadece kaldıraçsız notuyla)
 
    Hepsi onay gerektirir.
-5. **Bilinen veri sınırı:** Gate ve KuCoin geçmişi 2018 öncesine pek uzanmıyor. Daha eski veri için yeni bir kaynak bulunursa (Ozan TradingView'u sormuştu, API'si yok), boğa öncesi analiz 2017 döngüsüyle tekrar edilmeli.
+5. **Bilinen veri sınırı:** Gate ve KuCoin geçmişi 2018 öncesine pek uzanmıyor. Daha eski veri için yeni bir kaynak bulunursa (Kullanıcı TradingView'u sormuştu, API'si yok), boğa öncesi analiz 2017 döngüsüyle tekrar edilmeli.
 
 ---
 
 ## 7. ÇALIŞMA TARZI
 
-- Ozan yeni bir örnek (ekran görüntüsü) getirdiğinde:
+- Kullanıcı yeni bir örnek (ekran görüntüsü) getirdiğinde:
   1. Önce görseldeki bilgiyi veriyle doğrula.
   2. Aynı durumu `gunluk.csv.gz` ve `olaylar.csv.gz` üzerinde **bütün geçmişte** ara.
   3. Rastgele tabanla ve anlamlı dönemlerle karşılaştır.
   4. Sonucu sayılarla, kısa ve net söyle. Örnek bir istisnaysa bunu açıkça söyle.
 - Cevaplar telefondan okunacak: kısa paragraflar, gerekirse küçük bir tablo, en sonda tek bir net öneri ve onay sorusu.
 - Uzun listeleri .txt dosyası olarak ver.
-- Yanıldığında kabul et ve düzelt. Ozan haklı çıktığında bunu açıkça söyle.
+- Yanıldığında kabul et ve düzelt. Kullanıcı haklı çıktığında bunu açıkça söyle.

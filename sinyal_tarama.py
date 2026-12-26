@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # GUNLUK SINYAL TARAYICI (sadece okur, emir GONDERMEZ, hesaba baglanmaz)
 # Senin elle her gun yaptigin taramayi otomatik yapar: 4S / 1G / 1H'de YENI olusan
-#   - LRC kesisme (YESIL = crossunder, TURUNCU = crossover; LRC 300, haftalikta 75 ve 100 (30.11.2026: 150 -> 75, Ozan onayi))
+#   - LRC kesisme (YESIL = crossunder, TURUNCU = crossover; LRC 300, haftalikta 75 ve 100 (30.11.2026: 150 -> 75, kullanici onayi))
 #   - SAR birlesme (AK SAR kodundaki: Parabolic = Moderate = Fast)
 # Parametreler AK SAR'dan AYNEN: Parabolic 0.02/0.02/0.2, Moderate 0.01/0.02/0.2, Fast 0.01/0.03/0.2, LRC 300.
 # Her sinyalin yanina Uludag'in baktigi kosullar BILGI olarak yazilir (onceki dusus, bant yonu, coklu kesisme,
@@ -25,7 +25,7 @@ except Exception:
 WINDOW_HOURS = 4             # son kac saatte kapanan mumlardaki sinyaller (4 saatte bir calisir: 4)
 TFS = ['4h', '1d', '1w']
 BARS = {'4h': 1500, '1d': 1000, '1w': 400}
-LENS = {'4h': [300], '1d': [300], '1w': [75, 100]}   # 30.11.2026 Ozan onayi: E kurali testi LONG LRC75 +50.1 (+%9.1), LRC100 +37.1 (+%9.8), LRC150 +9.4 (+%3.6, taban +%3.4)
+LENS = {'4h': [300], '1d': [300], '1w': [75, 100]}   # 30.11.2026 kullanici onayi: E kurali testi LONG LRC75 +50.1 (+%9.1), LRC100 +37.1 (+%9.8), LRC150 +9.4 (+%3.6, taban +%3.4)
 PRIOR_W = {'4h': 1000, '1d': 730, '1w': 208}
 TF_MS = {'4h': 4 * 3600 * 1000, '1d': 86400 * 1000, '1w': 7 * 86400 * 1000}
 TF_NAME = {'4h': '4 SAAT', '1d': 'GUNLUK', '1w': 'HAFTALIK'}
@@ -51,7 +51,7 @@ FAPI_HOSTS = ['https://fapi.binance.com', 'https://fapi1.binance.com', 'https://
 FAPI = FAPI_HOSTS[0]
 STABLE = {'USDC', 'FDUSD', 'TUSD', 'USDP', 'DAI', 'EUR', 'AEUR', 'USDE', 'BUSD', 'PAXG', 'XUSD', 'USD1', 'RLUSD', 'EURI', 'USDT'}
 EXCLUDE_NONCRYPTO = True    # hisse/ETF tokenlari ve endeksler taranmaz (cikarilanlar ciktida listelenir)
-EXTRA_EXCL = {'BTCDOM', 'BFUSD', 'WBETH', 'BNSOL', 'USDS', 'WBTC', 'XAUT'}   # WBETH/BNSOL: stake edilmis ETH/SOL turevleri; USDS: stablecoin; WBTC: paketlenmis BTC; XAUT: altin tokeni (Ozan onayi 23.11.2026)
+EXTRA_EXCL = {'BTCDOM', 'BFUSD', 'WBETH', 'BNSOL', 'USDS', 'WBTC', 'XAUT'}   # WBETH/BNSOL: stake edilmis ETH/SOL turevleri; USDS: stablecoin; WBTC: paketlenmis BTC; XAUT: altin tokeni (kullanici onayi 23.11.2026)
 KEEP = {'SHIB', 'DGB', 'ALL', 'PREDICT', 'QNTB', 'PENGB', 'STXB', 'WENB'}          # B ile bitse de gercek kripto olanlar (zorla taranir)
 UNIVERSE = [
     '0GUSDT', '1000000MOGUSDT', '1000BONKUSDT', '1000CATUSDT', '1000CHEEMSUSDT', '1000FLOKIUSDT',
@@ -472,7 +472,7 @@ def scan_coin(sym, dfs, co_times, now_ms):
 
 
 # ---------------------- KAGIT TAKIP (gercek emir YOK) ----------------------
-# Kural (Ozan onayi 16.11.2026; analiz dalinda analiz_cikis2.py, E5):
+# Kural (kullanici onayi 16.11.2026; analiz dalinda analiz_cikis2.py, E5):
 #   GIRIS: gunluk LRC300 LONG kosulu (kesismeden sonra en fazla TAKIP_BARS['1d'] gun) + o gun HEPSI UYUMLU
 #          (G TSI yesil + H TSI yesil + kapanis G SAR ort ustu) -> gunluk kapanistan, KALDIRACSIZ.
 #   +%30'a kadar STOP: giristeki G SAR ort (fiyat oraya inerse cik).
@@ -573,7 +573,7 @@ def kt_satirlari(olay, acik, gunluk):
 
 
 # ---------------------- KAGIT TAKIP: DIP (4S, gercek emir YOK) ----------------------
-# Ozan onayi 20.11.2026 (analiz dalinda analiz_dip.py / analiz_dip2.py):
+# kullanici onayi 20.11.2026 (analiz dalinda analiz_dip.py / analiz_dip2.py):
 #   DIP DONUS  : 4S TSI (LinReg) kirmizidan yesile dondu, TSI degeri < -0.5 ve son 4 mumdaki en dusuk TSI < -0.8,
 #                kapanis 4S SAR ort ustunde, son 3 mumda turuncu kesisme yok   (testte n=58, PF 2.18)
 #   DIP KESISME: LRC300 turuncu kesisme mumu + son 4 mumdaki en dusuk TSI < -0.8 (testte n=7, cok az)
@@ -642,11 +642,11 @@ def dip_satirlari(ev):
 
 
 # ---------------------- KAGIT TAKIP: OLAY KURALLARI (G / H, gercek emir YOK, kaldiracsiz) ----------------------
-# Ozan onayi 21.11.2026. Kaynak: olay veri tabani (analiz dali olay_db.py), Binance butun coinler 2017-2026,
+# kullanici onayi 21.11.2026. Kaynak: olay veri tabani (analiz dali olay_db.py), Binance butun coinler 2017-2026,
 # iki donemde (2023 oncesi / sonrasi) ayri ayri tutarli, ayni filtre rastgele mumlarda belirgin zayif.
 #   GUNLUK OLAY : G LRC 20/50/100/300 turuncu kesisme mumu + hacim (son 5 mum ort / onceki 60 mum medyani) < 0.7
 #                 + BTC gunlukte UYUMSUZ (BTC G TSI kirmizi veya kapanis SAR ort alti) + kapanis G SAR ort'un en fazla %5 altinda
-#                 (testte: once +%30 %64, once -%30 %31). LRC20 2023 sonrasi negatifti; Ozan istegiyle (21.11.2026) dahil.
+#                 (testte: once +%30 %64, once -%30 %31). LRC20 2023 sonrasi negatifti; kullanici istegiyle (21.11.2026) dahil.
 #   HAFTALIK OLAY: H LRC 10/20/50/100 turuncu kesisme mumu + H TSI son 3 mumda yesile donmus + coin en az 64 haftalik
 #                 + son 20 haftada en yuksek/en dusuk kapanis <= 2 (testte: once +%50 %76, once -%50 %19)
 #   Kagit islem: giris kesisme mumu kapanisi; G: stop -%30 / hedef +%30 / 90 gun, H: stop -%50 / hedef +%50 / 52 hafta.
@@ -742,7 +742,7 @@ def ok_satirlari(olay, acik, gunluk):
 
 
 # ---------------------- BOGA ONCESI KESISME (haftalik, SPOT icin bilgi, gercek emir YOK) ----------------------
-# Ozan onayi 22.11.2026. Kaynak: analiz (2019-2020 toplanma -> 2021 boga): haftalik orta/uzun LRC turuncu kesismeler
+# kullanici onayi 22.11.2026. Kaynak: analiz (2019-2020 toplanma -> 2021 boga): haftalik orta/uzun LRC turuncu kesismeler
 # toplanma bolgesini isaretledi; kesismede almak ara dususu azaltti (H LRC100: -%40 gorme %21, rastgele %44), ama 100x coini SECMEDI.
 #   YENI KESISME: haftalik LRC 50/75/100/150/200/250/300 turuncu kesisme mumu bu pencerede kapandi.
 #   TSI DONUSU  : son 26 haftada bu uzunluklardan turuncu kesismesi olan (ve sonrasinda ayni uzunlukta yesil kesisme olmayan)
@@ -808,7 +808,7 @@ def bo_satirlari(ev, n_aktif, gunluk):
 
 
 # ---------------------- ULUDAG HAFTALIK LRC KANALI + ILK SAR (BILGI, gercek emir YOK) ----------------------
-# Ozan onayi 23.11.2026. Uludag'in LRC bandi: HAFTALIK kapanis, uzunluk 300, +-2 standart sapma dogrusal regresyon kanali
+# kullanici onayi 23.11.2026. Uludag'in LRC bandi: HAFTALIK kapanis, uzunluk 300, +-2 standart sapma dogrusal regresyon kanali
 # (gostergedeki ayarlar 2, 2 ... 300, 300; ons altinda orta 4200 / alt 3257 = Uludag 4200 / 3250). 300 haftadan kisa
 # gecmiste gosterge bant cizmiyor (SUI ornegi), burada da "veri yetersiz".
 # Uludag yorumu: ustune cikan cok duser, altina dusen cok cikar, icinde oyalama. Mesajlara SADECE onun yorumu yazilir.
@@ -961,7 +961,7 @@ def kanal_satirlari(ev, gunluk):
     return L
 
 
-# ---------------------- TURUNCU YAKIN: LRC298 (BILGI, Ozan onayi 23.11.2026) ----------------------
+# ---------------------- TURUNCU YAKIN: LRC298 (BILGI, kullanici onayi 23.11.2026) ----------------------
 # Uludag: "298'de kesisme varsa buyuk ihtimalle 300'de de olur." 4S ve G'de LRC298 turuncu kesismesi oldu, LRC300 henuz kesismedi.
 # Test (analiz lrc298.py, G, 2018-2026): 1066 olayin %88'inde 300 turuncu geldi, ortalama 2 mum sonra; arada fiyat ~1,00x.
 YAKIN_TF = ('4h', '1d')
@@ -994,7 +994,7 @@ def yakin_satirlari(ev):
 
 
 # ---------------------- AYLIK KESISME (BILGI, spot icin, gercek emir YOK) ----------------------
-# Ozan onayi 23.11.2026: "aylik, haftalik, gunluk, 4 saatlik hepsini tarayacagiz". Uludag: haftalik/aylik kesismede 200 alti.
+# kullanici onayi 23.11.2026: "aylik, haftalik, gunluk, 4 saatlik hepsini tarayacagiz". Uludag: haftalik/aylik kesismede 200 alti.
 # Uzunluklar 10/20/50/75 (Binance'te en fazla ~110 aylik mum; 75 = gunluk 300 -> haftalik 150 -> aylik oran).
 # Test (analiz hafta_ay_lrc.py): AY LRC20 turuncu 12 ay ortanca her donemde tabandan iyi (2023-26 1,01x / taban 0,59x);
 # 2019-2020 boga oncesi: AY LRC10 kesismesi olan coinlerin %23'u 100x gordu (tum coinler %15), az ornek. LRC50 zayif, 75 test edilemedi.

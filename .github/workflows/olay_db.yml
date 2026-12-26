@@ -1,5 +1,5 @@
 name: Olay veri tabani (haftalik guncelleme)
-# Ozan onayi 21.11.2026. Her pazar butun coinlerin butun gecmisini yeniden tarar, olaylar.csv.gz -> 'veri' dali.
+# kullanici onayi 21.11.2026. Her pazar butun coinlerin butun gecmisini yeniden tarar, olaylar.csv.gz -> 'veri' dali.
 # Taramayi ETKILEMEZ, emir GONDERMEZ. Kod analiz dalindaki olay_db.py. veri dalindaki diger dosyalar korunur (22.11.2026 duzeltme).
 on:
   schedule:
