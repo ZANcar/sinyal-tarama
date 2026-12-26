@@ -1,0 +1,30 @@
+name: Zamanli tetik (analiz taramalari)
+# Sadece analiz dalindaki bilgi taramalarini (hareket_tarama, haftalik_tarama) zamaninda baslatir.
+# Hicbir tarama kodunu, indikatoru veya main'deki diger isleri degistirmez. Bilgi amacli, emir yok.
+on:
+  schedule:
+    - cron: "37 3 * * *"   # her gun 06:37 TR (03:37 UTC): gunluk hareket + ivme dip tarama
+    - cron: "13 4 * * 1"   # her pazartesi 07:13 TR (04:13 UTC): haftalik tarama
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  tetikle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Gunluk tarama (cron)
+        if: github.event.schedule == '37 3 * * *'
+        run: gh workflow run hareket_tarama.yml --ref analiz
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+      - name: Haftalik tarama (cron)
+        if: github.event.schedule == '13 4 * * 1'
+        run: gh workflow run haftalik_tarama.yml --ref analiz
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+      - name: Elle calistirma
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          gh workflow run hareket_tarama.yml --ref analiz
+          gh workflow run haftalik_tarama.yml --ref analiz
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
