@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-4 kural testi (Roan'ın gönderisindeki kurallar, Ozan'ın sistemlerinden bağımsız)
+4 kural testi (Roan'ın gönderisindeki kurallar, kullanıcının sistemlerinden bağımsız)
 
 Kurallar (yazıldığı gibi):
  1) 1 dakikalık mum, önceki 15 dakikanın en yükseğinin üstünde (long) /

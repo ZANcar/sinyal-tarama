@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ (taramayi etkilemez) 06.12.2026 Ozan istegi: roket mumundan ONCE saatlik hacim ipucu veriyor mu?
+# TEK SEFERLIK ANALIZ (taramayi etkilemez) 06.12.2026 kullanici istegi: roket mumundan ONCE saatlik hacim ipucu veriyor mu?
 # Roket = dibe yakin (onceki kapanis <= 180 gun dibinin 1.4 kati) gunluk +%15 ve ustu kapanis (hareket basi tanimi).
 # Hareket baslangici h0 = roket gununde fiyatin onceki kapanisin +%5 ustune ilk ciktigi saat. Ozellikler h0'dan ONCEKI saatlerden.
 # Kontrol = ayni coinlerde roket olmayan rastgele gunler (h0 = rastgele saat). Taban hacim = gun basindan 72-24 saat onceki saatlik hacim medyani.

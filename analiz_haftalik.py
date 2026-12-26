@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ, Telegram'a mesaj GONDERMEZ)
-# Soru (Ozan, YFI ornegi): HAFTALIK (1H) LRC150 / LRC100 sinyalleri (taramadaki ile ayni tanim) guvenilir mi?
+# Soru (kullanici, YFI ornegi): HAFTALIK (1H) LRC150 / LRC100 sinyalleri (taramadaki ile ayni tanim) guvenilir mi?
 # Olay: kesisme + 4 hafta icinde LONG/SHORT kosulu (st.sinif), giris kosul haftasinin kapanisi.
 # Filtreler (LONG etiketinin haftalik karsiligi): H TSI yesil, AY TSI yesil, kapanis haftalik SAR ort ustunde.
 # Ek: bant mesafesi, kesismeden onceki 26 haftalik dusus.

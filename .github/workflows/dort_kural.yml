@@ -1,5 +1,5 @@
-name: 4 kural testi (Roan gonderisi, tek seferlik, Ozan 16.12.2026)
-# Ozan'in sistemlerinden bagimsiz. Emir GONDERMEZ. Sonuc 'veri' dalina.
+name: 4 kural testi (Roan gonderisi, tek seferlik, kullanici 16.12.2026)
+# kullanicinin sistemlerinden bagimsiz. Emir GONDERMEZ. Sonuc 'veri' dalina.
 on:
   push:
     branches: [analiz]

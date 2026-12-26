@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# PORTFOY SIMULASYONU, Ozan'in gercek ayarlari: 100$ kasa, CROSS marjin, 5x, islem basi 10$ teminat (50$ pozisyon), en fazla N pozisyon.
+# PORTFOY SIMULASYONU, simulasyon ayarlari: 100$ kasa, CROSS marjin, 5x, islem basi 10$ teminat (50$ pozisyon), en fazla N pozisyon.
 # Sistemler:
 #   S1 (4S): LRC300 LONG kosulu + HEPSI UYUMLU + BTC uyumlu. Stop giristeki 4S SAR ort, hedef +%20, en fazla 4 gun.
 #   S2 (HAFTALIK): H LRC100 turuncu kesisme -> fiyat kesisme fiyatinin %30 altina iner -> sonra gunluk HEPSI UYUMLU -> al.

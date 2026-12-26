@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ). Ozan onayi 22.11.2026.
+# TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ). kullanici onayi 22.11.2026.
 # SORU 3: S1'deki filtre (HEPSI UYUMLU + BTC uyumlu) gerekli mi? Ayni rastgele giris testi, filtresiz LONG sinyalleriyle:
 #   S1      = 4S LONG + kapanis SAR ort ustu + 4S TSI yesil + G TSI yesil + BTC uyumlu   (mevcut)
 #   S1_tsi  = 4S LONG + kapanis SAR ort ustu + 4S TSI yesil + G TSI yesil              (BTC yok)

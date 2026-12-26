@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ 06.12.2026 Ozan istegi: 1dk hacim >= mcap %5 olaylarinda (hacim_mcap_dk.csv.gz) agresif ALIM payi
+# TEK SEFERLIK ANALIZ 06.12.2026 kullanici istegi: 1dk hacim >= mcap %5 olaylarinda (hacim_mcap_dk.csv.gz) agresif ALIM payi
 # (taker buy quote / quote hacim) ile sonraki fiyat degisimi. Kural yok, sadece fiyata etkisi.
 import time, numpy as np, pandas as pd, requests
 from concurrent.futures import ThreadPoolExecutor

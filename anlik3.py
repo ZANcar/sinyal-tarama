@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ 06.12.2026 Ozan istegi: ANLIK AL-SAT, ESIK %3.
+# TEK SEFERLIK ANALIZ 06.12.2026 kullanici istegi: ANLIK AL-SAT, ESIK %3.
 # Olay: 1 dakikada hacim >= onceki dakika mcap'inin %3'u VE o dakikada agresif alim payi >= %60 (coin-gun basina ilk olay).
 # Giris (A) dakika kapanisi, (B) 1 saniyelik veride birikimli hacim %3'u ve birikimli alim payi %60'i gectigi ilk saniye.
 # Cikis: tepeden %2 / %3 geri gelince (1sn veri, temkinli). Sure siniri yok (en fazla ~24 saat). Komisyon dahil degil.

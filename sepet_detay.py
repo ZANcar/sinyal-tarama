@@ -1,4 +1,4 @@
-# TEK SEFERLIK (analiz dali, emir YOK): Ozan'in gonderdigi sepetteki coinlerin CoinGecko ayrintilari.
+# TEK SEFERLIK (analiz dali, emir YOK): kullanicinin gonderdigi sepetteki coinlerin CoinGecko ayrintilari.
 import requests, time, pandas as pd, json
 IDS='evaa-protocol folks aevo-exchange based-one kyber-network-crystal chainopera-ai vana impossible-cloud-network-token zencash enjincoin paris-saint-germain-fan-token bubblemaps wazirx space-id stellar dash atletico-madrid prometeus saga-2 biconomy momentum-3 infinex-2 mubarak thena avantis dogecoin bitlayer-bitvm'.split()
 def get(url, **p):

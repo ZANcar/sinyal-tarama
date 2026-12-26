@@ -1,4 +1,4 @@
-# DIP + ILK IVME taramasi (Ozan onayi 18.12.2026). Bilgi amacli, emir yok.
+# DIP + ILK IVME taramasi (kullanici onayi 18.12.2026). Bilgi amacli, emir yok.
 # Fikir: dibi tahmin etme; dipteki coin ilk +%10'u yapinca bin.
 # Test 18.12 (her gun ayri sayildi, 30 gun, +%20 hedef / -%15 stop):
 #   dip + son 3 gun >= +%10                         2025-26: kazanma %54, islem basi +%5.6 | 2026: %47, +%4.0

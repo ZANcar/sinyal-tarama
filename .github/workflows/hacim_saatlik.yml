@@ -1,4 +1,4 @@
-name: Saatlik hacim roket oncesi testi (tek seferlik, Ozan 06.12.2026)
+name: Saatlik hacim roket oncesi testi (tek seferlik, kullanici 06.12.2026)
 on:
   push:
     branches: [analiz]

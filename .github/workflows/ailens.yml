@@ -1,4 +1,4 @@
-name: AI Agent Lens testi (tek seferlik, Ozan istegi 03.12.2026)
+name: AI Agent Lens testi (tek seferlik, kullanici istegi 03.12.2026)
 on:
   push:
     branches: [analiz]

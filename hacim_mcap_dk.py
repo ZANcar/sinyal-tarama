@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ (taramayi etkilemez) 06.12.2026 Ozan istegi:
+# TEK SEFERLIK ANALIZ (taramayi etkilemez) 06.12.2026 kullanici istegi:
 # (1) 1 DAKIKALIK mumda hacim >= bir onceki dakikanin marketcap'inin %5'i (mcap = onceki dakika kapanisi x 22.11 dolasimdaki arz)
 # (2) 1 SANIYELIK mumda ayni kosul (Binance'in en kucuk zaman dilimi 1s; 5s yok). 1s olaylari, 1dk olaylarinin alt kumesidir.
 # Hacim = Binance spot quote hacmi. Coin-gun basina ILK olay. Sonrasinda fiyat ne olmus: 1s/1dk/gunluk kapanislara gore.

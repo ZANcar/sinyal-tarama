@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Ozan'in sistemi: TESPIT (haftalik turuncu kesisme, fiyat g) -> TAKIP (1 yil) -> GIRIS -> CIKIS. Kaldiracsiz.
+# kullanicinin sistemi: TESPIT (haftalik turuncu kesisme, fiyat g) -> TAKIP (1 yil) -> GIRIS -> CIKIS. Kaldiracsiz.
 # Girisler (gunluk veride, kesisme haftasi kapandiktan sonra):
 #   G1: fiyat g*0.70'e iner (limit alim; bosluk varsa acilistan)
 #   G2: once g*0.70'e iner, SONRA gunluk HEPSI UYUMLU (G TSI yesil + H TSI yesil + kapanis G SAR ort ustu) -> kapanistan al

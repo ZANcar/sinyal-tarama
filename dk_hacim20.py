@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ 07.12.2026 Ozan istegi: 2 yil dibine yakin (<=1.3x) coinlerde 1 DAKIKALIK hacim artisi dakikalar icinde fiyati yukseltiyor mu?
+# TEK SEFERLIK ANALIZ 07.12.2026 kullanici istegi: 2 yil dibine yakin (<=1.3x) coinlerde 1 DAKIKALIK hacim artisi dakikalar icinde fiyati yukseltiyor mu?
 # 1500 rastgele dip-bolgesi coin-gunu (2025-2026). Her gun icin 1dk mumlar. Tetik tanimlari (her biri ayri; gun icindeki ILK tetik):
 #  onceki dakikaya gore hacim +%20 / 2x / 5x ; son 60 dk ortalamasina gore 1.2x / 2x / 5x / 10x ; ayrica "ve o dakika yesil" varyanti.
 # Sonuc: tetik dakikasi kapanisindan 5/15/60 dk sonra ve gun sonu getirisi; gun icinde ONCE +%5 mi ONCE -%5 mi.

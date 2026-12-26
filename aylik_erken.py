@@ -24,7 +24,7 @@ def tara(st,D):
         kh,kl,kc=K.high.values,K.low.values,K.close.values; mi=len(K)
         SM=np.array([x for _,x in st._sar6(kh,kl,kc)])
         ilk_tur=len([x for x in list(u20)+list(d20) if x>=20])==0
-        yesil6=bool(((d20<mi)&(d20>=mi-6)).any()); sar_ust=bool((SM[:,-1]>kc[-1]).all()); hareket=kc[-1]/kl[max(0,mi-21):mi].min()>=1.9   # aylik sinir %90 (28.11 testi, Ozan onayi)
+        yesil6=bool(((d20<mi)&(d20>=mi-6)).any()); sar_ust=bool((SM[:,-1]>kc[-1]).all()); hareket=kc[-1]/kl[max(0,mi-21):mi].min()>=1.9   # aylik sinir %90 (28.11 testi, kullanici onayi)
         if not (h20[-1]<l20[-1]): continue                    # LRC20 su an yesil durumda degilse atla
         a=lin_end(H,20); b=lin_end(L,20); gerek=H[-1]+(b-a)/W20; r=gerek/c-1
         lrc19=(len(kapali)-1) in set(up19.tolist())

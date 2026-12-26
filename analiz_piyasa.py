@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Soru (Ozan, 2Z / SAGA ornegi): LONG sinyalinin sonucunu PIYASA GENELI (BTC) degistiriyor mu?
+# Soru (kullanici, 2Z / SAGA ornegi): LONG sinyalinin sonucunu PIYASA GENELI (BTC) degistiriyor mu?
 # Olaylar: analiz_mesafe.analiz ile ayni (4S ve G LONG kosulu, uyum = 4S/G TSI, ust TSI, SAR ort).
 # BTC baglami (sinyal mumuyla AYNI anda kapanan BTC mumu, ayni zaman dilimi):
 #   btc_uyum   : BTC TSI yesil + BTC kapanis SAR ort ustunde

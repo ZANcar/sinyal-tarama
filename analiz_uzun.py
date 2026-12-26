@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Soru (Ozan): Haftalik TURUNCU kesismeden (mavi kirmiziyi yukari keser) sonra, sure sinirindan bagimsiz, yukselis olmus mu?
+# Soru (kullanici): Haftalik TURUNCU kesismeden (mavi kirmiziyi yukari keser) sonra, sure sinirindan bagimsiz, yukselis olmus mu?
 # Giris: kesisme haftasinin kapanisi. Olculen: 26 / 52 hafta icinde ve bugune kadar en yuksek fiyat,
 # +%20 / +%50 / +%100'e ulasma, ulasana kadar en buyuk dusus, ulasma suresi, bugunku getiri.
 # Karsilastirma: ayni olculerle RASTGELE haftalar (ayni coinler, ayni donem).

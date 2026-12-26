@@ -1,4 +1,4 @@
-# DIP + 6 SAR ALTTA + HAFTALIK ALTTAN YANA ATAN SAR taramasi (Ozan onayi 07.12.2026). Bilgi amacli, emir yok.
+# DIP + 6 SAR ALTTA + HAFTALIK ALTTAN YANA ATAN SAR taramasi (kullanici onayi 07.12.2026). Bilgi amacli, emir yok.
 # Test 07.12 (2025-26, giris kurulum gunu kapanisi, 30 gun): +%20 hedef / -%15 stop -> once hedef 87, once stop 23, 30 gunde ikisi de yok 26.
 # Kosullar: (1) kapanis <= 2 yillik (730 gun) en dusuk fiyatin 1,3 kati; (2) gunluk 6 SAR'in hepsi kapanisin altinda;
 #           (3) son KAPANMIS haftada en az bir haftalik SAR bir onceki haftayla ayni (yana atan) ve haftalik kapanisin altinda.

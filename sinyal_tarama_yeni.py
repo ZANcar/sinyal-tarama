@@ -472,7 +472,7 @@ def scan_coin(sym, dfs, co_times, now_ms):
 
 
 # ---------------------- KAGIT TAKIP (gercek emir YOK) ----------------------
-# Kural (Ozan onayi 16.11.2026; analiz dalinda analiz_cikis2.py, E5):
+# Kural (kullanici onayi 16.11.2026; analiz dalinda analiz_cikis2.py, E5):
 #   GIRIS: gunluk LRC300 LONG kosulu (kesismeden sonra en fazla TAKIP_BARS['1d'] gun) + o gun HEPSI UYUMLU
 #          (G TSI yesil + H TSI yesil + kapanis G SAR ort ustu) -> gunluk kapanistan, KALDIRACSIZ.
 #   +%30'a kadar STOP: giristeki G SAR ort (fiyat oraya inerse cik).
@@ -573,7 +573,7 @@ def kt_satirlari(olay, acik, gunluk):
 
 
 # ---------------------- KAGIT TAKIP: DIP (4S, gercek emir YOK) ----------------------
-# Ozan onayi 20.11.2026 (analiz dalinda analiz_dip.py / analiz_dip2.py):
+# kullanici onayi 20.11.2026 (analiz dalinda analiz_dip.py / analiz_dip2.py):
 #   DIP DONUS  : 4S TSI (LinReg) kirmizidan yesile dondu, TSI degeri < -0.5 ve son 4 mumdaki en dusuk TSI < -0.8,
 #                kapanis 4S SAR ort ustunde, son 3 mumda turuncu kesisme yok   (testte n=58, PF 2.18)
 #   DIP KESISME: LRC300 turuncu kesisme mumu + son 4 mumdaki en dusuk TSI < -0.8 (testte n=7, cok az)

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# TEK SEFERLIK ANALIZ: 6 AYLIK grafikte LRC10 / LRC20 kesismeleri (Ozan istegi). Aylik Binance verisinden 6A mum (Ocak/Temmuz baslangicli).
+# TEK SEFERLIK ANALIZ: 6 AYLIK grafikte LRC10 / LRC20 kesismeleri (kullanici istegi). Aylik Binance verisinden 6A mum (Ocak/Temmuz baslangicli).
 import numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 import sinyal_tarama as st

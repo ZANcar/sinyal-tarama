@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ (taramayi etkilemez) 03.12.2026 Ozan istegi:
+# TEK SEFERLIK ANALIZ (taramayi etkilemez) 03.12.2026 kullanici istegi:
 # Saatlik taramadaki 4 SAAT LRC300 LONG sinyali (kesisme + 30 mum icinde ilk LONG kosulu, main ile ayni) -> E kurali
 # A) +%50 hedef, +%20 gorulunce stop girise, stop -%50 (simdiki E)   B) +%20 hedef, stop -%50
 # Karsilastirma: ayni coinlerde rastgele 4s mumlarda giris.

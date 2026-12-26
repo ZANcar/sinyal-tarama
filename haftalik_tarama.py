@@ -21,7 +21,7 @@ def tara(st,D):
             if not len(up): continue
             j=int(up[-1]); di=int(si[j])
             if n-1-di>213 or (dn>j).any(): continue        # son 7 ay icinde ve o zamandan beri yesil yok
-            yesil=((dn<j)&(dn>=j-pen)).any(); sar_ust=(SP[:,j]<pc[j]).sum()==0; har=pc[j]/pl[max(0,j-20):j+1].min()>=(1.9 if kod=='M' else 1.7)   # hareketini yapmis sinir: haftalik %70, aylik %90 (28.11 testi, Ozan onayi)
+            yesil=((dn<j)&(dn>=j-pen)).any(); sar_ust=(SP[:,j]<pc[j]).sum()==0; har=pc[j]/pl[max(0,j-20):j+1].min()>=(1.9 if kod=='M' else 1.7)   # hareketini yapmis sinir: haftalik %70, aylik %90 (28.11 testi, kullanici onayi)
             stt=0; gir=None; tet=None
             for k in range(di,n):
                 if stt==0:
@@ -69,7 +69,7 @@ def yaz(R,son_t):
             L.append(f"{'*' if r.kombi else ' '} {r.coin:10s} kesisme {r.kesisme} @{f(r.k_fiyat)} | simdi {f(r.fiyat)} ({r.degisim*100:+.0f}%) | {durum} | mum yarisi {f(r.mum_yarisi)} | h.SAR {f(r.h_sar)} | pencere {r.pencere_sonu}"+f" | {r.ref_tip}e gore +%30 {f(r.h30)}{'[OK]' if r.ok30 else ''} +%50 {f(r.h50)}{'[OK]' if r.ok50 else ''} tepeden-%35 {f(r.cik35)}"+(f" | eksik: {', '.join(eksik)}" if eksik else ''))
     return '\n'.join(L)
 
-# ALTTAN YANA ATAN SAR + TSI YESIL (haftalik) - bilgi satiri, 03.12.2026 Ozan onayi.
+# ALTTAN YANA ATAN SAR + TSI YESIL (haftalik) - bilgi satiri, 03.12.2026 kullanici onayi.
 # Kural: kapanan haftada 6 haftalik SAR'dan biri yatay kaldi (yana atti) ve fiyatin altinda; haftalik TSI(9,3) LinReg10 yukselen (yesil).
 # Giris tetigi: SONRAKI hafta bu haftanin tepesi kirilirsa. Test (03.12, tum gecmis, E kurali): 973 islem, 369 poz / 207 neg, islem basi +%8,7;
 # son 2 yil +%4,7 (ayni donem rastgele -%2,5); 2019-2021'de rastgeleden zayif. Yardimci sinyal, kombi kadar guclu degil.

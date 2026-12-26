@@ -1,4 +1,4 @@
-name: LRC 4s E kurali testi (tek seferlik, Ozan 03.12.2026)
+name: LRC 4s E kurali testi (tek seferlik, kullanici 03.12.2026)
 on:
   push:
     branches: [analiz]

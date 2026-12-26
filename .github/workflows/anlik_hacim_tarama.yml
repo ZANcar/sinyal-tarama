@@ -1,4 +1,4 @@
-name: Anlik hacim taramasi (tek seferlik, Ozan 06.12.2026)
+name: Anlik hacim taramasi (tek seferlik, kullanici 06.12.2026)
 on:
   push:
     branches: [analiz]

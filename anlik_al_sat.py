@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ 06.12.2026 Ozan istegi: ANLIK AL-SAT. Giris: 1 dakikada hacim >= mcap %5 VE agresif alim payi >= %60 (hacim_taker.csv.gz).
+# TEK SEFERLIK ANALIZ 06.12.2026 kullanici istegi: ANLIK AL-SAT. Giris: 1 dakikada hacim >= mcap %5 VE agresif alim payi >= %60 (hacim_taker.csv.gz).
 # Giris ani iki sekilde: (A) olay dakikasinin kapanisi  (B) 1 SANIYELIK veride, dakika icinde birikimli hacim mcap %5'i gectigi ve birikimli alim payi >= %60 oldugu ILK saniyenin kapanisi.
 # Cikis: girisden sonraki en yuksek fiyattan %2 / %3 geri gelince (1 saniyelik veriyle; ayni saniyede once stop kontrolu, sonra tepe guncellemesi = temkinli). Sure siniri yok (en fazla 24 saat).
 import time, numpy as np, pandas as pd, requests

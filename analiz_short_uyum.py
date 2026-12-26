@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ, Telegram'a mesaj GONDERMEZ)
-# Soru (Ozan, QNT ornegi): SHORT kosulu olusan kesismelerde (bantlar fiyatin ustunde ve asagi yonlu),
+# Soru (kullanici, QNT ornegi): SHORT kosulu olusan kesismelerde (bantlar fiyatin ustunde ve asagi yonlu),
 # LONG etiketinin AYNASI olan filtreler sonucu degistiriyor mu?
 #   SHORT uyum: 4S TSI kirmizi (LinReg(TSI) dusuyor) + ust TF TSI kirmizi + kapanis SAR ort ALTINDA
 # Ek: fiyatin banda mesafesi = 1 - kapanis / min(mavi, kirmizi)  (SHORT kosulunda hep >= 0)

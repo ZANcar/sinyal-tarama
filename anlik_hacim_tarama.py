@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANLIK TARAMA (07.12.2026 Ozan istegi). Bilgi amacli, emir yok.
+# TEK SEFERLIK ANLIK TARAMA (07.12.2026 kullanici istegi). Bilgi amacli, emir yok.
 # Tum aktif USDT spot coinleri: gunluk (730 gun), 4 saatlik ve 1 saatlik SON KAPANAN mumlar.
 # Kural (07.12 testi): 2 yil dibinin <=1.3 kati + son 5 gunde gunluk hacim >= 3x (20 gun medyani) + o hacim gunu sert dusus (-%10 alti) degil.
 # Ek: son kapanan 4s ve 1s mumda hacim kati (coinin kendi son 20 gunluk ayni periyot medyanina gore) ve fiyat degisimi;

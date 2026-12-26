@@ -35,7 +35,7 @@ def yaz(S,son_t):
     dun=pd.Timestamp(son_t).date()
     L=[f'HAREKET BASI TARAMASI (bilgi, emir yok) - {dun} kapanisina kadar',
        'Kural (27.11 testi; dibe yakinlik siniri 28.11 itibariyla %40): onceki kapanis 180 gun dibinin en fazla %40 ustunde, +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.',
-       'Cikis (Ozan secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)',
+       'Cikis (kullanici secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)',
        'KOMBI = haftalik LRC75 kesismeye yakin (testte en iyi grup: 1 yilda +%50 %90-93, 54 olay). Digerleri: ~%80, daha cok derin dusus.']
     yeni=[x for x in S if x['yeni']]; gor=[x for x in S if any(v[1]==dun for v in x['sev'].values())]
     acik=[x for x in S if not x['yeni'] and x not in gor and x['son_gecerli']>dun and any(v[1] is None for v in x['sev'].values())]
@@ -47,7 +47,7 @@ def yaz(S,son_t):
         L.append(f'\n--- {ad} ---'); L+= [sat(x) for x in sorted(lst,key=lambda x:(not x['kombi'],x['coin']))] or ['yok']
     return '\n'.join(L), len(yeni)+len(gor)
 
-# 2G LRC300 TURUNCU + HAREKETINI YAPMAMIS (03.12.2026 testi, Ozan onayi): 2 gunluk mum (epoch hizali), LRC300 turuncu kesisme,
+# 2G LRC300 TURUNCU + HAREKETINI YAPMAMIS (03.12.2026 testi, kullanici onayi): 2 gunluk mum (epoch hizali), LRC300 turuncu kesisme,
 # kesisme mumunda kapanis / son 21 mumun dibi < 1.7. Testte (tum gecmis, E kurali): 896 sinyal, 367 poz / 109 neg / 345 basabas, toplam +129, islem basi +%15.7.
 def tara2g(st,D):
     son_t=D.tarih.max(); S=[]

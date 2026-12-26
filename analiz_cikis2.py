@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Soru (Ozan): Gunluk LONG + HEPSI UYUMLU girisinden sonra ZIRVEYE en yakin cikis hangi kural?
+# Soru (kullanici): Gunluk LONG + HEPSI UYUMLU girisinden sonra ZIRVEYE en yakin cikis hangi kural?
 # Olcu: yakalama orani = getiri / (girisle 120 gun icindeki zirve arasi hareket); zirveden geri verilen.
 # Cikislar (hepsi en fazla 120 gun, kaldiracsiz, komisyon %0.1):
 #   B : gunluk kapanis G SAR ort altinda

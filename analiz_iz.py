@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Soru (Ozan, CYBER / RARE): Buyuk hareketlerden ONCE fiyatta bir iz var mi?
+# Soru (kullanici, CYBER / RARE): Buyuk hareketlerden ONCE fiyatta bir iz var mi?
 # Pompa: 4S mum t kapanisindan sonraki 6 mum (1 gun) icinde en yuksek >= +%30.  "baslangic" = onceki 6 mumda pompa yoktu.
 # Her 4S mum icin (sadece o ana kadar bilinen veriyle) ozellikler hesaplanir; P(pompa baslangici | ozellik) / taban = KAT.
 import time

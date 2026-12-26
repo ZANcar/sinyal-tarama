@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Soru (Ozan, DASH ornegi): Gunluk LONG + HEPSI UYUMLU sinyallerinde buyuk hareketleri yakalamak icin hangi CIKIS?
+# Soru (kullanici, DASH ornegi): Gunluk LONG + HEPSI UYUMLU sinyallerinde buyuk hareketleri yakalamak icin hangi CIKIS?
 # Giris: gunluk LRC300 LONG kosulu (kesismeden sonra, taramadaki tanim) + HEPSI UYUMLU (G TSI, H TSI, SAR ort) -> kapanistan, kaldiracsiz.
 # Cikislar:
 #   A: hedef +%20, stop giristeki SAR ort, en fazla 10 gun (bizim kural 4)

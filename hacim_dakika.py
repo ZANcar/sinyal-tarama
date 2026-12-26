@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ (taramayi etkilemez) 06.12.2026 Ozan istegi: roket oncesi 1 DAKIKALIK hacim ipucu veriyor mu?
+# TEK SEFERLIK ANALIZ (taramayi etkilemez) 06.12.2026 kullanici istegi: roket oncesi 1 DAKIKALIK hacim ipucu veriyor mu?
 # Girdi: hacim_saatlik.csv.gz (ayni roket ve kontrol gunleri, h0 saati). h0 dakikasi = roket gununde fiyatin onceki gun kapanisinin
 # +%5 ustune ilk ciktigi DAKIKA (kontrolde h0 saatinde rastgele dakika). Taban = h0'dan once 1000..120 dakika arasi dakikalik hacim medyani.
 import time, numpy as np, pandas as pd, requests

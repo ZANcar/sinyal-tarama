@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ, Telegram'a mesaj GONDERMEZ)
-# Soru (Ozan, 2Z / SAGA ornegi): LONG kosulu olusan kesismelerde, fiyatin LRC bandina MESAFESI sonucu degistiriyor mu?
+# Soru (kullanici, 2Z / SAGA ornegi): LONG kosulu olusan kesismelerde, fiyatin LRC bandina MESAFESI sonucu degistiriyor mu?
 #   mesafe = kapanis / max(mavi, kirmizi) - 1  (LONG kosulunda kapanis bandin ustunde oldugu icin hep >= 0)
 # Ek: sinyal anindaki TSI degeri (ozellikle -0.8 alti, "dipten donus").
 # Sonuc: LONG yonunde 4 gun (4S) / 10 gun (G) icinde %10 yukselis/dusus orani, sadece sure LONG getirisi,

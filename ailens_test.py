@@ -1,4 +1,4 @@
-# TEK SEFERLIK ANALIZ (taramayi etkilemez, emir yok). Ozan istegi 03.12.2026.
+# TEK SEFERLIK ANALIZ (taramayi etkilemez, emir yok). kullanici istegi 03.12.2026.
 # roan-maverick/tradingview-indicator-for-ai-agents "ai-agent-lens.pine" varsayilan ayarlariyla birebir kopya:
 # skor (trend/momentum/guc/hacim/HTF 20'ser), esik 70 yukari kesisme, rejim filtresi (TREND_DOWN'da long yok,
 # TREND_UP'ta short yok, HIGH_VOL'de sinyal yok), giris = sinyal mumu kapanisi, stop 1.5*ATR14, T1 1.5R (kapatmaz), T2 3R kapatir,

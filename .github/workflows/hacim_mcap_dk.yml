@@ -1,4 +1,4 @@
-name: Dakika ve saniye hacim mcap testi (tek seferlik, Ozan 06.12.2026)
+name: Dakika ve saniye hacim mcap testi (tek seferlik, kullanici 06.12.2026)
 on:
   push:
     branches: [analiz]

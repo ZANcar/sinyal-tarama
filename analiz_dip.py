@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # TEK SEFERLIK ANALIZ (taramayi ETKILEMEZ, emir GONDERMEZ)
-# Soru (Ozan, RARE ornegi): LRC300 TURUNCU kesisme mumunda TSI dipteyken (< -0.8 / -0.5) kirmizidan YESILE donuyorsa
+# Soru (kullanici, RARE ornegi): LRC300 TURUNCU kesisme mumunda TSI dipteyken (< -0.8 / -0.5) kirmizidan YESILE donuyorsa
 # kisa surede guclu yukselis geliyor mu?
 # Olay: turuncu kesisme mumu i (mavi kirmiziyi yukari keser). TSI degeri ve renk (LinReg(TSI) yukseliyor = yesil)
 #   'donus' = bu mumda yesil, onceki mumda kirmizi; 'yesil' = bu mumda yesil.
@@ -104,7 +104,7 @@ def main():
             except Exception as er:
                 print('hata', s, er)
     df = pd.DataFrame(ev)
-    S = ['TURUNCU KESISME + TSI DIPTE YESILE DONUS (Ozan, RARE ornegi) | LRC300 | kaldirilmis coinler dahil',
+    S = ['TURUNCU KESISME + TSI DIPTE YESILE DONUS (kullanici, RARE ornegi) | LRC300 | kaldirilmis coinler dahil',
          'Giris kesisme mumu kapanisi. "donus" = TSI (LinReg) kesisme mumunda ya da 2 mum oncesine kadar kirmizidan yesile dondu.',
          'Karsilastirma "kesismesiz" = kesisme yokken (+-3 mum) TSI -0.5 altinda yesile donen mumlar. kural = stop -%10 / hedef +%20.']
     for tf, ad in (('4h', '4S (2m = 8 saat, 6m = 1 gun, 24m = 4 gun)'), ('1d', 'G (1m, 3m, 10m = gun)')):
