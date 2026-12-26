@@ -5,10 +5,10 @@
 
 ## 0. KİM, NE, NASIL: ÖNCE BUNLARI OKU
 
-**Kullanıcı:** Ozan. Türkçe konuşur, Türkçe cevap ver. Gece vardiyasında çalışıyor, günde en fazla ~2 saati var. Kısa ve net cevap ister.
+**Kullanıcı:** Ozan. Türkçe konuşur, Türkçe cevap ver. Kısa ve net cevap ister.
 
 **Ne yapıyor:**
-- Binance USDT-M vadelide işlem yapıyor: cross marjin, 5x, yaklaşık 100$ kasa, işlem başı ~10$ teminat. Hedef birkaç gün ile birkaç hafta süren swing hareketleri.
+- Binance USDT-M vadelide işlem yapıyor: cross marjin, 5x. Hedef birkaç gün ile birkaç hafta süren swing hareketleri.
 - Uzun vadeli "100x tipi" coin avında ise **kaldıraçsız spot alım** yapıyor. Kaldıraç sadece kısa swing işlemleri için.
 
 **Metodoloji:** Uludağ metodolojisi (@emrah_ulu_dag). Kullandığı araçlar:
