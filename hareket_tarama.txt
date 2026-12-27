@@ -1,31 +1,31 @@
-HAREKET BASI TARAMASI (bilgi, emir yok) - 2026-12-22 kapanisina kadar
+HAREKET BASI TARAMASI (bilgi, emir yok) - 2026-12-26 kapanisina kadar
 Kural (27.11 testi; dibe yakinlik siniri 28.11 itibariyla %40): onceki kapanis 180 gun dibinin en fazla %40 ustunde, +%15 ve ustu gunluk mum; giris = mumun %38/%50/%61 geri cekilmesi (10 gun gecerli); coin basi en fazla %10.
 Cikis (kullanici secimi E, 27.11): +%50 hedefte sat | fiyat +%20 gorunce stop giris fiyatina cekilir | -%50 stop. (Testte 54 olay: islem basi +%14, zararla biten %22, sure med ~20 gun.)
 KOMBI = haftalik LRC75 kesismeye yakin (testte en iyi grup: 1 yilda +%50 %90-93, 54 olay). Digerleri: ~%80, daha cok derin dusus.
 
-OZET: yeni aday 1 (kombi 0) | bugun giris seviyesi gorulen 1 | bekleyen 8
+OZET: yeni aday 1 (kombi 0) | bugun giris seviyesi gorulen 2 | bekleyen 8
 
 --- YENI ADAY (dunku mum) ---
-TOWNS: mum 2026-12-22 +%21 (0.00053->0.000639), simdi 0.000639, hLRC75 fark +nan% | %38 0.000597362 (hedef 0.000896043, koruma +%20 0.000716834, stop 0.000298681) | %50 0.0005845 (hedef 0.00087675, koruma +%20 0.0007014, stop 0.00029225) | %61 0.000571638 (hedef 0.000857457, koruma +%20 0.000685966, stop 0.000285819) | gecerli 2027-01-01
+MOVE: mum 2026-12-26 +%32 (0.003652->0.004817), simdi 0.004817, hLRC75 fark -105.0% | %38 0.00437197 (hedef 0.00655796, koruma +%20 0.00524636, stop 0.00218599) | %50 0.0042345 (hedef 0.00635175, koruma +%20 0.0050814, stop 0.00211725) | %61 0.00409703 (hedef 0.00614554, koruma +%20 0.00491644, stop 0.00204851) | gecerli 2027-01-05
 
 --- BUGUN GIRIS SEVIYESI GORULEN ---
-KAT: mum 2026-12-21 +%25 (0.00212->0.00265), simdi 0.00233, hLRC75 fark +nan% | %38 0.00244754 GORULDU 2026-12-22 (hedef 0.00367131, koruma +%20 0.00293705, stop 0.00122377) | %50 0.002385 GORULDU 2026-12-22 (hedef 0.0035775, koruma +%20 0.002862, stop 0.0011925) | %61 0.00232246 GORULDU 2026-12-22 (hedef 0.00348369, koruma +%20 0.00278695, stop 0.00116123) | gecerli 2026-12-31
+AT: mum 2026-12-25 +%36 (0.0435->0.0593), simdi 0.0518, hLRC75 fark +nan% | %38 0.0532644 GORULDU 2026-12-26 (hedef 0.0798966, koruma +%20 0.0639173, stop 0.0266322) | %50 0.0514 GORULDU 2026-12-26 (hedef 0.0771, koruma +%20 0.06168, stop 0.0257) | %61 0.0495356 GORULDU 2026-12-26 (hedef 0.0743034, koruma +%20 0.0594427, stop 0.0247678) | gecerli 2027-01-04
+DIA: mum 2026-12-23 +%89 (0.1042->0.1972), simdi 0.1474, hLRC75 fark -5.5% | %38 0.161674 GORULDU 2026-12-25 (hedef 0.242511, koruma +%20 0.194009, stop 0.080837) | %50 0.1507 GORULDU 2026-12-26 (hedef 0.22605, koruma +%20 0.18084, stop 0.07535) | %61 0.139726 (hedef 0.209589, koruma +%20 0.167671, stop 0.069863) | gecerli 2027-01-02
 
 --- BEKLEYEN (gecerlilik suruyor, en az bir seviye henuz gorulmedi) ---
-EGLD: mum 2026-12-17 +%33 (1.786->2.368), simdi 2.371, hLRC75 fark +1.2% | %38 2.14568 (hedef 3.21851, koruma +%20 2.57481, stop 1.07284) | %50 2.077 (hedef 3.1155, koruma +%20 2.4924, stop 1.0385) | %61 2.00832 (hedef 3.01249, koruma +%20 2.40999, stop 1.00416) | gecerli 2026-12-27
-FRAX: mum 2026-12-15 +%86 (0.1649->0.3067), simdi 0.3787, hLRC75 fark -63.0% | %38 0.252532 (hedef 0.378799, koruma +%20 0.303039, stop 0.126266) | %50 0.2358 (hedef 0.3537, koruma +%20 0.28296, stop 0.1179) | %61 0.219068 (hedef 0.328601, koruma +%20 0.262881, stop 0.109534) | gecerli 2026-12-25
-HOME: mum 2026-12-21 +%112 (0.00307->0.00652), simdi 0.00739, hLRC75 fark +39.3% | %38 0.0052021 (hedef 0.00780315, koruma +%20 0.00624252, stop 0.00260105) | %50 0.004795 (hedef 0.0071925, koruma +%20 0.005754, stop 0.0023975) | %61 0.0043879 (hedef 0.00658185, koruma +%20 0.00526548, stop 0.00219395) | gecerli 2026-12-31
-MMT: mum 2026-12-17 +%22 (0.1106->0.1354), simdi 0.1408, hLRC75 fark +nan% | %38 0.125926 (hedef 0.18889, koruma +%20 0.151112, stop 0.0629632) | %50 0.123 (hedef 0.1845, koruma +%20 0.1476, stop 0.0615) | %61 0.120074 (hedef 0.18011, koruma +%20 0.144088, stop 0.0600368) | gecerli 2026-12-27
-NOT: mum 2026-12-17 +%36 (0.000224->0.000305), simdi 0.000265, hLRC75 fark +0.5% | %38 0.000274058 GORULDU 2026-12-19 (hedef 0.000411087, koruma +%20 0.00032887, stop 0.000137029) | %50 0.0002645 GORULDU 2026-12-21 (hedef 0.00039675, koruma +%20 0.0003174, stop 0.00013225) | %61 0.000254942 (hedef 0.000382413, koruma +%20 0.00030593, stop 0.000127471) | gecerli 2026-12-27
-ONE: mum 2026-12-17 +%16 (0.000777->0.0009), simdi 0.000883, hLRC75 fark +14.4% | %38 0.000853014 GORULDU 2026-12-21 (hedef 0.00127952, koruma +%20 0.00102362, stop 0.000426507) | %50 0.0008385 GORULDU 2026-12-21 (hedef 0.00125775, koruma +%20 0.0010062, stop 0.00041925) | %61 0.000823986 (hedef 0.00123598, koruma +%20 0.000988783, stop 0.000411993) | gecerli 2026-12-27
-WLD: mum 2026-12-17 +%15 (0.1919->0.2216), simdi 0.249, hLRC75 fark +13.6% | %38 0.210255 (hedef 0.315382, koruma +%20 0.252306, stop 0.105127) | %50 0.20675 (hedef 0.310125, koruma +%20 0.2481, stop 0.103375) | %61 0.203245 (hedef 0.304868, koruma +%20 0.243894, stop 0.101623) | gecerli 2026-12-27
-ZIL: mum 2026-12-17 +%16 (0.000711->0.000825), simdi 0.000916, hLRC75 fark +20.9% | %38 0.000781452 (hedef 0.00117218, koruma +%20 0.000937742, stop 0.000390726) | %50 0.000768 (hedef 0.001152, koruma +%20 0.0009216, stop 0.000384) | %61 0.000754548 (hedef 0.00113182, koruma +%20 0.000905458, stop 0.000377274) | gecerli 2026-12-27
+EGLD: mum 2026-12-17 +%33 (1.786->2.368), simdi 2.471, hLRC75 fark +1.2% | %38 2.14568 (hedef 3.21851, koruma +%20 2.57481, stop 1.07284) | %50 2.077 (hedef 3.1155, koruma +%20 2.4924, stop 1.0385) | %61 2.00832 (hedef 3.01249, koruma +%20 2.40999, stop 1.00416) | gecerli 2026-12-27
+HOME: mum 2026-12-21 +%112 (0.00307->0.00652), simdi 0.00771, hLRC75 fark +39.3% | %38 0.0052021 (hedef 0.00780315, koruma +%20 0.00624252, stop 0.00260105) | %50 0.004795 (hedef 0.0071925, koruma +%20 0.005754, stop 0.0023975) | %61 0.0043879 (hedef 0.00658185, koruma +%20 0.00526548, stop 0.00219395) | gecerli 2026-12-31
+MMT: mum 2026-12-17 +%22 (0.1106->0.1354), simdi 0.1423, hLRC75 fark +nan% | %38 0.125926 (hedef 0.18889, koruma +%20 0.151112, stop 0.0629632) | %50 0.123 (hedef 0.1845, koruma +%20 0.1476, stop 0.0615) | %61 0.120074 (hedef 0.18011, koruma +%20 0.144088, stop 0.0600368) | gecerli 2026-12-27
+NOT: mum 2026-12-17 +%36 (0.000224->0.000305), simdi 0.000298, hLRC75 fark +0.5% | %38 0.000274058 GORULDU 2026-12-19 (hedef 0.000411087, koruma +%20 0.00032887, stop 0.000137029) | %50 0.0002645 GORULDU 2026-12-21 (hedef 0.00039675, koruma +%20 0.0003174, stop 0.00013225) | %61 0.000254942 (hedef 0.000382413, koruma +%20 0.00030593, stop 0.000127471) | gecerli 2026-12-27
+ONE: mum 2026-12-17 +%16 (0.000777->0.0009), simdi 0.000886, hLRC75 fark +14.4% | %38 0.000853014 GORULDU 2026-12-21 (hedef 0.00127952, koruma +%20 0.00102362, stop 0.000426507) | %50 0.0008385 GORULDU 2026-12-21 (hedef 0.00125775, koruma +%20 0.0010062, stop 0.00041925) | %61 0.000823986 (hedef 0.00123598, koruma +%20 0.000988783, stop 0.000411993) | gecerli 2026-12-27
+TOWNS: mum 2026-12-22 +%21 (0.00053->0.000639), simdi 0.000669, hLRC75 fark +nan% | %38 0.000597362 (hedef 0.000896043, koruma +%20 0.000716834, stop 0.000298681) | %50 0.0005845 (hedef 0.00087675, koruma +%20 0.0007014, stop 0.00029225) | %61 0.000571638 (hedef 0.000857457, koruma +%20 0.000685966, stop 0.000285819) | gecerli 2027-01-01
+WLD: mum 2026-12-17 +%15 (0.1919->0.2216), simdi 0.2556, hLRC75 fark +13.6% | %38 0.210255 (hedef 0.315382, koruma +%20 0.252306, stop 0.105127) | %50 0.20675 (hedef 0.310125, koruma +%20 0.2481, stop 0.103375) | %61 0.203245 (hedef 0.304868, koruma +%20 0.243894, stop 0.101623) | gecerli 2026-12-27
+ZIL: mum 2026-12-17 +%16 (0.000711->0.000825), simdi 0.001015, hLRC75 fark +20.9% | %38 0.000781452 (hedef 0.00117218, koruma +%20 0.000937742, stop 0.000390726) | %50 0.000768 (hedef 0.001152, koruma +%20 0.0009216, stop 0.000384) | %61 0.000754548 (hedef 0.00113182, koruma +%20 0.000905458, stop 0.000377274) | gecerli 2026-12-27
 
 ##### 2G LRC300 TURUNCU + HAREKETINI YAPMAMIS (bilgi, emir yok) #####
 Test (03.12, tum gecmis, E kurali): 896 sinyal, 367 poz / 109 neg / 345 basabas, islem basi +%15.7. Giris: kesisme mumunun kapanisi. 2G mum hizasi TradingView ile farkli olabilir (dogrulamadim).
 --- YENI (son kapanan 2G mum) (0) ---
 yok
---- Son 10 gun (3) ---
-VET: kesisme 2026-12-20 kapanis 0.004643, simdi 0.004348 (-6%), dipten x1.36 | hedef 0.0069645 · koruma 0.0055716 · stop 0.0023215 | acik
-JASMY: kesisme 2026-12-16 kapanis 0.00263, simdi 0.00267 (+2%), dipten x1.20 | hedef 0.003945 · koruma 0.003156 · stop 0.001315 | acik
-STRAX: kesisme 2026-12-16 kapanis 0.00558, simdi 0.00575 (+3%), dipten x1.21 | hedef 0.00837 · koruma 0.006696 · stop 0.00279 | acik
+--- Son 10 gun (2) ---
+HIVE: kesisme 2026-12-24 kapanis 0.0287, simdi 0.0294 (+2%), dipten x1.19 | hedef 0.04305 · koruma 0.03444 · stop 0.01435 | acik
+PUNDIX: kesisme 2026-12-24 kapanis 0.0668, simdi 0.068 (+2%), dipten x1.21 | hedef 0.1002 · koruma 0.08016 · stop 0.0334 | acik
