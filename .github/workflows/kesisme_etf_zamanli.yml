@@ -1,0 +1,49 @@
+name: ETF kesisme kontrolu (gunluk, bilgi, emir yok)
+on:
+  schedule:
+    - cron: '20 3 * * *'      # 06:20 TR, her gun
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: analiz
+          path: an
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas yfinance
+      - name: Veri cek (VIX + UVXY/SVXY)
+        working-directory: an
+        run: python vix_etf_cek.py
+      - name: Kesisme tara
+        working-directory: an
+        run: python kesisme_etf_tarama.py
+      - name: Durumu veri dalindan al
+        working-directory: an
+        run: |
+          git fetch origin veri
+          git show origin/veri:kesisme_etf_durum.json > kesisme_etf_durum.json 2>/dev/null || rm -f kesisme_etf_durum.json
+      - name: Yeni kesisme varsa bildir
+        working-directory: an
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python kesisme_etf_bildir.py
+      - name: Veriyi veri dalina ekle
+        working-directory: an
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/v && cp vix_gecmis.csv uvxy_svxy_gunluk.csv kesisme_etf_olaylar.json kesisme_etf_durum.json /tmp/v/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/v/vix_gecmis.csv /tmp/v/uvxy_svxy_gunluk.csv /tmp/v/kesisme_etf_olaylar.json /tmp/v/kesisme_etf_durum.json .
+          git add vix_gecmis.csv uvxy_svxy_gunluk.csv kesisme_etf_olaylar.json kesisme_etf_durum.json
+          git commit -m "kesisme etf kontrol $(date -u +%F) [skip ci]" || echo "degisiklik yok"
+          git push origin veri
