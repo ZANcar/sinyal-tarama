@@ -11,3 +11,9 @@ e = e.stack(level=1).reset_index().rename(columns={'Ticker': 'sym', 'Date': 'tar
 e.columns = [c.lower() if isinstance(c, str) else c for c in e.columns]
 e.to_csv('uvxy_svxy_gunluk.csv', index=False)
 print('etf satir', len(e), 'son', e.tail(3).to_string())
+# 1 saatlik (son 730 gun, yfinance siniri) -> 4 saatlik testte kullanilir
+h = yf.download(['UVXY', 'SVXY', '^VIX'], period='730d', interval='1h', auto_adjust=False, progress=False)
+h = h.stack(level=1).reset_index().rename(columns={'Ticker': 'sym', 'Datetime': 'zaman'})
+h.columns = [c.lower() if isinstance(c, str) else c for c in h.columns]
+h.to_csv('etf_vix_1saat.csv', index=False)
+print('1saat satir', len(h), 'son', h.tail(2).to_string())
