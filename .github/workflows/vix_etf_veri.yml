@@ -1,0 +1,29 @@
+name: VIX ve UVXY/SVXY veri cekme (tek seferlik, emir yok)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: analiz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas yfinance
+      - run: python vix_etf_cek.py
+      - name: Veri dalina ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/v && cp vix_gecmis.csv uvxy_svxy_gunluk.csv /tmp/v/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/v/vix_gecmis.csv /tmp/v/uvxy_svxy_gunluk.csv .
+          git add vix_gecmis.csv uvxy_svxy_gunluk.csv
+          git commit -m "vix ve uvxy svxy veri $(date -u +%F) [skip ci]" || echo "degisiklik yok"
+          git push origin veri
