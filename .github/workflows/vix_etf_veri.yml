@@ -1,5 +1,8 @@
 name: VIX ve UVXY/SVXY veri cekme (tek seferlik, emir yok)
 on:
+  push:
+    branches: [analiz]
+    paths: ['vix_etf_tetik.txt']
   workflow_dispatch:
 permissions:
   contents: write
