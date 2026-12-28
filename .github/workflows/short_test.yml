@@ -1,0 +1,31 @@
+name: Haftalik LRC75 + TSI long/short testi (bilgi, emir yok)
+on:
+  push:
+    branches: [analiz]
+    paths: ['short_test_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: analiz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy
+      - run: python short_test.py > short_test_sonuc.txt 2>&1; cat short_test_sonuc.txt | tail -20
+      - name: Sonucu veri dalina ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          cp short_test_sonuc.txt short_test_olaylar.csv /tmp/ 2>/dev/null || true
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/short_test_sonuc.txt /tmp/short_test_olaylar.csv . 2>/dev/null || true
+          git add short_test_sonuc.txt short_test_olaylar.csv
+          git commit -m "short testi sonuc $(date -u +%F-%H%M) [skip ci]" || echo "degisiklik yok"
+          git push origin veri
