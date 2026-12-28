@@ -4,7 +4,7 @@ on:
     branches: [analiz]
     paths: ['arsiv_veri_tetik.txt']
 permissions:
-  contents: read
+  contents: write
 jobs:
   veri:
     runs-on: ubuntu-latest
