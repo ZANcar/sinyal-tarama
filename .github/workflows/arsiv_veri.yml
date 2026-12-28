@@ -18,10 +18,14 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python arsiv_veri.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: arsiv-mum
-          path: |
-            arsiv_mum.csv.gz
-            arsiv_semboller.txt
-          retention-days: 14
+      - name: Veriyi veri dalina ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/ar && cp arsiv_mum.csv.gz arsiv_semboller.txt /tmp/ar/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          mkdir -p arsiv && cp /tmp/ar/arsiv_mum.csv.gz /tmp/ar/arsiv_semboller.txt arsiv/
+          git add arsiv/arsiv_mum.csv.gz arsiv/arsiv_semboller.txt
+          git commit -m "arsiv mum verisi (delist dahil) $(date -u +%F-%H%M) [skip ci]" || echo "degisiklik yok"
+          git push origin veri
