@@ -1,0 +1,31 @@
+name: CKB RAY SUN haftalik ve gunluk veri (bilgi, emir yok)
+on:
+  push:
+    branches: [analiz]
+    paths: ['coin_hafta_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: analiz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas
+      - run: python coin_hafta_cek.py
+      - name: Veri dalina ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          cp coin_hafta_veri.csv /tmp/cv.csv
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          cp /tmp/cv.csv coin_hafta_veri.csv
+          git add coin_hafta_veri.csv
+          git commit -m "CKB RAY SUN haftalik ve gunluk veri $(date -u +%F-%H%M) [skip ci]" || echo "degisiklik yok"
+          git push origin veri

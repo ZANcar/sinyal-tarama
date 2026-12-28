@@ -1,0 +1,18 @@
+# VERI CEKME (bilgi, emir YOK): CKB, RAY, SUN icin gunluk ve haftalik Binance mumlari -> coin_hafta_veri.csv
+import requests, pandas as pd, time
+COINLER = ['CKBUSDT', 'RAYUSDT', 'SUNUSDT']
+satirlar = []
+for sym in COINLER:
+    for aralik, limit in [('1w', 500), ('1d', 1000)]:
+        r = requests.get('https://api.binance.com/api/v3/klines', params={'symbol': sym, 'interval': aralik, 'limit': limit}, timeout=60)
+        print(sym, aralik, r.status_code, len(r.text))
+        if r.status_code != 200:
+            continue
+        for k in r.json():
+            satirlar.append({'sym': sym, 'aralik': aralik, 'acilis_zaman': k[0], 'open': float(k[1]), 'high': float(k[2]), 'low': float(k[3]), 'close': float(k[4]), 'hacim': float(k[5]), 'qvol': float(k[7])})
+        time.sleep(0.3)
+df = pd.DataFrame(satirlar)
+df['tarih'] = pd.to_datetime(df.acilis_zaman, unit='ms')
+df.to_csv('coin_hafta_veri.csv', index=False)
+print('satir', len(df))
+print(df.groupby(['sym', 'aralik']).tarih.agg(['min', 'max', 'count']).to_string())
