@@ -1,0 +1,32 @@
+name: Aralik 2026 veri tamamlama (arastirma, emir yok)
+on:
+  push:
+    branches: [analiz]
+    paths: ['dec_veri_tetik.txt']
+permissions:
+  contents: write
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: analiz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: git fetch origin veri && git show origin/veri:arsiv/arsiv_semboller.txt > arsiv_semboller.txt
+      - run: python dec_cek.py
+      - name: Veri dalina ekle
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/out && cp dec_veri.csv.gz /tmp/out/
+          git fetch origin veri
+          git checkout -f -B veri origin/veri
+          mkdir -p arsiv && cp /tmp/out/dec_veri.csv.gz arsiv/
+          git add arsiv/dec_veri.csv.gz
+          git commit -m "aralik 2026 veri tamamlama $(date -u +%F-%H%M) [skip ci]" || echo "degisiklik yok"
+          git push origin veri
