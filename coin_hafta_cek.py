@@ -4,8 +4,12 @@ COINLER = ['CKBUSDT', 'RAYUSDT', 'SUNUSDT']
 satirlar = []
 for sym in COINLER:
     for aralik, limit in [('1w', 500), ('1d', 1000)]:
-        r = requests.get('https://api.binance.com/api/v3/klines', params={'symbol': sym, 'interval': aralik, 'limit': limit}, timeout=60)
-        print(sym, aralik, r.status_code, len(r.text))
+        r = None
+        for host in ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api1.binance.com', 'https://api2.binance.com']:
+            r = requests.get(host + '/api/v3/klines', params={'symbol': sym, 'interval': aralik, 'limit': limit}, timeout=60)
+            print(sym, aralik, host, r.status_code, len(r.text))
+            if r.status_code == 200:
+                break
         if r.status_code != 200:
             continue
         for k in r.json():
