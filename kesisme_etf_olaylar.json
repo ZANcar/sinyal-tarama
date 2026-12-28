@@ -1,0 +1,164 @@
+{
+ "vix_son": [
+  "2026-12-24",
+  14.82
+ ],
+ "olaylar": [
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2014-09-08",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2018-02-21",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2022-04-05",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2023-07-13",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2024-07-22",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2026-06-22",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2016-09-20",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2021-03-18",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2023-06-23",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2023-11-01",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2026-04-17",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2014-12-14",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2018-06-17",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2022-07-10",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2023-05-14",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2024-09-01",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2026-09-27",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2016-11-20",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2021-05-23",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2023-04-30",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2023-06-11",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "UVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2026-06-28",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "SVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2019-04-16",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "SVXY",
+   "tf": "GUNLUK LRC300",
+   "tarih": "2018-08-31",
+   "tur": "YESIL"
+  },
+  {
+   "sinyal": "SVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2019-07-21",
+   "tur": "TURUNCU"
+  },
+  {
+   "sinyal": "SVXY",
+   "tf": "HAFTALIK LRC75",
+   "tarih": "2018-11-18",
+   "tur": "YESIL"
+  }
+ ]
+}
