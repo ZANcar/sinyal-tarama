@@ -1,0 +1,26 @@
+name: Binance arsiv veri (delist dahil, arastirma)
+on:
+  push:
+    branches: [analiz]
+    paths: ['arsiv_veri_tetik.txt']
+permissions:
+  contents: read
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: analiz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python arsiv_veri.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arsiv-mum
+          path: |
+            arsiv_mum.csv.gz
+            arsiv_semboller.txt
+          retention-days: 14
