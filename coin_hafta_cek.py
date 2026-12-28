@@ -1,9 +1,10 @@
-# VERI CEKME (bilgi, emir YOK): CKB, RAY, SUN icin gunluk ve haftalik Binance mumlari -> coin_hafta_veri.csv
+# VERI CEKME (bilgi, emir YOK): coins.txt listesi icin gunluk ve haftalik Binance mumlari -> coin_hafta_veri.csv
 import requests, pandas as pd, time
-COINLER = ['CKBUSDT', 'RAYUSDT', 'SUNUSDT']
+COINLER = [x.strip() for x in open('coins.txt', encoding='utf-8') if x.strip()]
 satirlar = []
 for sym in COINLER:
     for aralik, limit in [('1w', 500), ('1d', 1000)]:
+        if sym == 'XXX': continue
         r = None
         for host in ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api1.binance.com', 'https://api2.binance.com']:
             r = requests.get(host + '/api/v3/klines', params={'symbol': sym, 'interval': aralik, 'limit': limit}, timeout=60)
