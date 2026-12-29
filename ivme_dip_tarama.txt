@@ -1,12 +1,12 @@
-##### DIP + ILK IVME (2026-12-27 kapanisi, bilgi, emir yok) #####
+##### DIP + ILK IVME (2026-12-28 kapanisi, bilgi, emir yok) #####
 Kural: dipte (2y dibin <=1,3 kati) + son 3 gun >= +%10 + haftalik TSI yesil (kapanmis hafta). Test 2026: kazanma %56, islem basi +%7.1. Giris kapanis, hedef +%20, stop -%15, 30 gun.
 YENI SINYAL (1):
-  AT giris 0.0487 | hedef 0.05844 | stop 0.041395 | son 3 gun %+12 | dip 1.26x | haftalik TSI -0.51 yesil | hacim 0.9x
+  BIGTIME giris 0.00443 | hedef 0.005316 | stop 0.0037655 | son 3 gun %+11 | dip 1.20x | haftalik TSI -0.23 yesil | hacim 2.0x HACIM 2x+
 ELENEN: yok
-KAGIT PORTFOY: acik 6 | kapanan 3 (hedef 3 / stop 0 / sure doldu 0) | kapananlarin toplami %+60
-  acik: BANANA 2026-12-19 @2.46 | simdi %-5.2 | 8. gun
-  acik: MINA 2026-12-19 @0.03835 | simdi %-7.6 | 8. gun
-  acik: ROBO 2026-12-19 @0.00243 | simdi %+5.3 | 8. gun
-  acik: SSV 2026-12-19 @1.817 | simdi %-5.1 | 8. gun
-  acik: PSG 2026-12-26 @0.276 | simdi %-5.4 | 1. gun
-  acik: AT 2026-12-27 @0.0487 | simdi %+0.0 | 0. gun
+KAGIT PORTFOY: acik 6 | kapanan 4 (hedef 4 / stop 0 / sure doldu 0) | kapananlarin toplami %+80
+  acik: MINA 2026-12-19 @0.03835 | simdi %-8.0 | 9. gun
+  acik: ROBO 2026-12-19 @0.00243 | simdi %+1.6 | 9. gun
+  acik: SSV 2026-12-19 @1.817 | simdi %-5.6 | 9. gun
+  acik: PSG 2026-12-26 @0.276 | simdi %-5.4 | 2. gun
+  acik: AT 2026-12-27 @0.0487 | simdi %-6.2 | 1. gun
+  acik: BIGTIME 2026-12-28 @0.00443 | simdi %+0.0 | 0. gun
