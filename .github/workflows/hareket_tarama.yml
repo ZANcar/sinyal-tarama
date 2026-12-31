@@ -25,6 +25,12 @@ jobs:
       - run: python veri_guncelle.py && python hareket_tarama.py
       - run: python dip_sar_tarama.py || echo 'dip sar tarama hata'
       - run: python ivme_dip_tarama.py || echo 'ivme dip tarama hata'
+      - name: Telegram bildirimi (dip + ivme)
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python ivme_bildir.py
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           cp hareket_tarama.txt gunluk_son.csv.gz /tmp/; cp dip_sar_tarama.txt dip_sar_portfoy.csv ivme_dip_tarama.txt ivme_dip_portfoy.csv /tmp/ 2>/dev/null || true
