@@ -1,14 +1,16 @@
-##### DIP + ILK IVME (2026-12-31 kapanisi, bilgi, emir yok) #####
+##### DIP + ILK IVME (2027-01-01 kapanisi, bilgi, emir yok) #####
 Kural: dipte (2y dibin <=1,3 kati) + son 3 gun >= +%10 + haftalik TSI yesil (kapanmis hafta). Test 2026: kazanma %56, islem basi +%7.1. Giris kapanis, hedef +%20, stop -%15, 30 gun.
-YENI SINYAL: yok
+YENI SINYAL (1):
+  1000CHEEMS giris 0.00028 | hedef 0.000336 | stop 0.000238 | son 3 gun %+20 | dip 1.22x | haftalik TSI -0.46 yesil | hacim 1.7x
 ELENEN (ivme var ama haftalik TSI kirmizi; test 2026: %41, +%1.9) (4):
-  PENGU 0.003537 | son 3 gun %+11 | haftalik TSI -0.67 kirmizi | hacim 1.6x
-  YGG 0.01939 | son 3 gun %+11 | haftalik TSI -0.47 kirmizi | hacim 2.1x HACIM 2x+
-  GENIUS 0.2095 | son 3 gun %+11 | haftalik TSI -0.50 kirmizi | hacim 0.9x
-  SAGA 0.01105 | son 3 gun %+11 | haftalik TSI -0.42 kirmizi | hacim 0.8x
-KAGIT PORTFOY: acik 5 | kapanan 6 (hedef 6 / stop 0 / sure doldu 0) | kapananlarin toplami %+120
-  acik: SSV 2026-12-19 @1.817 | simdi %-11.1 | 12. gun
-  acik: PSG 2026-12-26 @0.276 | simdi %-6.2 | 5. gun
-  acik: AT 2026-12-27 @0.0487 | simdi %-6.6 | 4. gun
-  acik: BIGTIME 2026-12-28 @0.00443 | simdi %-8.4 | 3. gun
-  acik: HYPER 2026-12-29 @0.0362 | simdi %-9.1 | 2. gun
+  C98 0.00796 | son 3 gun %+19 | haftalik TSI -0.70 kirmizi | hacim 15.8x HACIM 2x+
+  MINA 0.04033 | son 3 gun %+16 | haftalik TSI -0.54 kirmizi | hacim 3.5x HACIM 2x+
+  ZEN 3.592 | son 3 gun %+10 | haftalik TSI -0.65 kirmizi | hacim 0.9x
+  SUPER 0.0984 | son 3 gun %+10 | haftalik TSI -0.52 kirmizi | hacim 0.7x
+KAGIT PORTFOY: acik 6 | kapanan 6 (hedef 6 / stop 0 / sure doldu 0) | kapananlarin toplami %+120
+  acik: SSV 2026-12-19 @1.817 | simdi %-13.1 | 13. gun
+  acik: PSG 2026-12-26 @0.276 | simdi %-3.6 | 6. gun
+  acik: AT 2026-12-27 @0.0487 | simdi %-11.5 | 5. gun
+  acik: BIGTIME 2026-12-28 @0.00443 | simdi %-9.5 | 4. gun
+  acik: HYPER 2026-12-29 @0.0362 | simdi %-11.0 | 3. gun
+  acik: 1000CHEEMS 2027-01-01 @0.00028 | simdi %+0.0 | 0. gun
